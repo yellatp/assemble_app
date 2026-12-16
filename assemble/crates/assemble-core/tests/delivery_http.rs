@@ -216,6 +216,14 @@ fn fetches_and_installs_ml_engineer_over_http() -> Result<()> {
         "mission_keys: {:?}",
         result.mission_keys
     );
+    assert!(
+        result
+            .mission_keys
+            .iter()
+            .any(|key| key.contains("gradient-descent")),
+        "mission_keys: {:?}",
+        result.mission_keys
+    );
 
     let active = app_data.join("packs/active");
     let installed = fs::read_dir(&active)

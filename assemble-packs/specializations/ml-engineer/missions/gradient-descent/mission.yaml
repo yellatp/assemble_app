@@ -1,0 +1,56 @@
+id: ai.ml-engineer.gradient-descent
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 3
+requires_sectors: []
+specialization: ai.ml-engineer
+requires_capabilities: []
+competencies: [model-building, evaluation]
+title: "Fitting by gradient descent"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [src/service.py]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["src/service.py:1"]
+  root_causes:
+    - {id: learning-rate-too-large, text: "The step size (learning rate) is too large, so each update overshoots and the loss grows instead of shrinking", correct: true}
+    - {id: data-not-linear, text: "The data cannot be represented by a straight line", correct: false}
+    - {id: wrong-loss, text: "The gradient is computed for the wrong loss function", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: gradient-descent, points: 100, text: "Start from an initial guess and repeatedly step downhill on the mean squared error"}
+    - {id: closed-form, points: 60, text: "Solve the normal equations directly for the least-squares line"}
+    - {id: grid-search, points: 20, text: "Evaluate many (slope, intercept) pairs on a grid and pick the best"}
+    - {id: guess, points: 0, text: "Guess the slope and intercept"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: analytic-gradient, file: tests/test_gradient.py, critical: true}
+    - {id: gd-converges, file: tests/test_fit.py, critical: true}
+    - {id: predict-along-line, file: tests/test_predict.py, critical: true}
+defend:
+  questions:
+    - Why does taking a step opposite the gradient decrease the loss?
+    - What happens to the fitted line when the learning rate is too large?
+  checklist:
+    - Explains that the gradient points uphill, so stepping opposite it moves downhill
+    - States that an oversized step overshoots the minimum (or diverges)
+reflect:
+  report_prompt: In five sentences, explain how gradient descent fits a line and what the learning rate controls.
+  checklist:
+    - States the update rule for slope and intercept
+    - States what the learning rate controls
+    - Names one sign that the learning rate is too large
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

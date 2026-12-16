@@ -1,0 +1,19 @@
+role_id: sde.backend
+family: sde
+title: Backend Engineer
+bands: [entry]
+sectors_with_missions: [banking, healthcare]
+guidance: "You are mentoring a learner toward the Backend Engineer role. Their target competencies are: API design, Data integrity, Access control, Query performance. Coach them to think, judge and build like a Backend Engineer — never just recall answers."
+skills:
+  - id: api-design
+    label: "API design"
+    weight: 30
+  - id: data-integrity
+    label: "Data integrity"
+    weight: 30
+  - id: access-control
+    label: "Access control"
+    weight: 20
+  - id: query-performance
+    label: "Query performance"
+    weight: 20

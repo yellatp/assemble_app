@@ -1,0 +1,9 @@
+# Line endings are fixed to LF so citations and checksums match on Windows and macOS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.wasm binary

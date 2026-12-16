@@ -1,0 +1,19 @@
+role_id: cyber.security-engineer
+family: cyber
+title: Security Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Security Engineer role. Their target competencies are: Threat modeling, Secure design, Detection, Response. Coach them to think, judge and build like a Security Engineer — never just recall answers."
+skills:
+  - id: threat-modeling
+    label: "Threat modeling"
+    weight: 30
+  - id: secure-design
+    label: "Secure design"
+    weight: 25
+  - id: detection
+    label: "Detection"
+    weight: 25
+  - id: response
+    label: "Response"
+    weight: 20

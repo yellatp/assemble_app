@@ -1,0 +1,11 @@
+name: Assemble
+bundleIdentifier: dev.assemble.desktop
+maxSectors: 2
+catalogUrl: http://127.0.0.1:8765/catalog.json
+catalogPublicKey: 44398e1cd1a93b7fce18fc41d78ea00ecb05dce5b6d6d17b7fd98d5f4b725289
+fixedInstall:
+  rootPack: sde.backend
+  band: Entry
+  sectors:
+    - banking
+    - healthcare

@@ -1,0 +1,19 @@
+role_id: cloud-devops.devops-engineer
+family: cloud-devops
+title: DevOps Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the DevOps Engineer role. Their target competencies are: Infrastructure, CI/CD, Observability, Automation. Coach them to think, judge and build like a DevOps Engineer — never just recall answers."
+skills:
+  - id: infrastructure
+    label: "Infrastructure"
+    weight: 30
+  - id: cicd
+    label: "CI/CD"
+    weight: 25
+  - id: observability
+    label: "Observability"
+    weight: 25
+  - id: automation
+    label: "Automation"
+    weight: 20

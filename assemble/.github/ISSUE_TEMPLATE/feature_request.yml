@@ -1,0 +1,41 @@
+name: "Feature request"
+description: "Propose a change that fits the approved product scope."
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User or learner problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: path-scope
+    attributes:
+      label: Path scope
+      description: The MVP is SDE Backend, Entry band, Banking and Healthcare only.
+      options:
+        - "Within MVP scope"
+        - "Needs a later phase"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's Code of Conduct.
+          required: true

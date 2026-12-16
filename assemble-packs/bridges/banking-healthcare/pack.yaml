@@ -1,0 +1,8 @@
+id: bridge.banking-healthcare
+display_name: Banking and Healthcare Bridge
+type: bridge
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies:
+  banking: "^1.0"
+  healthcare: "^1.0"

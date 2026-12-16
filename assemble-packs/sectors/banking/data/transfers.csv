@@ -1,0 +1,5 @@
+transfer_id,idempotency_key,account_id,amount_cents,created_at,status
+txn-7719,key-881,ACCT-2049,2500,2026-11-26T09:14:03Z,committed
+txn-7720,key-882,ACCT-2050,4000,2026-11-26T09:15:03Z,committed
+txn-7721,key-883,ACCT-2049,1250,2026-11-26T10:02:11Z,committed
+txn-7722,key-884,ACCT-2051,9900,2026-11-26T10:20:45Z,committed

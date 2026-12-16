@@ -1,0 +1,15 @@
+id: sde.backend
+display_name: Backend Developer
+specialization: sde.backend
+type: specialization
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies:
+  foundation.software: "^1.0"
+  domain.sde: "^1.0"
+competencies:
+  - {id: api-design, core: true}
+  - {id: data-integrity, core: true}
+  - {id: access-control, core: true}
+  - {id: query-performance, core: true}
+diagnostic: diagnostic.yaml

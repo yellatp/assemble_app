@@ -1,0 +1,56 @@
+id: sde.backend.stop-duplicate-writes
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 1
+requires_sectors: []
+specialization: sde.backend
+requires_capabilities: [non_repeatable_write, audit_trail]
+competencies: [api-design, data-integrity]
+title: "Stop duplicate {{entity.write_plural}}"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [logs/api.log, db/seed.sql, src/service.py]
+evidence_on_request:
+  - {id: gateway-log, label: "Ask the platform team for gateway logs", file: logs/gateway.log}
+investigate:
+  required_citations: 2
+  max_citations: 3
+  accepted_citations: ["logs/api.log:3", "logs/api.log:5", "logs/gateway.log:7", "logs/gateway.log:8", "src/service.py:22"]
+  root_causes:
+    - {id: retry-as-new, text: "A retried request is processed as a new {{entity.write}}", correct: true}
+    - {id: slow-db, text: "The database is too slow to commit the first {{entity.write}}", correct: false}
+    - {id: rounding, text: "Amounts are rounded before they are stored", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: idempotency-key, points: 100, text: "Store a client idempotency key with each committed {{entity.write}} under a unique constraint"}
+    - {id: request-id, points: 90, text: "Use an existing client request ID as the unique key"}
+    - {id: time-window, points: 30, text: "Reject matching requests within 60 seconds"}
+    - {id: no-retries, points: 0, text: "Disable client retries"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: retry-single-write, file: tests/test_retry.py, critical: true}
+    - {id: interleaved-requests, file: tests/test_interleaved.py, critical: true}
+    - {id: key-reuse-new-payload, file: tests/test_key_reuse.py, critical: false}
+defend:
+  questions:
+    - What happens if one key arrives with a different amount?
+    - Why does a unique constraint beat read-then-write?
+  checklist:
+    - Names a conflict response for a reused key
+    - Explains why a unique constraint beats read-then-write
+reflect:
+  report_prompt: Tell the product owner what happened and what changes, in five sentences.
+  checklist:
+    - States the user impact
+    - States the fix and one remaining risk
+scoring:
+  thinking: {citations: 50, root_cause: 50}
+  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  practical: {tests: 100}

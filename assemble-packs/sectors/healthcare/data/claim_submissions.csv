@@ -1,0 +1,5 @@
+claim_submission_id,idempotency_key,patient_id,amount_cents,created_at,status
+clm-7719,key-881,PT-2049,2500,2026-11-26T09:14:03Z,committed
+clm-7720,key-882,PT-2050,4000,2026-11-26T09:15:03Z,committed
+clm-7721,key-883,PT-2049,1250,2026-11-26T10:02:11Z,committed
+clm-7722,key-884,PT-2052,9900,2026-11-26T10:20:45Z,committed

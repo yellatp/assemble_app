@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assemble.dev/schemas/app-config.schema.json",
+  "title": "Assemble app config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "bundleIdentifier",
+    "maxSectors",
+    "catalogUrl",
+    "catalogPublicKey",
+    "fixedInstall"
+  ],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "bundleIdentifier": { "type": "string", "minLength": 1 },
+    "maxSectors": { "type": "integer", "minimum": 0, "maximum": 2 },
+    "catalogUrl": { "type": "string", "minLength": 1 },
+    "catalogPublicKey": { "type": "string", "minLength": 1, "pattern": "^[0-9a-f]{64}$" },
+    "fixedInstall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootPack", "band", "sectors"],
+      "properties": {
+        "rootPack": { "type": "string", "minLength": 1 },
+        "band": { "type": "string", "minLength": 1 },
+        "sectors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "maxItems": 2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+questions:
+  - id: diag-model-001
+    prompt: "You fit one number b to [2, 3, 4, 5, 36] by minimizing squared error. What does b equal?"
+    competency: model-building
+    options:
+      - {id: mean, text: "10, the mean of the values"}
+      - {id: median, text: "4, the middle value"}
+      - {id: mode, text: "2, the first value"}
+      - {id: max, text: "36, the largest value"}
+    correct_option: mean
+  - id: diag-eval-001
+    prompt: "You minimize absolute error on the same list. What does b equal?"
+    competency: evaluation
+    options:
+      - {id: median, text: "4, the median of the values"}
+      - {id: mean, text: "10, the mean of the values"}
+      - {id: midpoint, text: "19, halfway between the smallest and largest"}
+      - {id: mode, text: "5, the most common value"}
+    correct_option: median
+  - id: diag-model-002
+    prompt: "Why does minimizing squared error yield the mean?"
+    competency: model-building
+    options:
+      - {id: derivative-zero, text: "The derivative of the squared loss is zero exactly when b equals the mean"}
+      - {id: middle-rank, text: "Because the squared loss sorts the values by rank"}
+      - {id: largest-wins, text: "Because the squared loss always favors the largest value"}
+      - {id: randomness, text: "Because the mean is chosen at random"}
+    correct_option: derivative-zero
+  - id: diag-eval-002
+    prompt: "If the 36 becomes 360, which fit moves more?"
+    competency: evaluation
+    options:
+      - {id: squared, text: "The squared/mean fit, because large errors are amplified"}
+      - {id: absolute, text: "The absolute/median fit, because it tracks the middle value"}
+      - {id: both, text: "Both move by exactly the same amount"}
+      - {id: neither, text: "Neither changes"}
+    correct_option: squared
+  - id: diag-data-001
+    prompt: "Which loss is most robust to a single extreme outlier?"
+    competency: data
+    options:
+      - {id: absolute, text: "Absolute error, which minimizes to the median"}
+      - {id: squared, text: "Squared error, which minimizes to the mean"}
+      - {id: huber-large, text: "Huber loss with a very large threshold"}
+      - {id: none, text: "No loss function is robust"}
+    correct_option: absolute

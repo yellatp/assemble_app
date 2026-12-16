@@ -1,0 +1,8 @@
+id: fixture.bridge
+type: bridge
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies:
+  fixture-alpha: "^2.0"
+  fixture-beta: "^3.1"
+display_name: Fixture Bridge

@@ -1,0 +1,42 @@
+id: fixture.unsafe
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 1
+requires_sectors: []
+specialization: fixture.spec
+requires_capabilities: [shared]
+competencies: []
+title: "Unsafe path"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [../secret.txt]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["../secret.txt:1"]
+  root_causes:
+    - {id: retry-as-new, text: "Retry processed as new", correct: true}
+decide:
+  reason_required: true
+  options:
+    - {id: idempotency-key, points: 100, text: "Store a key"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: retry-single-write, file: tests/test_retry.py, critical: true}
+defend:
+  questions: []
+  checklist: []
+reflect:
+  report_prompt: Report the result.
+  checklist: []
+scoring:
+  thinking: {citations: 50, root_cause: 50}
+  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  practical: {tests: 100}

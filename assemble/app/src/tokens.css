@@ -1,0 +1,18 @@
+:root{
+  --bg:#F7F2E7; --surface:#FBF7EB; --ink:#1C1813; --muted:#6C6455;
+  --primary:#1F6E6B; --on-primary:#FBF7EB; --teal:#1F6E6B; --amber:#C98A2D;
+  --success:#276738; --danger:#A61B13; --warn:#8A5A00;
+  --side-bg:#EFE8D9; --side-ink:#1C1813; --side-muted:#6C6455; --side-active:#1F6E6B;
+  --line:#D8CDB6; --line-strong:#B9AB90; --grid:rgba(28,24,19,.055);
+  --radius:2px; --space:8px;
+  --font-display:"Bricolage Grotesque",sans-serif;
+  --font-body:"IBM Plex Sans",sans-serif;
+  --font-code:"IBM Plex Mono",monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#1B1711; --surface:#241F17; --ink:#F2EDE3; --muted:#B7AE99;
+  --primary:#5FC4BE; --on-primary:#12211F; --teal:#5FC4BE; --amber:#E2AE5A;
+  --success:#7DD493; --danger:#FF9C94; --warn:#F2C063;
+  --side-bg:#241F17; --side-ink:#F2EDE3; --side-muted:#B7AE99; --side-active:#5FC4BE;
+  --line:rgba(242,237,227,.16); --line-strong:rgba(242,237,227,.3); --grid:rgba(242,237,227,.06);
+}

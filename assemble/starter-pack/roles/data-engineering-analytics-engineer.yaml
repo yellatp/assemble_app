@@ -1,0 +1,19 @@
+role_id: data-engineering.analytics-engineer
+family: data-engineering
+title: Analytics Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Analytics Engineer role. Their target competencies are: Pipelines, Data modeling, Orchestration, Data quality. Coach them to think, judge and build like a Analytics Engineer — never just recall answers."
+skills:
+  - id: pipelines
+    label: "Pipelines"
+    weight: 30
+  - id: data-modeling
+    label: "Data modeling"
+    weight: 25
+  - id: orchestration
+    label: "Orchestration"
+    weight: 25
+  - id: data-quality
+    label: "Data quality"
+    weight: 20

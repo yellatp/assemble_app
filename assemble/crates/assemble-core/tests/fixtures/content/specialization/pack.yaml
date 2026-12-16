@@ -1,0 +1,8 @@
+id: fixture.spec
+type: specialization
+version: 1.2.0
+min_app_version: 0.1.0
+dependencies: {}
+competencies:
+  - {id: fixture-competency, core: true}
+diagnostic: diagnostic.yaml

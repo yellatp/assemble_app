@@ -1,0 +1,56 @@
+id: bridge.banking-healthcare.patient-payment-plan
+version: 1.0.0
+kind: bridge
+experience_band: entry
+sequence: 4
+requires_sectors: [banking, healthcare]
+specialization: sde.backend
+requires_capabilities: [non_repeatable_write, audit_trail, sensitive_records]
+competencies: [api-design, data-integrity]
+title: "Coordinate a patient payment plan"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [logs/payments.log, db/plan.sql, src/service.py]
+evidence_on_request:
+  - {id: consent-log, label: "Ask the privacy team for the consent log", file: logs/consent.log}
+investigate:
+  required_citations: 2
+  max_citations: 3
+  accepted_citations: ["logs/payments.log:3", "logs/payments.log:6", "logs/consent.log:5"]
+  root_causes:
+    - {id: split-write, text: "The claim and the transfer are written independently without one plan key", correct: true}
+    - {id: slow-db, text: "The database is too slow to commit the claim", correct: false}
+    - {id: bad-amount, text: "The amount is rounded before it reaches the bank", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: shared-plan-key, points: 100, text: "Use one plan key for both domains and check recorded consent before either write"}
+    - {id: caller-consent, points: 0, text: "Trust a consent flag supplied by the caller"}
+    - {id: claim-only, points: 30, text: "Commit the claim and let finance schedule the transfer later by hand"}
+    - {id: retry-window, points: 20, text: "Reject repeated plan requests within a short time window"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: retry-single-plan, file: tests/test_retry_single_plan.py, critical: true}
+    - {id: recorded-consent-required, file: tests/test_recorded_consent_required.py, critical: true}
+    - {id: valid-plan-schedules-both-domains, file: tests/test_valid_plan.py, critical: false}
+defend:
+  questions:
+    - Why is a caller-supplied consent flag not enough for a healthcare payment plan?
+    - What state prevents a retry from scheduling a second transfer?
+  checklist:
+    - Names the recorded consent as the source of truth
+    - Explains why one plan key must cover both domains
+reflect:
+  report_prompt: Tell the product owner what happened and what changes, in five sentences.
+  checklist:
+    - States the user impact
+    - States the fix and one remaining risk
+scoring:
+  thinking: {citations: 50, root_cause: 50}
+  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  practical: {tests: 100}

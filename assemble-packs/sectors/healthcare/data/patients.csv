@@ -1,0 +1,5 @@
+patient_id,display_name,consent_status,registered_at
+PT-2049,Synthetic Patient 2049,active,2026-01-15T00:00:00Z
+PT-2050,Synthetic Patient 2050,active,2026-02-03T00:00:00Z
+PT-2051,Synthetic Patient 2051,withdrawn,2026-03-11T00:00:00Z
+PT-2052,Synthetic Patient 2052,active,2026-04-22T00:00:00Z

@@ -1,0 +1,48 @@
+id: fixture.shared
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 1
+requires_sectors: []
+specialization: fixture.spec
+requires_capabilities: [shared]
+competencies: [fixture-competency]
+title: "Stop duplicate {{entity.write_plural}}"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: ["logs/{{entity.write}}.log"]
+evidence_on_request:
+  - {id: gateway-log, label: "Ask for gateway logs", file: logs/gateway.log}
+investigate:
+  required_citations: 2
+  max_citations: 3
+  accepted_citations: ["logs/{{entity.write}}.log:3", "logs/gateway.log:2"]
+  root_causes:
+    - {id: retry-as-new, text: "A retried {{entity.write}} is processed as new", correct: true}
+    - {id: slow-db, text: "The database is slow", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: idempotency-key, points: 100, text: "Store a key for each {{entity.write}}"}
+    - {id: time-window, points: 30, text: "Reject matching {{entity.write_plural}} within a window"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: retry-single-write, file: tests/test_retry.py, critical: true}
+defend:
+  questions:
+    - What happens when a key is reused for {{entity.actor}}?
+  checklist:
+    - Names a conflict response
+reflect:
+  report_prompt: Tell the owner about the duplicate {{entity.write_plural}}.
+  checklist:
+    - States the user impact
+scoring:
+  thinking: {citations: 50, root_cause: 50}
+  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  practical: {tests: 100}

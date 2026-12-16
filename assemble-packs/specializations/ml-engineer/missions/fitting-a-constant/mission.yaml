@@ -1,0 +1,55 @@
+id: ai.ml-engineer.fitting-a-constant
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 1
+requires_sectors: []
+specialization: ai.ml-engineer
+requires_capabilities: []
+competencies: [model-building, evaluation]
+title: "Fitting a constant"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [src/service.py]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["src/service.py:1"]
+  root_causes:
+    - {id: loss-picks-average, text: "The loss function, not the data, decides which average the model learns", correct: true}
+    - {id: data-too-small, text: "The dataset is too small to fit anything", correct: false}
+    - {id: code-bug, text: "The starter code contains a bug", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: squared-loss, points: 100, text: "Minimize squared error, so the model learns the mean"}
+    - {id: absolute-loss, points: 100, text: "Minimize absolute error, so the model learns the median"}
+    - {id: huber-loss, points: 80, text: "Use Huber loss to balance the mean and the median against outliers"}
+    - {id: random-guess, points: 0, text: "Pick a random number"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: squared-matches-mean, file: tests/test_squared.py, critical: true}
+    - {id: absolute-matches-median, file: tests/test_absolute.py, critical: true}
+    - {id: gradient-reaches-mean, file: tests/test_gradient.py, critical: true}
+defend:
+  questions:
+    - Why does squared error pick the mean, and absolute error pick the median?
+    - What happens to the median fit if the largest value becomes an extreme outlier?
+  checklist:
+    - Names which loss picks which average
+    - Explains outlier sensitivity
+reflect:
+  report_prompt: In five sentences, explain what you built and why the choice of loss decides the answer.
+  checklist:
+    - States the relationship between loss and average
+    - States one limit of the chosen approach
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

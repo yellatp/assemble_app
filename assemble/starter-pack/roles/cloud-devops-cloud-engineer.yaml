@@ -1,0 +1,19 @@
+role_id: cloud-devops.cloud-engineer
+family: cloud-devops
+title: Cloud Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Cloud Engineer role. Their target competencies are: Infrastructure, CI/CD, Observability, Automation. Coach them to think, judge and build like a Cloud Engineer — never just recall answers."
+skills:
+  - id: infrastructure
+    label: "Infrastructure"
+    weight: 30
+  - id: cicd
+    label: "CI/CD"
+    weight: 25
+  - id: observability
+    label: "Observability"
+    weight: 25
+  - id: automation
+    label: "Automation"
+    weight: 20

@@ -1,0 +1,39 @@
+{
+  "name": "@assemble/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "tauri:dev": "tauri dev",
+    "build:web": "tsc --noEmit && vite build",
+    "tauri:build": "tauri build",
+    "tauri": "tauri",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@assemble/core-ui": "0.1.0",
+    "@assemble/runners": "0.1.0",
+    "@assemble/schemas": "0.1.0",
+    "@fontsource/bricolage-grotesque": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@tauri-apps/api": "2.12.5",
+    "@tauri-apps/plugin-log": "2.10.2",
+    "lucide-react": "1.83.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vite-plugin-static-copy": "4.1.1",
+    "vitest": "5.1.2"
+  }
+}

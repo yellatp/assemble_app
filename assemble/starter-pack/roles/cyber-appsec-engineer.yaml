@@ -1,0 +1,19 @@
+role_id: cyber.appsec-engineer
+family: cyber
+title: Application Security Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Application Security Engineer role. Their target competencies are: Threat modeling, Secure design, Detection, Response. Coach them to think, judge and build like a Application Security Engineer — never just recall answers."
+skills:
+  - id: threat-modeling
+    label: "Threat modeling"
+    weight: 30
+  - id: secure-design
+    label: "Secure design"
+    weight: 25
+  - id: detection
+    label: "Detection"
+    weight: 25
+  - id: response
+    label: "Response"
+    weight: 20

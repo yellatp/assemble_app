@@ -1,0 +1,14 @@
+id: fixture-alpha
+type: sector
+version: 2.0.0
+min_app_version: 0.1.0
+dependencies: {}
+provides: [shared, extra]
+vocabulary:
+  entity.write: transfer
+  entity.write_plural: transfers
+  entity.actor: account holder
+datasets: [data/records.csv]
+constraints:
+  - Every write is traceable
+review: {status: draft, expert: null, date: null}

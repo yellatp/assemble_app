@@ -1,0 +1,26 @@
+[package]
+name = "assemble"
+version = "0.1.0"
+description = "Assemble desktop application"
+authors = ["Assemble contributors"]
+edition = "2024"
+rust-version = "1.100.0"
+
+[lib]
+name = "assemble_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+assemble-core = { path = "../../crates/assemble-core" }
+keyring = "=3.6.3"
+log = "=0.4.35"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+tauri = { version = "=2.12.7", features = [] }
+tauri-plugin-log = "=2.10.2"
+
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+tauri-plugin-updater = "=2.14.1"

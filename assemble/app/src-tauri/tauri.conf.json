@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Assemble",
+  "version": "0.1.0",
+  "identifier": "dev.assemble.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build:web",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Assemble",
+        "label": "main",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 1024,
+        "minHeight": 700
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self' customprotocol: asset:",
+        "connect-src": "ipc: http://ipc.localhost",
+        "font-src": "'self' data:",
+        "img-src": "'self' asset: http://asset.localhost data:",
+        "script-src": "'self' 'wasm-unsafe-eval'",
+        "style-src": "'unsafe-inline' 'self'",
+        "worker-src": "'self' blob:"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU3RjZGMDVCNjExNkE1NDQKUldSRXBSWmhXL0QyNXpzd29xeXJGVStIK1h3ZHo1OFNwRVYzQWwrQjA3V20zN0dKUVBKNk9jUzYK",
+      "endpoints": [
+        "https://github.com/OWNER/assemble/releases/latest/download/latest.json"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../app.config.yaml": "app.config.yaml",
+      "../../starter-pack": "starter-pack"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+account_id,display_name,status,opened_at
+ACCT-2049,Synthetic Account 2049,active,2026-01-15T00:00:00Z
+ACCT-2050,Synthetic Account 2050,active,2026-02-03T00:00:00Z
+ACCT-2051,Synthetic Account 2051,active,2026-03-11T00:00:00Z
+ACCT-2052,Synthetic Account 2052,closed,2026-04-22T00:00:00Z

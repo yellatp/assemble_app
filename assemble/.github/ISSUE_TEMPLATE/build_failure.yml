@@ -1,0 +1,53 @@
+name: "Build failure"
+description: "Report a failed setup, test, build, run, CI or installer command."
+title: "[Build]: "
+labels: ["build", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A failing command must also open or reopen a record in docs/fixes/ and save its sanitized output.
+  - type: input
+    id: command
+    attributes:
+      label: Failed command
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full sanitized output
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - "Windows 11"
+        - "macOS 13 or later"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      placeholder: "0"
+    validations:
+      required: true
+  - type: input
+    id: fix-id
+    attributes:
+      label: FIX ID
+      placeholder: "FIX-0001"
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's Code of Conduct.
+          required: true

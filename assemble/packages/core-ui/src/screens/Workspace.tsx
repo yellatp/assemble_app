@@ -1,0 +1,584 @@
+import { ScreenFrame } from "./ScreenFrame";
+
+export type WorkspaceEvidence = {
+  path: string;
+  content: string;
+};
+
+export type WorkspaceDraft = {
+  citations: string[];
+  rootCause: string;
+  optionId: string;
+  reason: string;
+  code: string;
+  defendAnswers: string[];
+  defendChecklist: boolean[];
+  report: string;
+  reportChecklist: boolean[];
+};
+
+export type WorkspaceScores = {
+  thinking: number;
+  judgment: number;
+  practical: number;
+  critical_passed: boolean;
+  passed: boolean;
+};
+
+export type WorkspaceAttempt = {
+  id: string;
+  step: string;
+  hints_used: number;
+  completed: boolean;
+};
+
+export type WorkspaceCheck = {
+  test_id: string;
+  passed: boolean;
+  output: string;
+};
+
+export type WorkspaceMission = {
+  id: string;
+  title: string;
+  brief: string;
+  steps: string[];
+  evidence: WorkspaceEvidence[];
+  requestable_evidence: { id: string; label: string }[];
+  investigate: {
+    required_citations: number;
+    max_citations: number;
+    root_causes: { id: string; text: string }[];
+  };
+  decide: {
+    reason_required: boolean;
+    options: { id: string; text: string }[];
+  };
+  build: {
+    runtime: string;
+    time_limit_seconds: number;
+    tests: { id: string; critical: boolean }[];
+  };
+  defend: { questions: string[]; checklist: string[] };
+  reflect: { report_prompt: string; checklist: string[] };
+};
+
+type WorkspaceProps = {
+  mission: WorkspaceMission | null;
+  attempt: WorkspaceAttempt | null;
+  evidence: WorkspaceEvidence[];
+  requestedEvidence: string[];
+  hints: string;
+  draft: WorkspaceDraft;
+  activeStep: string;
+  status: string;
+  saveStatus?: string;
+  reveals: Record<string, unknown>;
+  checks: WorkspaceCheck[];
+  scores: WorkspaceScores | null;
+  onStart: () => void;
+  onSelectStep: (step: string) => void;
+  onRequestEvidence: (id: string) => void;
+  onRequestHint: () => void;
+  onToggleCitation: (citation: string) => void;
+  onRootCause: (id: string) => void;
+  onDecision: (id: string) => void;
+  onReason: (value: string) => void;
+  onCodeChange: (value: string) => void;
+  onRunChecks: () => void;
+  onDefendAnswer: (index: number, value: string) => void;
+  onDefendChecklist: (index: number, checked: boolean) => void;
+  onReportChange: (value: string) => void;
+  onReportChecklist: (index: number, checked: boolean) => void;
+  onSubmitStep: (step: string) => void;
+};
+
+function asObject(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" ? (value as Record<string, unknown>) : null;
+}
+
+function stepLabel(step: string): string {
+  return step.length ? `${step[0].toUpperCase()}${step.slice(1)}` : step;
+}
+
+function EvidencePane({
+  evidence,
+  requestable,
+  requested,
+  citations,
+  onToggleCitation,
+  onRequestEvidence,
+}: {
+  evidence: WorkspaceEvidence[];
+  requestable: { id: string; label: string }[];
+  requested: string[];
+  citations: string[];
+  onToggleCitation: (citation: string) => void;
+  onRequestEvidence: (id: string) => void;
+}) {
+  return (
+    <section className="evidence-pane" aria-label="Evidence">
+      <h3>Evidence</h3>
+      {evidence.map((file) => (
+        <article className="evidence-file" key={file.path}>
+          <h4>{file.path}</h4>
+          <ol className="evidence-lines">
+            {file.content.split("\n").map((line, index) => {
+              const citation = `${file.path}:${index + 1}`;
+              const selected = citations.includes(citation);
+              return (
+                <li
+                  className={selected ? "evidence-line selected" : "evidence-line"}
+                  key={citation}
+                >
+                  <button
+                    aria-label={`${selected ? "Remove" : "Add"} citation ${citation}`}
+                    aria-pressed={selected}
+                    className="citation-button"
+                    onClick={() => onToggleCitation(citation)}
+                    type="button"
+                  >
+                    {selected ? "✓" : "+"}
+                  </button>
+                  <span className="evidence-line-number">{index + 1}</span>
+                  <span>{line || " "}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </article>
+      ))}
+      <div className="evidence-requests">
+        {requestable.map((request) => {
+          const done = requested.includes(request.id);
+          return (
+            <button
+              disabled={done}
+              id={`evidence-request-${request.id}`}
+              key={request.id}
+              onClick={() => onRequestEvidence(request.id)}
+              type="button"
+            >
+              {done ? `${request.label} — received` : request.label}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function StepContent({
+  mission,
+  activeStep,
+  draft,
+  onRootCause,
+  onDecision,
+  onReason,
+  onCodeChange,
+  onRunChecks,
+  onDefendAnswer,
+  onDefendChecklist,
+  onReportChange,
+  onReportChecklist,
+  onSubmitStep,
+}: Pick<
+  WorkspaceProps,
+  | "mission"
+  | "activeStep"
+  | "draft"
+  | "onRootCause"
+  | "onDecision"
+  | "onReason"
+  | "onCodeChange"
+  | "onRunChecks"
+  | "onDefendAnswer"
+  | "onDefendChecklist"
+  | "onReportChange"
+  | "onReportChecklist"
+  | "onSubmitStep"
+>) {
+  if (!mission) return <p>Open a mission to begin.</p>;
+
+  if (activeStep === "brief") {
+    return (
+      <div>
+        <p>Review the mission context, then begin your investigation.</p>
+        <button
+          id="mission-begin-investigation"
+          onClick={() => onSubmitStep("brief")}
+          type="button"
+        >
+          Begin investigation
+        </button>
+      </div>
+    );
+  }
+
+  if (activeStep === "investigate") {
+    return (
+      <div>
+        <p>
+          Cite {mission.investigate.required_citations} to {mission.investigate.max_citations} lines
+          from the evidence, then name the root cause.
+        </p>
+        <fieldset>
+          <legend>Root cause</legend>
+          {mission.investigate.root_causes.map((cause) => (
+            <label key={cause.id}>
+              <input
+                checked={draft.rootCause === cause.id}
+                name="root-cause"
+                onChange={() => onRootCause(cause.id)}
+                type="radio"
+              />
+              {cause.text}
+            </label>
+          ))}
+        </fieldset>
+        <button
+          disabled={!draft.rootCause}
+          id="mission-submit-investigation"
+          onClick={() => onSubmitStep("investigate")}
+          type="button"
+        >
+          Submit investigation
+        </button>
+      </div>
+    );
+  }
+
+  if (activeStep === "decide") {
+    return (
+      <div>
+        <fieldset>
+          <legend>Design choice</legend>
+          {mission.decide.options.map((option) => (
+            <label key={option.id}>
+              <input
+                checked={draft.optionId === option.id}
+                name="decision"
+                onChange={() => onDecision(option.id)}
+                type="radio"
+              />
+              {option.text}
+            </label>
+          ))}
+        </fieldset>
+        <label>
+          Trade-off
+          <textarea
+            aria-label="Decision trade-off"
+            onChange={(event) => onReason(event.target.value)}
+            value={draft.reason}
+          />
+        </label>
+        <button
+          disabled={!draft.optionId}
+          id="mission-submit-decision"
+          onClick={() => onSubmitStep("decide")}
+          type="button"
+        >
+          Submit decision
+        </button>
+      </div>
+    );
+  }
+
+  if (activeStep === "build") {
+    return (
+      <div>
+        <p>
+          Runtime: {mission.build.runtime}; limit: {mission.build.time_limit_seconds} seconds.
+        </p>
+        <textarea
+          aria-label="Mission code editor"
+          className="workspace-code-editor"
+          onChange={(event) => onCodeChange(event.currentTarget.value)}
+          spellCheck={false}
+          value={draft.code}
+        />
+        <div className="step-actions">
+          <button id="mission-save-build" onClick={() => onSubmitStep("build")} type="button">
+            Save build
+          </button>
+          <button id="mission-run-checks" onClick={onRunChecks} type="button">
+            Run checks
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeStep === "verify") {
+    return (
+      <div>
+        <p>Run the checks and review their output before submitting your verification.</p>
+        <button id="mission-run-checks-again" onClick={onRunChecks} type="button">
+          Run checks again
+        </button>
+        <button
+          id="mission-submit-verification"
+          onClick={() => onSubmitStep("verify")}
+          type="button"
+        >
+          Submit verification
+        </button>
+      </div>
+    );
+  }
+
+  if (activeStep === "defend") {
+    return (
+      <div>
+        {mission.defend.questions.map((question, index) => (
+          <label key={question}>
+            {question}
+            <textarea
+              onChange={(event) => onDefendAnswer(index, event.target.value)}
+              value={draft.defendAnswers[index] ?? ""}
+            />
+          </label>
+        ))}
+        {mission.defend.checklist.map((item, index) => (
+          <label key={item}>
+            <input
+              checked={draft.defendChecklist[index] ?? false}
+              onChange={(event) => onDefendChecklist(index, event.target.checked)}
+              type="checkbox"
+            />
+            {item}
+          </label>
+        ))}
+        <button id="mission-submit-defense" onClick={() => onSubmitStep("defend")} type="button">
+          Submit defense
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <p>{mission.reflect.report_prompt}</p>
+      <textarea
+        aria-label="Stakeholder report"
+        onChange={(event) => onReportChange(event.target.value)}
+        value={draft.report}
+      />
+      {mission.reflect.checklist.map((item, index) => (
+        <label key={item}>
+          <input
+            checked={draft.reportChecklist[index] ?? false}
+            onChange={(event) => onReportChecklist(index, event.target.checked)}
+            type="checkbox"
+          />
+          {item}
+        </label>
+      ))}
+      <button id="mission-submit-reflection" onClick={() => onSubmitStep("reflect")} type="button">
+        Submit reflection
+      </button>
+    </div>
+  );
+}
+
+function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep" | "reveals">) {
+  const reveal = asObject(reveals[activeStep]);
+  if (!reveal) return null;
+
+  if (activeStep === "investigate") {
+    const accepted = Array.isArray(reveal.accepted_citations)
+      ? reveal.accepted_citations.filter((item): item is string => typeof item === "string")
+      : [];
+    const causes = Array.isArray(reveal.root_causes) ? reveal.root_causes : [];
+    return (
+      <section className="reveal-panel" aria-label="Investigation answer review">
+        <h4>Investigation review</h4>
+        <p>Accepted citations: {accepted.join(", ")}</p>
+        <ul>
+          {causes.map((value, index) => {
+            const cause = asObject(value);
+            return (
+              <li key={String(cause?.id ?? index)}>
+                {String(cause?.text ?? "")}: {cause?.correct === true ? "correct" : "not correct"}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
+  if (activeStep === "decide") {
+    const options = Array.isArray(reveal.options) ? reveal.options : [];
+    return (
+      <section className="reveal-panel" aria-label="Decision answer review">
+        <h4>Decision review</h4>
+        <ul>
+          {options.map((value, index) => {
+            const option = asObject(value);
+            return (
+              <li key={String(option?.id ?? index)}>
+                {String(option?.text ?? "")}: {String(option?.points ?? 0)} points
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
+  if (activeStep === "defend" && typeof reveal.reference_answer === "string") {
+    return (
+      <section className="reveal-panel" aria-label="Reference answer">
+        <h4>Reference answer</h4>
+        <p>{reveal.reference_answer}</p>
+      </section>
+    );
+  }
+
+  return null;
+}
+
+export function WorkspaceScreen({
+  mission,
+  attempt,
+  evidence,
+  requestedEvidence,
+  hints,
+  draft,
+  activeStep,
+  status,
+  saveStatus = "Not saved yet",
+  reveals,
+  checks,
+  onStart,
+  onSelectStep,
+  onRequestEvidence,
+  onRequestHint,
+  onToggleCitation,
+  onRootCause,
+  onDecision,
+  onReason,
+  onCodeChange,
+  onRunChecks,
+  onDefendAnswer,
+  onDefendChecklist,
+  onReportChange,
+  onReportChecklist,
+  onSubmitStep,
+}: WorkspaceProps) {
+  return (
+    <ScreenFrame title={mission ? mission.title : "Workspace"}>
+      {!mission || !attempt ? (
+        <div>
+          <p>{status}</p>
+          <button id="mission-open" onClick={onStart} type="button">
+            Open mission
+          </button>
+        </div>
+      ) : (
+        <div className="workspace">
+          <div className="workspace-panes">
+            <section
+              className="workspace-pane mission-context-pane"
+              aria-label="Mission context and steps"
+            >
+              <h3>Mission context</h3>
+              <pre className="brief-text">{mission.brief}</pre>
+              <h3>Steps</h3>
+              <ol className="workspace-steps" aria-label="Mission steps">
+                {mission.steps.map((step) => (
+                  <li key={step}>
+                    <button
+                      aria-current={step === activeStep ? "step" : undefined}
+                      className={step === activeStep ? "step-button active" : "step-button"}
+                      id={`mission-step-${step}`}
+                      onClick={() => onSelectStep(step)}
+                      type="button"
+                    >
+                      {stepLabel(step)}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section className="workspace-pane editor-pane" aria-label="Evidence and editor">
+              <EvidencePane
+                citations={draft.citations}
+                evidence={evidence}
+                onRequestEvidence={onRequestEvidence}
+                onToggleCitation={onToggleCitation}
+                requestable={mission.requestable_evidence}
+                requested={requestedEvidence}
+              />
+              <StepContent
+                activeStep={activeStep}
+                draft={draft}
+                mission={mission}
+                onCodeChange={onCodeChange}
+                onDecision={onDecision}
+                onDefendAnswer={onDefendAnswer}
+                onDefendChecklist={onDefendChecklist}
+                onReason={onReason}
+                onReportChange={onReportChange}
+                onReportChecklist={onReportChecklist}
+                onRootCause={onRootCause}
+                onRunChecks={onRunChecks}
+                onSubmitStep={onSubmitStep}
+              />
+            </section>
+            <section className="workspace-pane reasoning-pane" aria-label="Output and hints">
+              <h3>Output and hints</h3>
+              <p className="workspace-status" id="mission-status" role="status">
+                {status}
+              </p>
+              <p className="workspace-save-status" id="mission-save-status" role="status">
+                {saveStatus}
+              </p>
+              {checks.length ? (
+                <section aria-label="Check results">
+                  <h4>Check results</h4>
+                  <ul className="check-list" id="mission-check-results">
+                    {checks.map((check) => (
+                      <li key={check.test_id}>
+                        <strong>
+                          {check.test_id}: {check.passed ? "passed" : "failed"}
+                        </strong>
+                        <pre>{check.output}</pre>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+              <button id="mission-request-hint" onClick={onRequestHint} type="button">
+                Request a hint
+              </button>
+              {hints ? (
+                <pre className="hint-panel" id="mission-hint-output">
+                  {hints}
+                </pre>
+              ) : null}
+              <RevealOutput activeStep={activeStep} reveals={reveals} />
+              <section className="reasoning-record" aria-label="Reasoning record">
+                <h4>Reasoning record</h4>
+                <p>Citations: {draft.citations.join(", ") || "none yet"}</p>
+                <p>
+                  Root cause:{" "}
+                  {mission.investigate.root_causes.find((cause) => cause.id === draft.rootCause)
+                    ?.text ?? "none yet"}
+                </p>
+                <p>
+                  Decision:{" "}
+                  {mission.decide.options.find((option) => option.id === draft.optionId)?.text ??
+                    "none yet"}
+                </p>
+                <p>Hints used: {attempt.hints_used}</p>
+              </section>
+            </section>
+          </div>
+        </div>
+      )}
+    </ScreenFrame>
+  );
+}

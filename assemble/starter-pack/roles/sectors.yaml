@@ -1,0 +1,133 @@
+sectors:
+  - id: general
+    title: General
+    available: true
+    guidance: "The learner is targeting the General sector. Ground your hints in general business and cross-domain work and never invent sector-specific facts."
+  - id: technology-software
+    title: Technology & Software
+    available: true
+    guidance: "The learner is targeting the Technology & Software sector. Ground your hints in software products and platforms and never invent sector-specific facts."
+  - id: banking
+    title: Banking
+    available: true
+    guidance: "The learner is targeting the Banking sector. Ground your hints in transfers, reconciliation and financial controls and never invent sector-specific facts."
+  - id: financial-services
+    title: Financial Services
+    available: true
+    guidance: "The learner is targeting the Financial Services sector. Ground your hints in markets, lending and portfolios and never invent sector-specific facts."
+  - id: fintech
+    title: FinTech
+    available: true
+    guidance: "The learner is targeting the FinTech sector. Ground your hints in payments, digital banking and embedded finance and never invent sector-specific facts."
+  - id: investment-capital-markets
+    title: Investment & Capital Markets
+    available: true
+    guidance: "The learner is targeting the Investment & Capital Markets sector. Ground your hints in trading, funds and capital flows and never invent sector-specific facts."
+  - id: insurance
+    title: Insurance
+    available: true
+    guidance: "The learner is targeting the Insurance sector. Ground your hints in underwriting, claims and risk and never invent sector-specific facts."
+  - id: crypto-blockchain
+    title: Cryptocurrency & Blockchain
+    available: true
+    guidance: "The learner is targeting the Cryptocurrency & Blockchain sector. Ground your hints in wallets, chains and DeFi and never invent sector-specific facts."
+  - id: healthcare
+    title: Healthcare
+    available: true
+    guidance: "The learner is targeting the Healthcare sector. Ground your hints in patients, care delivery and compliance and never invent sector-specific facts."
+  - id: pharmaceuticals
+    title: Pharmaceuticals
+    available: true
+    guidance: "The learner is targeting the Pharmaceuticals sector. Ground your hints in drug development and regulation and never invent sector-specific facts."
+  - id: biotechnology
+    title: Biotechnology
+    available: true
+    guidance: "The learner is targeting the Biotechnology sector. Ground your hints in lab science and life-science data and never invent sector-specific facts."
+  - id: retail-ecommerce
+    title: Retail & E-commerce
+    available: true
+    guidance: "The learner is targeting the Retail & E-commerce sector. Ground your hints in catalog, carts and fulfillment and never invent sector-specific facts."
+  - id: manufacturing
+    title: Manufacturing
+    available: true
+    guidance: "The learner is targeting the Manufacturing sector. Ground your hints in production lines and quality control and never invent sector-specific facts."
+  - id: automotive
+    title: Automotive
+    available: true
+    guidance: "The learner is targeting the Automotive sector. Ground your hints in vehicles, telemetry and mobility and never invent sector-specific facts."
+  - id: telecommunications
+    title: Telecommunications
+    available: true
+    guidance: "The learner is targeting the Telecommunications sector. Ground your hints in networks and connectivity and never invent sector-specific facts."
+  - id: education
+    title: Education
+    available: true
+    guidance: "The learner is targeting the Education sector. Ground your hints in learning products and outcomes and never invent sector-specific facts."
+  - id: real-estate
+    title: Real Estate
+    available: true
+    guidance: "The learner is targeting the Real Estate sector. Ground your hints in listings, transactions and property and never invent sector-specific facts."
+  - id: construction
+    title: Construction
+    available: true
+    guidance: "The learner is targeting the Construction sector. Ground your hints in projects, sites and safety and never invent sector-specific facts."
+  - id: agriculture
+    title: Agriculture
+    available: true
+    guidance: "The learner is targeting the Agriculture sector. Ground your hints in farms, crops and supply and never invent sector-specific facts."
+  - id: energy-utilities
+    title: Energy & Utilities
+    available: true
+    guidance: "The learner is targeting the Energy & Utilities sector. Ground your hints in generation, grids and metering and never invent sector-specific facts."
+  - id: oil-gas
+    title: Oil & Gas
+    available: true
+    guidance: "The learner is targeting the Oil & Gas sector. Ground your hints in extraction, refining and logistics and never invent sector-specific facts."
+  - id: media-entertainment
+    title: Media & Entertainment
+    available: true
+    guidance: "The learner is targeting the Media & Entertainment sector. Ground your hints in content, streaming and licensing and never invent sector-specific facts."
+  - id: advertising-marketing
+    title: Advertising & Marketing
+    available: true
+    guidance: "The learner is targeting the Advertising & Marketing sector. Ground your hints in campaigns, attribution and audiences and never invent sector-specific facts."
+  - id: travel-hospitality
+    title: Travel & Hospitality
+    available: true
+    guidance: "The learner is targeting the Travel & Hospitality sector. Ground your hints in bookings, journeys and guest experience and never invent sector-specific facts."
+  - id: food-beverage
+    title: Food & Beverage
+    available: true
+    guidance: "The learner is targeting the Food & Beverage sector. Ground your hints in menus, orders and supply chains and never invent sector-specific facts."
+  - id: logistics-supply-chain
+    title: Logistics & Supply Chain
+    available: true
+    guidance: "The learner is targeting the Logistics & Supply Chain sector. Ground your hints in routes, inventory and delivery and never invent sector-specific facts."
+  - id: transportation-mobility
+    title: Transportation & Mobility
+    available: true
+    guidance: "The learner is targeting the Transportation & Mobility sector. Ground your hints in transit, fleets and routing and never invent sector-specific facts."
+  - id: legal-services
+    title: Legal Services
+    available: true
+    guidance: "The learner is targeting the Legal Services sector. Ground your hints in contracts, cases and compliance and never invent sector-specific facts."
+  - id: hr-recruitment
+    title: Human Resources & Recruitment
+    available: true
+    guidance: "The learner is targeting the Human Resources & Recruitment sector. Ground your hints in hiring, payroll and people data and never invent sector-specific facts."
+  - id: professional-services
+    title: Professional Services
+    available: true
+    guidance: "The learner is targeting the Professional Services sector. Ground your hints in consulting and client delivery and never invent sector-specific facts."
+  - id: cybersecurity
+    title: Cybersecurity
+    available: true
+    guidance: "The learner is targeting the Cybersecurity sector. Ground your hints in threats, detection and response and never invent sector-specific facts."
+  - id: environmental-sustainability
+    title: Environmental & Sustainability
+    available: true
+    guidance: "The learner is targeting the Environmental & Sustainability sector. Ground your hints in emissions, resources and reporting and never invent sector-specific facts."
+  - id: mining-natural-resources
+    title: Mining & Natural Resources
+    available: true
+    guidance: "The learner is targeting the Mining & Natural Resources sector. Ground your hints in extraction, safety and reserves and never invent sector-specific facts."

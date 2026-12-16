@@ -1,0 +1,54 @@
+id: ai.ml-engineer.fitting-a-line
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 2
+requires_sectors: []
+specialization: ai.ml-engineer
+requires_capabilities: []
+competencies: [model-building, evaluation]
+title: "Fitting a line"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [src/service.py]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["src/service.py:1"]
+  root_causes:
+    - {id: linear-relationship, text: "The model is linear; the least-squares line is the best straight-line fit", correct: true}
+    - {id: data-shuffled, text: "The data is shuffled and must be sorted first", correct: false}
+    - {id: missing-feature, text: "A feature column is missing", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: least-squares, points: 100, text: "Fit by minimizing squared vertical errors (least squares)"}
+    - {id: absolute-line, points: 90, text: "Fit by minimizing absolute vertical errors (L1 regression)"}
+    - {id: constant-only, points: 30, text: "Fit a constant instead of a line"}
+    - {id: guess, points: 0, text: "Guess the slope and intercept"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: least-squares-slope-intercept, file: tests/test_line.py, critical: true}
+    - {id: predict-along-line, file: tests/test_predict.py, critical: true}
+defend:
+  questions:
+    - Why does the least-squares line minimize the sum of squared vertical errors?
+    - What happens to the fitted line if one y value is an extreme outlier?
+  checklist:
+    - Names what least squares minimizes
+    - Explains outlier sensitivity of the slope
+reflect:
+  report_prompt: In five sentences, explain how a line is fitted and what the slope and intercept mean.
+  checklist:
+    - States the meaning of slope and intercept
+    - States one limit of a linear model
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

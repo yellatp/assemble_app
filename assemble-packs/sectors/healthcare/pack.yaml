@@ -1,0 +1,17 @@
+id: healthcare
+display_name: Healthcare
+neutral: false
+sector: healthcare
+type: sector
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+provides: [non_repeatable_write, audit_trail, sensitive_records, interoperability]
+vocabulary:
+  entity.write: claim submission
+  entity.write_plural: claim submissions
+  entity.actor: patient
+datasets: [data/patients.csv, data/claim_submissions.csv]
+constraints:
+  - Every claim submission is traceable to the patient
+review: {status: draft, expert: null, date: null}

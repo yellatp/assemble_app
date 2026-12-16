@@ -1,0 +1,31 @@
+# Build output
+dist/
+build/
+target/
+.venv/
+__pycache__/
+*.pyc
+
+# Local data and temporary files
+*.db
+*.sqlite
+*.sqlite3
+*.local
+.DS_Store
+Thumbs.db
+
+# Secrets and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.id_rsa
+*.id_ed25519
+
+# Keep fix logs tracked if a content-repo failure is recorded later
+!docs/fixes/
+!docs/fixes/logs/
+!docs/fixes/logs/*.log

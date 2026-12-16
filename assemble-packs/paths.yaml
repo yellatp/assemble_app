@@ -1,0 +1,86 @@
+path_families:
+  - id: sde
+    display_name: Assemble SDE / SWE
+    availability: available
+    domains:
+      - id: sde
+        display_name: Software Development and Engineering
+        pack_id: domain.sde
+    specializations:
+      - id: sde.backend
+        display_name: Backend Engineer
+        pack_id: sde.backend
+        domain_ids: [sde]
+        bands: [entry]
+        required_capabilities: [non_repeatable_write, audit_trail]
+  - id: ai
+    display_name: Assemble AI
+    availability: available
+    domains: []
+    specializations:
+      - id: ai.ml-engineer
+        display_name: ML Engineer
+        pack_id: ai.ml-engineer
+        domain_ids: []
+        bands: [entry]
+        required_capabilities: []
+  - id: analytics
+    display_name: Assemble Analytics
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: data-science
+    display_name: Assemble Data Science
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: data-engineering
+    display_name: Assemble Data Engineering
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: cloud-devops
+    display_name: Assemble Cloud & DevOps
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: cyber
+    display_name: Assemble Cybersecurity
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: qa
+    display_name: Assemble QA & Testing
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: design
+    display_name: Assemble UI/UX & Design
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: product
+    display_name: Assemble Product Management
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: blockchain
+    display_name: Assemble Blockchain
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: mobile
+    display_name: Assemble Mobile Engineering
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: embedded
+    display_name: Assemble Embedded Systems
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: solutions
+    display_name: Assemble Solutions Architecture
+    availability: coming_later
+    domains: []
+    specializations: []

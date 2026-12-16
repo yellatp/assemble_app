@@ -1,0 +1,41 @@
+name: publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: build signed catalog
+    runs-on: ubuntu-latest
+    environment: release-approval
+    steps:
+      - name: Check out content packs
+        uses: actions/checkout@v7
+        with:
+          path: assemble-packs
+      - name: Check out sibling app
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/assemble
+          path: assemble
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26.13.1
+          cache: npm
+          cache-dependency-path: assemble/package-lock.json
+      - name: Install app dependencies
+        working-directory: assemble
+        run: npm ci
+      - name: Build signed catalog and packs
+        working-directory: assemble
+        env:
+          ASSEMBLE_TEST_PRIVATE_KEY_PEM: ${{ secrets.ASSEMBLE_TEST_PRIVATE_KEY_PEM }}
+        run: >-
+          node tools/pack-cli/src/main.ts publish
+          ../assemble-packs
+          ../assemble-packs/.test-release
+          --base-url https://github.com/${{ github.repository }}/releases/latest/download

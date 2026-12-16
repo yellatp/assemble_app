@@ -1,0 +1,17 @@
+id: general
+display_name: General
+neutral: true
+sector: general
+type: sector
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+provides: [non_repeatable_write, audit_trail]
+vocabulary:
+  entity.write: record
+  entity.write_plural: records
+  entity.actor: user
+datasets: [data/records.csv]
+constraints:
+  - Every write is traceable to the acting user
+review: {status: draft, expert: null, date: null}

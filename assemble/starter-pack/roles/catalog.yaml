@@ -1,0 +1,169 @@
+families:
+  - id: sde
+    title: Assemble SDE / SWE
+    available: true
+  - id: ai
+    title: Assemble AI
+    available: true
+  - id: analytics
+    title: Assemble Analytics
+    available: true
+  - id: data-science
+    title: Assemble Data Science
+    available: true
+  - id: data-engineering
+    title: Assemble Data Engineering
+    available: true
+  - id: cloud-devops
+    title: Assemble Cloud & DevOps
+    available: true
+  - id: cyber
+    title: Assemble Cybersecurity
+    available: true
+  - id: qa
+    title: Assemble QA & Testing
+    available: true
+  - id: design
+    title: Assemble UI/UX & Design
+    available: false
+  - id: product
+    title: Assemble Product Management
+    available: false
+  - id: blockchain
+    title: Assemble Blockchain
+    available: false
+  - id: mobile
+    title: Assemble Mobile Engineering
+    available: false
+  - id: embedded
+    title: Assemble Embedded Systems
+    available: false
+  - id: solutions
+    title: Assemble Solutions Architecture
+    available: false
+specializations:
+  - id: sde.frontend
+    family_id: sde
+    title: Frontend Engineer
+    available: true
+    role_file: sde-frontend.yaml
+  - id: sde.backend
+    family_id: sde
+    title: Backend Engineer
+    available: true
+    role_file: sde-backend.yaml
+  - id: sde.fullstack
+    family_id: sde
+    title: Full Stack Engineer
+    available: true
+    role_file: sde-fullstack.yaml
+  - id: sde.software
+    family_id: sde
+    title: Software Engineer
+    available: true
+    role_file: sde-software.yaml
+  - id: sde.mobile
+    family_id: sde
+    title: Mobile Engineer
+    available: true
+    role_file: sde-mobile.yaml
+  - id: sde.api
+    family_id: sde
+    title: API Engineer
+    available: true
+    role_file: sde-api.yaml
+  - id: ai.ai-engineer
+    family_id: ai
+    title: AI Engineer
+    available: true
+    role_file: ai-ai-engineer.yaml
+  - id: ai.ml-engineer
+    family_id: ai
+    title: Machine Learning Engineer
+    available: true
+    role_file: ai-ml-engineer.yaml
+  - id: ai.llm-engineer
+    family_id: ai
+    title: LLM Engineer
+    available: true
+    role_file: ai-llm-engineer.yaml
+  - id: ai.agent-engineer
+    family_id: ai
+    title: AI Agent Engineer
+    available: true
+    role_file: ai-agent-engineer.yaml
+  - id: ai.cv-engineer
+    family_id: ai
+    title: Computer Vision Engineer
+    available: true
+    role_file: ai-cv-engineer.yaml
+  - id: analytics.data-analyst
+    family_id: analytics
+    title: Data Analyst
+    available: true
+    role_file: analytics-data-analyst.yaml
+  - id: analytics.business-analyst
+    family_id: analytics
+    title: Business Analyst
+    available: true
+    role_file: analytics-business-analyst.yaml
+  - id: analytics.bi-analyst
+    family_id: analytics
+    title: Business Intelligence Analyst
+    available: true
+    role_file: analytics-bi-analyst.yaml
+  - id: data-science.data-scientist
+    family_id: data-science
+    title: Data Scientist
+    available: true
+    role_file: data-science-data-scientist.yaml
+  - id: data-science.applied-scientist
+    family_id: data-science
+    title: Applied Scientist
+    available: true
+    role_file: data-science-applied-scientist.yaml
+  - id: data-engineering.data-engineer
+    family_id: data-engineering
+    title: Data Engineer
+    available: true
+    role_file: data-engineering-data-engineer.yaml
+  - id: data-engineering.analytics-engineer
+    family_id: data-engineering
+    title: Analytics Engineer
+    available: true
+    role_file: data-engineering-analytics-engineer.yaml
+  - id: cloud-devops.cloud-engineer
+    family_id: cloud-devops
+    title: Cloud Engineer
+    available: true
+    role_file: cloud-devops-cloud-engineer.yaml
+  - id: cloud-devops.devops-engineer
+    family_id: cloud-devops
+    title: DevOps Engineer
+    available: true
+    role_file: cloud-devops-devops-engineer.yaml
+  - id: cloud-devops.sre
+    family_id: cloud-devops
+    title: Site Reliability Engineer
+    available: true
+    role_file: cloud-devops-sre.yaml
+  - id: cyber.security-engineer
+    family_id: cyber
+    title: Security Engineer
+    available: true
+    role_file: cyber-security-engineer.yaml
+  - id: cyber.appsec-engineer
+    family_id: cyber
+    title: Application Security Engineer
+    available: true
+    role_file: cyber-appsec-engineer.yaml
+  - id: qa.qa-engineer
+    family_id: qa
+    title: QA Engineer
+    available: true
+    role_file: qa-qa-engineer.yaml
+  - id: qa.automation-engineer
+    family_id: qa
+    title: Automation Test Engineer
+    available: true
+    role_file: qa-automation-engineer.yaml

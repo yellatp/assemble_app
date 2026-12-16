@@ -1,0 +1,19 @@
+role_id: ai.ml-engineer
+family: ai
+title: Machine Learning Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Machine Learning Engineer role. Their target competencies are: Model building, Evaluation, Data, Deployment. Coach them to think, judge and build like a Machine Learning Engineer — never just recall answers."
+skills:
+  - id: model-building
+    label: "Model building"
+    weight: 30
+  - id: evaluation
+    label: "Evaluation"
+    weight: 25
+  - id: data
+    label: "Data"
+    weight: 25
+  - id: deployment
+    label: "Deployment"
+    weight: 20

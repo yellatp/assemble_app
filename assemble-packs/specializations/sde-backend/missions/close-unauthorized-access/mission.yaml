@@ -1,0 +1,56 @@
+id: sde.backend.close-unauthorized-access
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 2
+requires_sectors: []
+specialization: sde.backend
+requires_capabilities: [audit_trail]
+competencies: [access-control, api-design]
+title: "Close unauthorized {{entity.write}} access"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [logs/api.log, db/permissions.sql, src/service.py]
+evidence_on_request:
+  - {id: access-log, label: "Ask the security team for the access log", file: logs/access.log}
+investigate:
+  required_citations: 2
+  max_citations: 3
+  accepted_citations: ["logs/api.log:3", "logs/api.log:6", "logs/access.log:7", "db/permissions.sql:4"]
+  root_causes:
+    - {id: caller-role-trusted, text: "The service trusts a role supplied by the caller", correct: true}
+    - {id: slow-db, text: "The database is too slow to apply the grant", correct: false}
+    - {id: rounding, text: "Identifiers are rounded before comparison", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: stored-grants, points: 100, text: "Check server-side grants for the actor and record, and audit every decision"}
+    - {id: caller-role, points: 0, text: "Keep trusting the caller-supplied role"}
+    - {id: hide-endpoint, points: 20, text: "Hide the endpoint from the user interface"}
+    - {id: deny-all, points: 40, text: "Deny every request until the next release"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: foreign-record-denied, file: tests/test_foreign_record_denied.py, critical: true}
+    - {id: owner-record-allowed, file: tests/test_owner_record_allowed.py, critical: true}
+    - {id: caller-role-ignored, file: tests/test_caller_role_ignored.py, critical: false}
+defend:
+  questions:
+    - Why is a caller-supplied role not evidence of authorization?
+    - What should an audit entry contain when access is denied?
+  checklist:
+    - Names the stored grant as the source of truth
+    - Explains why denials must be auditable
+reflect:
+  report_prompt: Tell the security lead what happened and what changes, in five sentences.
+  checklist:
+    - States the user impact
+    - States the fix and one remaining risk
+scoring:
+  thinking: {citations: 50, root_cause: 50}
+  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  practical: {tests: 100}

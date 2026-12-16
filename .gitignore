@@ -1,0 +1,63 @@
+# Design prototypes and source mascot assets
+Temp_Templates/
+assets/
+
+# Agent/session state
+.pi/
+
+# Dependencies and build output
+node_modules/
+target/
+dist/
+app/src-tauri/gen/
+.out/
+.vite/
+*.tsbuildinfo
+
+# Signed delivery artifacts (regenerated, contain private-key-signed data)
+.test-release/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Secrets and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.id_rsa
+*.id_ed25519
+
+# OS junk and logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Internal working docs — kept locally, never published
+HANDOVER.md
+PROGRESS.md
+ISSUES.md
+AUDIT.md
+Summon.md
+transfer.md
+CLAUDE.md
+AGENTS.md
+assemble/AGENTS.md
+assemble/CLAUDE.md
+assemble-packs/AGENTS.md
+assemble/docs/fixes/
+assemble/docs/BUILD_LOG.md
+assemble/docs/ACCEPTANCE.md
+assemble/docs/AUDIT.md
+assemble/docs/DECISIONS.md
+assemble/docs/DEVELOPMENT.md
+assemble/docs/MONITORING.md
+assemble/docs/RELEASE.md
+assemble/docs/TROUBLESHOOTING.md

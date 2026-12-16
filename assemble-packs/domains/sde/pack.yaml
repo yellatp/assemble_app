@@ -1,0 +1,7 @@
+id: domain.sde
+display_name: Software Development and Engineering
+type: domain
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies:
+  foundation.software: "^1.0"

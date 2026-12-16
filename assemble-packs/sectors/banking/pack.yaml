@@ -1,0 +1,17 @@
+id: banking
+display_name: Banking
+neutral: false
+sector: banking
+type: sector
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+provides: [non_repeatable_write, audit_trail, reconciliation, sensitive_records]
+vocabulary:
+  entity.write: transfer
+  entity.write_plural: transfers
+  entity.actor: account holder
+datasets: [data/accounts.csv, data/transfers.csv]
+constraints:
+  - Every money movement is traceable
+review: {status: draft, expert: null, date: null}

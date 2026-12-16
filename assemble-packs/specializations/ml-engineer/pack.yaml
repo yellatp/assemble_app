@@ -1,0 +1,13 @@
+id: ai.ml-engineer
+display_name: ML Engineer
+specialization: ai.ml-engineer
+type: specialization
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+competencies:
+  - {id: model-building, core: true}
+  - {id: evaluation, core: true}
+  - {id: data, core: true}
+  - {id: deployment, core: true}
+diagnostic: diagnostic.yaml

@@ -1,0 +1,56 @@
+id: sde.backend.fix-slow-search
+version: 1.0.0
+kind: standard
+experience_band: entry
+sequence: 3
+requires_sectors: []
+specialization: sde.backend
+requires_capabilities: [audit_trail]
+competencies: [query-performance, data-integrity]
+title: "Fix slow {{entity.write}} search"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [logs/api.log, db/query.sql, src/service.py]
+evidence_on_request:
+  - {id: query-plan-log, label: "Ask the database team for the query plan", file: logs/query-plan.log}
+investigate:
+  required_citations: 2
+  max_citations: 3
+  accepted_citations: ["logs/api.log:3", "db/query.sql:4", "logs/query-plan.log:6"]
+  root_causes:
+    - {id: leading-wildcard, text: "The search uses a leading wildcard, so the key index cannot be used", correct: true}
+    - {id: slow-disk, text: "The disk is too slow for any query", correct: false}
+    - {id: bad-rounding, text: "Amounts are rounded before comparison", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: normalized-index, points: 100, text: "Store a normalized search key in an index and query it by exact match"}
+    - {id: result-cache, points: 20, text: "Cache every search result forever"}
+    - {id: read-replica, points: 30, text: "Send the same full scan to a read replica"}
+    - {id: wider-timeout, points: 0, text: "Raise the timeout so the scan finishes"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: indexed-lookup, file: tests/test_indexed_lookup.py, critical: true}
+    - {id: updated-index, file: tests/test_updated_index.py, critical: true}
+    - {id: missing-key, file: tests/test_missing_key.py, critical: false}
+defend:
+  questions:
+    - What does an index on a normalized key not help with?
+    - What must happen to the index when a record changes?
+  checklist:
+    - Names the write cost of maintaining an index
+    - Explains why a leading wildcard does not use the key index
+reflect:
+  report_prompt: Tell the product owner what happened and what changes, in five sentences.
+  checklist:
+    - States the user impact
+    - States the fix and one remaining risk
+scoring:
+  thinking: {citations: 50, root_cause: 50}
+  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  practical: {tests: 100}

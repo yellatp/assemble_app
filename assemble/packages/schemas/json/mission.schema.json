@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assemble.dev/schemas/mission.schema.json",
+  "title": "Assemble mission template",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "kind",
+    "experience_band",
+    "sequence",
+    "requires_sectors",
+    "specialization",
+    "requires_capabilities",
+    "competencies",
+    "title",
+    "brief",
+    "reference_answer",
+    "hints",
+    "evidence",
+    "evidence_on_request",
+    "investigate",
+    "decide",
+    "build",
+    "defend",
+    "reflect",
+    "scoring"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "kind": {
+      "type": "string",
+      "enum": ["standard", "transfer", "capstone", "bridge", "starter"]
+    },
+    "experience_band": {
+      "type": "string",
+      "enum": ["foundation", "entry", "practitioner", "advanced"]
+    },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "requires_sectors": { "type": "array", "items": { "type": "string" } },
+    "specialization": { "type": "string", "minLength": 1 },
+    "requires_capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "competencies": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "title": { "type": "string", "minLength": 1 },
+    "brief": { "type": "string", "minLength": 1 },
+    "reference_answer": { "type": "string", "minLength": 1 },
+    "hints": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "evidence_on_request": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "file"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "investigate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_citations", "max_citations", "accepted_citations", "root_causes"],
+      "properties": {
+        "required_citations": { "type": "integer", "minimum": 1 },
+        "max_citations": { "type": "integer", "minimum": 1 },
+        "accepted_citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "root_causes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "correct"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 },
+              "correct": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "decide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason_required", "options"],
+      "properties": {
+        "reason_required": { "type": "boolean" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "points", "text"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "points": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime", "starter", "time_limit_seconds", "tests"],
+      "properties": {
+        "runtime": { "type": "string", "enum": ["python", "sql", "document"] },
+        "starter": { "type": "string", "minLength": 1 },
+        "solution": { "type": "string", "minLength": 1 },
+        "time_limit_seconds": { "type": "integer", "minimum": 1 },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "file", "critical"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "file": { "type": "string", "minLength": 1 },
+              "critical": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "defend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions", "checklist"],
+      "properties": {
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "checklist": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "reflect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_prompt", "checklist"],
+      "properties": {
+        "report_prompt": { "type": "string", "minLength": 1 },
+        "checklist": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thinking", "judgment", "practical"],
+      "properties": {
+        "thinking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citations", "root_cause"],
+          "properties": {
+            "citations": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "root_cause": { "type": "integer", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "judgment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decision", "defense_checklist", "report_checklist"],
+          "properties": {
+            "decision": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "defense_checklist": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "report_checklist": { "type": "integer", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "practical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tests"],
+          "properties": {
+            "tests": { "type": "integer", "minimum": 0, "maximum": 100 }
+          }
+        }
+      }
+    }
+  }
+}

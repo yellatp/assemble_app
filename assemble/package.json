@@ -1,0 +1,37 @@
+{
+  "name": "assemble-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "app",
+    "packages/core-ui",
+    "packages/runners",
+    "packages/schemas",
+    "tools/pack-cli",
+    "tests/e2e"
+  ],
+  "engines": {
+    "node": "=26.13.1",
+    "npm": "=11.20.0"
+  },
+  "scripts": {
+    "setup": "npm ci && cargo fetch --manifest-path Cargo.toml --locked",
+    "dev": "npm run tauri:dev --workspace @assemble/app",
+    "test": "npm run test --workspaces --if-present && cargo test --manifest-path Cargo.toml --locked",
+    "build": "npm run tauri:build --workspace @assemble/app",
+    "pack:validate": "node tools/pack-cli/src/main.ts validate",
+    "pack:verify": "node tools/pack-cli/src/main.ts verify",
+    "lint": "eslint . && prettier --check \"app/src/**/*.{ts,tsx,css}\" \"app/*.{ts,json,html}\" \"packages/**/*.{ts,tsx,json}\" \"tools/**/*.{ts,json}\" \"tests/**/*.{ts,json}\" \"*.json\" \"*.js\" \".github/**/*.yml\"",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript-eslint": "8.74.0"
+  }
+}

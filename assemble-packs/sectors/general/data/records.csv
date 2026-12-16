@@ -1,0 +1,5 @@
+record_id,actor_id,idempotency_key,amount_cents,created_at,status,description
+rec-0001,user-2049,key-881,2500,2026-11-26T09:14:03Z,committed,Synthetic record 0001
+rec-0002,user-2050,key-882,4000,2026-11-26T09:15:03Z,committed,Synthetic record 0002
+rec-0003,user-2049,key-883,1250,2026-11-26T10:02:11Z,committed,Synthetic record 0003
+rec-0004,user-2051,key-884,9900,2026-11-26T10:20:45Z,committed,Synthetic record 0004

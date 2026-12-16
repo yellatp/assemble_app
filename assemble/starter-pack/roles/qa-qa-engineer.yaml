@@ -1,0 +1,19 @@
+role_id: qa.qa-engineer
+family: qa
+title: QA Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the QA Engineer role. Their target competencies are: Test design, Automation, Bug triage, Quality. Coach them to think, judge and build like a QA Engineer — never just recall answers."
+skills:
+  - id: test-design
+    label: "Test design"
+    weight: 30
+  - id: automation
+    label: "Automation"
+    weight: 25
+  - id: bug-triage
+    label: "Bug triage"
+    weight: 25
+  - id: quality
+    label: "Quality"
+    weight: 20

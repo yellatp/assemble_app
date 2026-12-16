@@ -1,0 +1,19 @@
+role_id: sde.frontend
+family: sde
+title: Frontend Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Frontend Engineer role. Their target competencies are: Programming, System design, Testing, Collaboration. Coach them to think, judge and build like a Frontend Engineer — never just recall answers."
+skills:
+  - id: programming
+    label: "Programming"
+    weight: 30
+  - id: system-design
+    label: "System design"
+    weight: 25
+  - id: testing
+    label: "Testing"
+    weight: 25
+  - id: collaboration
+    label: "Collaboration"
+    weight: 20

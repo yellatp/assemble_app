@@ -2,6 +2,7 @@ import {
   BadgeCheck,
   CircleQuestionMark,
   Clock,
+  Download,
   House,
   ListChecks,
   Mic,
@@ -18,6 +19,7 @@ export type RouteId =
   | "targets"
   | "progress"
   | "missions"
+  | "path"
   | "interview"
   | "history"
   | "evidence"
@@ -74,6 +76,14 @@ export const routes: AppRoute[] = [
     path: "/missions",
     label: "Missions",
     icon: ListChecks,
+    section: "learn",
+    sidebar: true,
+  },
+  {
+    id: "path",
+    path: "/path",
+    label: "Download path",
+    icon: Download,
     section: "learn",
     sidebar: true,
   },

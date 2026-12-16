@@ -40,6 +40,7 @@ import {
 import { DiagnosticsChecks } from "./screens/DiagnosticsChecks";
 import { AiSettings } from "./screens/AiSettings";
 import { MissionsScreen } from "./screens/MissionsScreen";
+import { PathSetupScreen } from "./screens/PathSetupScreen";
 import { applyThemeSetting, loadThemeSetting, saveThemeSetting, type ThemeSetting } from "./theme";
 
 const ACTION_ERROR = "We couldn't save that change. Please try again.";
@@ -278,7 +279,9 @@ export default function App() {
           />
         );
       case "missions":
-        return <MissionsScreen />;
+        return <MissionsScreen onOpenPath={() => navigate("/path")} />;
+      case "path":
+        return <PathSetupScreen onOpenMissions={() => navigate("/missions")} />;
       case "interview":
         return (
           <EmptyScreen

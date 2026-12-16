@@ -357,9 +357,9 @@ describe("WorkspaceScreen", () => {
     expect(html).not.toContain("The retry was processed as a new transfer");
   });
 
-  it("uses a local Monaco host for Build", () => {
+  it("uses a plain textarea editor for Build", () => {
     const html = renderToStaticMarkup(createElement(WorkspaceScreen, makeWorkspaceProps("build")));
-    expect(html).toContain('id="mission-code-editor"');
+    expect(html).toContain('class="workspace-code-editor"');
     expect(html).toContain('aria-label="Mission code editor"');
     expect(html).not.toContain('class="code-editor"');
     expect(html).toContain('id="mission-run-checks"');

@@ -1,61 +1,133 @@
 import { useEffect, useState } from "react";
-import { getStarterMission, type MissionView } from "../mission-api";
+import { getMissionQueue, getStarterMission, type MissionSummary } from "../mission-api";
 import { MissionWorkspace } from "../StarterWorkspace";
 
-type MissionLoadState = {
-  status: "loading" | "ready" | "error";
-  mission: MissionView | null;
+const BAND_LABELS: Record<string, string> = {
+  foundation: "Foundation",
+  entry: "Entry",
+  practitioner: "Mid",
+  advanced: "Senior",
 };
 
-export function MissionsScreen() {
-  const [reloadToken, setReloadToken] = useState(0);
-  const [state, setState] = useState<MissionLoadState>({
+type LoadState = {
+  status: "loading" | "ready" | "error";
+  installed: MissionSummary[];
+  starterKey: string | null;
+  starterTitle: string;
+};
+
+export type MissionsScreenProps = {
+  onOpenPath: () => void;
+};
+
+export function MissionsScreen({ onOpenPath }: MissionsScreenProps) {
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [state, setState] = useState<LoadState>({
     status: "loading",
-    mission: null,
+    installed: [],
+    starterKey: null,
+    starterTitle: "Starter tutorial",
   });
 
   useEffect(() => {
     let active = true;
-    getStarterMission()
-      .then((mission) => {
-        if (active) setState({ status: "ready", mission });
+    Promise.all([getMissionQueue(), getStarterMission()])
+      .then(([installed, starter]) => {
+        if (!active) return;
+        setState({
+          status: "ready",
+          installed,
+          starterKey: starter.mission_key,
+          starterTitle: starter.title,
+        });
       })
       .catch(() => {
-        if (active) setState({ status: "error", mission: null });
+        if (active) setState((previous) => ({ ...previous, status: "error" }));
       });
     return () => {
       active = false;
     };
-  }, [reloadToken]);
+  }, []);
+
+  if (selectedKey) {
+    return (
+      <div className="screen" aria-label="Mission workspace">
+        <div className="screen-actions">
+          <button onClick={() => setSelectedKey(null)} type="button">
+            ← Back to missions
+          </button>
+        </div>
+        <MissionWorkspace missionKey={selectedKey} />
+      </div>
+    );
+  }
 
   if (state.status === "loading") {
     return (
       <section className="screen" aria-label="Missions">
         <h2>Missions</h2>
-        <p role="status">Loading your mission…</p>
+        <p role="status">Loading your missions…</p>
       </section>
     );
   }
 
-  if (state.status === "error" || !state.mission) {
+  if (state.status === "error") {
     return (
       <section className="screen" aria-label="Missions">
         <h2>Missions</h2>
         <p role="alert">
-          We couldn't load your mission. Your saved work is still on this computer.
+          We couldn't load your missions. Your saved work is still on this computer.
         </p>
-        <button
-          onClick={() => {
-            setState({ status: "loading", mission: null });
-            setReloadToken((value) => value + 1);
-          }}
-          type="button"
-        >
-          Try again
-        </button>
+        <div className="screen-actions">
+          <button
+            onClick={() => setState((previous) => ({ ...previous, status: "loading" }))}
+            type="button"
+          >
+            Try again
+          </button>
+        </div>
       </section>
     );
   }
 
-  return <MissionWorkspace missionKey={state.mission.mission_key} />;
+  const hasInstalled = state.installed.length > 0;
+
+  return (
+    <section className="screen" aria-label="Missions">
+      <h2>Missions</h2>
+      {!hasInstalled ? (
+        <p className="empty-state">
+          Your chosen path isn't downloaded yet. Download it to unlock your role's missions.
+        </p>
+      ) : null}
+      {!hasInstalled ? (
+        <div className="screen-actions">
+          <button onClick={onOpenPath} type="button">
+            Download your path
+          </button>
+        </div>
+      ) : null}
+      <ul className="mission-board-list">
+        {state.starterKey ? (
+          <li data-mission-key={state.starterKey}>
+            <button onClick={() => setSelectedKey(state.starterKey)} type="button">
+              <strong>{state.starterTitle}</strong>
+              <span>Tutorial</span>
+            </button>
+          </li>
+        ) : null}
+        {state.installed.map((mission) => (
+          <li data-mission-key={mission.mission_key} key={mission.mission_key}>
+            <button onClick={() => setSelectedKey(mission.mission_key)} type="button">
+              <strong>{mission.title}</strong>
+              <span>
+                {BAND_LABELS[mission.experience_band] ?? mission.experience_band}
+                {mission.sector_id ? ` · ${mission.sector_id}` : ""}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }

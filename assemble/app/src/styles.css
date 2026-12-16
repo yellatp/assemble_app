@@ -942,6 +942,42 @@ button:disabled {
   color: var(--warn);
 }
 
+.setup-download {
+  display: grid;
+  gap: var(--space);
+  grid-template-columns: max-content 1fr;
+  margin: calc(var(--space) * 2) 0;
+}
+
+.setup-download dt {
+  color: var(--muted);
+}
+
+.setup-download dd {
+  margin: 0;
+}
+
+.mission-board-list button {
+  align-items: baseline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.mission-board-list button strong {
+  font-size: 15px;
+}
+
+.mission-board-list button span {
+  color: var(--muted);
+}
+
 .setup-coming-later {
   border-top: 1px solid var(--line);
   margin-top: calc(var(--space) * 3);

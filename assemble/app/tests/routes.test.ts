@@ -14,6 +14,7 @@ describe("routes", () => {
       "Home",
       "Progress",
       "Missions",
+      "Download path",
       "Interview Studio",
       "History",
       "Evidence",

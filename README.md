@@ -1,6 +1,10 @@
-# Assemble
+<p align="center">
+  <img src="logo.png" alt="Assemble logo" width="200" />
+</p>
 
-**Initiate. Gradient. Propagate.**
+<h1 align="center">Assemble</h1>
+
+<p align="center"><strong>Initiate. Gradient. Propagate.</strong></p>
 
 A local-first desktop app that turns learners into capable professionals — developers, ML
 engineers, data scientists, and more — through real missions, mock interviews, and evidence

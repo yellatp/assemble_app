@@ -2,7 +2,7 @@ name: Assemble
 bundleIdentifier: dev.assemble.desktop
 maxSectors: 2
 catalogUrl: http://127.0.0.1:8765/catalog.json
-catalogPublicKey: 44398e1cd1a93b7fce18fc41d78ea00ecb05dce5b6d6d17b7fd98d5f4b725289
+catalogPublicKey: 533c37233a1fb53def8c8361758688e5c55f81c799875d15ca80ea02f1d899b7
 fixedInstall:
   rootPack: sde.backend
   band: Entry

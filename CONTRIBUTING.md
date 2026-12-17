@@ -57,21 +57,22 @@ Missions live under `assemble-packs/specializations/<pack>/missions/<mission>/`:
 `mission.yaml` essentials:
 
 ```yaml
-id: analytics.data-analyst.revenue-trends
+id: analytics.data-analyst.debug-duplicate-join
 version: 1.0.0
 kind: standard
-simulation_type: analyze          # build | debug | analyze | design | respond
-experience_band: entry            # entry | practitioner | advanced
+simulation_type: debug             # build | debug | analyze | design | respond
+experience_band: entry             # entry | practitioner | advanced
 sequence: 1
 requires_sectors: []
 specialization: analytics.data-analyst
 requires_capabilities: []
-competencies: [sql, statistics]
-title: "Revenue trends"
+competencies: [sql]
+skills: [da.sql.select, da.sql.aggregate, da.sql.join]
+title: "Debug a doubled revenue total"
 brief: brief.md
 reference_answer: reference.md
 hints: hints.md
-evidence: [src/service.py]
+evidence: [evidence/revenue_query.sql, evidence/joined_sample.csv]
 # ... investigate / decide / build / defend / reflect / scoring sections ...
 ```
 

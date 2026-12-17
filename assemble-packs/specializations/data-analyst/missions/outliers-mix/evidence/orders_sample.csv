@@ -1,0 +1,10 @@
+order_id,segment,amount,month
+O-0001,consumer,59.09,prev
+O-0002,consumer,50.47,prev
+O-0003,consumer,58.65,prev
+O-0351,enterprise,282.67,curr
+O-0352,enterprise,288.67,curr
+O-0353,enterprise,292.18,curr
+O-0401,consumer,4744.1,curr
+O-0402,consumer,4821.08,curr
+O-0403,consumer,4649.6,curr

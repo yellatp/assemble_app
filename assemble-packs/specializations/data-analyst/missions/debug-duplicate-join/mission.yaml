@@ -1,0 +1,59 @@
+id: analytics.data-analyst.debug-duplicate-join
+version: 1.0.0
+kind: standard
+simulation_type: debug
+experience_band: entry
+sequence: 1
+requires_sectors: []
+specialization: analytics.data-analyst
+requires_capabilities: []
+competencies: [sql]
+skills: [da.sql.select, da.sql.aggregate, da.sql.join]
+title: "Debug a doubled revenue total"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/revenue_query.sql, evidence/joined_sample.csv]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/revenue_query.sql:4"]
+  root_causes:
+    - {id: join-duplicates, text: "The join to attributions duplicates each order, so the same amount is summed once per attribution row", correct: true}
+    - {id: wrong-sign, text: "The amounts are stored with the wrong sign", correct: false, why_wrong: "The orders table stores positive amounts; the join, not the sign, doubles the total."}
+    - {id: missing-orders, text: "Some orders are missing from the dataset", correct: false, why_wrong: "Every order is present; the total is too high, not too low."}
+decide:
+  reason_required: true
+  options:
+    - {id: aggregate-orders, points: 100, text: "Aggregate the orders table directly, then join only if channel detail is needed"}
+    - {id: distinct-amount, points: 60, text: "Use SUM(DISTINCT amount)", why_wrong: "Two different orders can share the same amount, so DISTINCT would under-count them."}
+    - {id: group-channel, points: 20, text: "GROUP BY channel and SUM", why_wrong: "An order appears under two channels, so it is still counted twice."}
+    - {id: recheck, points: 0, text: "Re-check the numbers by hand", why_wrong: "Re-checking does not fix the join."}
+build:
+  runtime: sql
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: orders, file: data/orders.sql}
+    - {id: attributions, file: data/attributions.sql}
+  tests:
+    - {id: revenue-summary, name: "True revenue matches the orders table", file: tests/test_revenue.py, critical: true}
+defend:
+  questions:
+    - Why does joining to attributions double the revenue?
+    - When is SUM(DISTINCT amount) the wrong fix?
+  checklist:
+    - Names that each order has two attribution rows
+    - Explains that DISTINCT collapses equal amounts from different orders
+reflect:
+  report_prompt: In three sentences, explain the bug, the fix, and one guardrail that would catch it next time.
+  checklist:
+    - States the join caused row multiplication
+    - States the fixed query
+    - States one guardrail (e.g., verify row counts after a join)
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

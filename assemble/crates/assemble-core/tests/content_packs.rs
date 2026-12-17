@@ -217,52 +217,20 @@ fn find_bundle_or_none<'a>(
 }
 
 #[test]
-fn sector_scenarios_override_brief_per_sector() {
+fn sector_neutral_missions_keep_the_base_brief() {
     let packs_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../assemble-packs");
     if !packs_root.is_dir() {
         return; // content repo not present in this checkout
     }
     let bundles = load_content_packs(&packs_root).expect("real content packs must load");
-    assert_eq!(
-        find_bundle(
+    for sector in ["banking", "healthcare", "insurance", "general"] {
+        let bundle = find_bundle(
             &bundles,
-            "analytics.data-analyst.revenue-trends",
-            Some("banking")
-        )
-        .mission
-        .brief,
-        "brief.banking.md"
-    );
-    assert_eq!(
-        find_bundle(
-            &bundles,
-            "analytics.data-analyst.revenue-trends",
-            Some("healthcare")
-        )
-        .mission
-        .brief,
-        "brief.healthcare.md"
-    );
-    assert_eq!(
-        find_bundle(
-            &bundles,
-            "analytics.data-analyst.revenue-trends",
-            Some("insurance")
-        )
-        .mission
-        .brief,
-        "brief.insurance.md"
-    );
-    assert_eq!(
-        find_bundle(
-            &bundles,
-            "analytics.data-analyst.revenue-trends",
-            Some("general")
-        )
-        .mission
-        .brief,
-        "brief.md"
-    );
+            "analytics.data-analyst.debug-duplicate-join",
+            Some(sector),
+        );
+        assert_eq!(bundle.mission.brief, "brief.md");
+    }
 }
 
 #[test]
@@ -295,15 +263,19 @@ fn bundled_packs_install_offline_and_strip_solution() {
     let analyst = active.join("analytics.data-analyst-1.0.0");
     assert!(
         analyst
-            .join("missions/revenue-trends/src/service.py")
+            .join("missions/debug-duplicate-join/src/service.py")
             .is_file()
     );
-    assert!(!analyst.join("missions/revenue-trends/solution").exists());
+    assert!(
+        !analyst
+            .join("missions/debug-duplicate-join/solution")
+            .exists()
+    );
 
     let bundles = load_content_packs(&active).expect("installed packs load");
     let analyst_bundle = bundles
         .iter()
-        .find(|bundle| bundle.mission.id == "analytics.data-analyst.revenue-trends")
+        .find(|bundle| bundle.mission.id == "analytics.data-analyst.debug-duplicate-join")
         .expect("analyst bundle");
     assert!(analyst_bundle.mission.build.solution.is_none());
 
@@ -321,23 +293,23 @@ fn data_files_are_bundled_and_typed() {
     let bundles = load_content_packs(&packs_root).expect("real content packs must load");
     let bundle = find_bundle(
         &bundles,
-        "analytics.data-analyst.revenue-trends",
+        "analytics.data-analyst.debug-duplicate-join",
         Some("insurance"),
     );
     assert_eq!(bundle.mission.build.runtime, RuntimeKind::Sql);
-    assert!(bundle.file("data/claims.csv").is_some());
-    assert!(bundle.file("data/claims.sql").is_some());
+    assert!(bundle.file("data/orders.sql").is_some());
+    assert!(bundle.file("data/attributions.sql").is_some());
     assert_eq!(bundle.mission.build.data.len(), 2);
     assert_eq!(
         bundle.mission.build.tests[0].name.as_deref(),
-        Some("Claim summary matches the dataset")
+        Some("True revenue matches the orders table")
     );
     let view = mission_view(bundle);
     assert_eq!(view.build.data_files.len(), 2);
-    assert_eq!(view.build.data_files[0].kind, "csv");
+    assert_eq!(view.build.data_files[0].kind, "sql");
     assert_eq!(view.build.data_files[1].kind, "sql");
     assert_eq!(
         view.build.tests[0].name,
-        "Claim summary matches the dataset"
+        "True revenue matches the orders table"
     );
 }

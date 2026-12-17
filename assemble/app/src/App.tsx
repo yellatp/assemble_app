@@ -158,15 +158,13 @@ export default function App() {
     [saveWithRefresh],
   );
 
-  const installTargetFor = useCallback(() => {
-    void installBundled().catch(() => undefined);
-  }, []);
+  const installTargetFor = useCallback(() => installBundled().catch(() => undefined), []);
 
   const handleAddTarget = useCallback(
     (input: TargetInput) =>
       saveWithRefresh(async () => {
         await addTarget(input);
-        installTargetFor();
+        await installTargetFor();
       }),
     [installTargetFor, saveWithRefresh],
   );
@@ -175,7 +173,7 @@ export default function App() {
     (id: string, input: TargetInput) =>
       saveWithRefresh(async () => {
         await updateTarget(id, input);
-        installTargetFor();
+        await installTargetFor();
       }),
     [installTargetFor, saveWithRefresh],
   );

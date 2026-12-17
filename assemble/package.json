@@ -12,8 +12,8 @@
     "tests/e2e"
   ],
   "engines": {
-    "node": "=26.13.1",
-    "npm": "=11.20.0"
+    "node": ">=20 <27",
+    "npm": ">=10 <12"
   },
   "scripts": {
     "setup": "npm ci && cargo fetch --manifest-path Cargo.toml --locked",

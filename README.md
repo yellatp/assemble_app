@@ -95,6 +95,28 @@ commands.
   [`assemble/docs/TESTING.md`](assemble/docs/TESTING.md) — contributor setup and testing.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to contribute roles and missions.
 
+## Feature status
+
+Legend: ✅ working · ⚠️ partial · 🔜 planned
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Desktop app (Windows `.exe`/`.msi`) | ✅ | Tauri 2 + React 19 + Rust |
+| macOS / Linux installers | 🔜 | On the roadmap |
+| Role onboarding (Data Analyst, Data Scientist, ML Engineer) | ✅ | Offline bundled packs |
+| Mission flow (brief → investigate → decide → build → verify → defend → reflect) | ✅ | Synthetic data, planted flaws |
+| Python + SQL sandbox (Pyodide / SQLite WASM) | ✅ | Isolated, timed, no network |
+| Signed pack delivery + offline bundled install | ✅ | Ed25519 + SHA-256 verified |
+| Document intelligence | ✅ | AI context, answer files excluded |
+| AI mentor (hints + rubric feedback) | ⚠️ | Bring-your-own key; live calls unverified |
+| Understanding-based scoring + sub-skill progress + next-mission recommendation | ✅ | Checklists are self-review, not score |
+| Passport (code, reasoning, tests, hints, mentor use) + export | ✅ | Self-recorded, not certification |
+| Backup / restore + diagnostics | ✅ | Local |
+| Mock interviews | 🔜 | Planned |
+| Voice (speech-to-text) | 🔜 | Planned |
+| More roles and content packs | 🔜 | Planned |
+| Public GitHub releases | ⚠️ | Needs owner signing keys + release URL |
+
 ## License
 
 - Application source: see [`assemble/LICENSE`](assemble/LICENSE).

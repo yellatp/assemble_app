@@ -44,7 +44,7 @@ fn profile_input() -> ProfileInput {
 
 fn target_input() -> TargetInput {
     TargetInput {
-        specialization_id: "sde.backend".to_string(),
+        specialization_id: "analytics.data-analyst".to_string(),
         experience_band: "entry".to_string(),
         primary_sector: Some("banking".to_string()),
         secondary_sector: None,
@@ -59,14 +59,27 @@ fn role_catalog_loads_only_available_path_metadata() {
     assert_eq!(view.families.len(), 16);
     assert_eq!(view.specializations.len(), 32);
     assert_eq!(view.sectors.len(), 33);
-    let role = catalog.specialization("sde.backend").expect("backend role");
+    let available: Vec<&str> = view
+        .specializations
+        .iter()
+        .filter(|role| role.available)
+        .map(|role| role.id.as_str())
+        .collect();
+    assert_eq!(available.len(), 3);
+    for id in [
+        "ai.ml-engineer",
+        "analytics.data-analyst",
+        "data-science.data-scientist",
+    ] {
+        assert!(available.contains(&id), "missing available role {id}");
+    }
+    let role = catalog
+        .specialization("analytics.data-analyst")
+        .expect("data analyst role");
     assert!(role.view.available);
-    assert_eq!(role.view.family_id, "sde");
+    assert_eq!(role.view.family_id, "analytics");
     assert_eq!(role.view.bands, vec!["entry"]);
-    assert_eq!(
-        role.view.sectors_with_missions,
-        vec!["banking", "healthcare"]
-    );
+    assert!(role.view.sectors_with_missions.is_empty());
     assert_eq!(
         role.view
             .skills
@@ -74,6 +87,13 @@ fn role_catalog_loads_only_available_path_metadata() {
             .map(|skill| skill.weight)
             .sum::<i64>(),
         100
+    );
+    assert!(
+        !catalog
+            .specialization("sde.backend")
+            .unwrap()
+            .view
+            .available
     );
     assert!(catalog.sector("banking").unwrap().available);
     assert!(

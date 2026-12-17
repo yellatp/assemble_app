@@ -1,7 +1,7 @@
 role_id: analytics.data-analyst
 family: analytics
 title: Data Analyst
-bands: [entry, practitioner, advanced]
+bands: [entry]
 sectors_with_missions: []
 guidance: "You are mentoring a learner toward the Data Analyst role. Their target competencies are: SQL, Visualization, Statistics, Communication. Coach them to think, judge and build like a Data Analyst — never just recall answers."
 skills:

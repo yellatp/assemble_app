@@ -18,6 +18,7 @@ type LoadState = {
 
 export function MissionsScreen() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [reload, setReload] = useState(0);
   const [state, setState] = useState<LoadState>({
     status: "loading",
     installed: [],
@@ -43,7 +44,7 @@ export function MissionsScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [reload]);
 
   if (selectedKey) {
     return (
@@ -74,7 +75,10 @@ export function MissionsScreen() {
         <p role="alert">We couldn't load your tasks. Your saved work is still on this computer.</p>
         <div className="screen-actions">
           <button
-            onClick={() => setState((previous) => ({ ...previous, status: "loading" }))}
+            onClick={() => {
+              setState((previous) => ({ ...previous, status: "loading" }));
+              setReload((value) => value + 1);
+            }}
             type="button"
           >
             Try again

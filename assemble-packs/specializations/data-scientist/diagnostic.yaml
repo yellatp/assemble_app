@@ -1,0 +1,46 @@
+questions:
+  - id: diag-stat-001
+    prompt: "A sample is [2, 4, 4, 4, 6]. Which value is the median?"
+    competency: statistical-modeling
+    options:
+      - {id: four, text: "4"}
+      - {id: two, text: "2"}
+      - {id: four-point-two, text: "4.2"}
+      - {id: six, text: "6"}
+    correct_option: four
+  - id: diag-stat-002
+    prompt: "Which statistic is most sensitive to a single extreme outlier?"
+    competency: statistical-modeling
+    options:
+      - {id: mean, text: "The mean"}
+      - {id: median, text: "The median"}
+      - {id: mode, text: "The mode"}
+      - {id: range-none, text: "None of these"}
+    correct_option: mean
+  - id: diag-ml-001
+    prompt: "What does a model's training loss measure?"
+    competency: machine-learning
+    options:
+      - {id: fit, text: "How well the model fits the training data"}
+      - {id: data-size, text: "How large the dataset is"}
+      - {id: time, text: "How long training takes"}
+      - {id: features, text: "How many features exist"}
+    correct_option: fit
+  - id: diag-exp-001
+    prompt: "You compare two model variants on one holdout set. What is the main risk?"
+    competency: experimentation
+    options:
+      - {id: overfit-selection, text: "Choosing the variant that happens to win by chance on that set"}
+      - {id: too-many-features, text: "Using too many features"}
+      - {id: missing-mean, text: "Forgetting to compute the mean"}
+      - {id: slow-training, text: "Training takes too long"}
+    correct_option: overfit-selection
+  - id: diag-comm-001
+    prompt: "A stakeholder asks whether the result is trustworthy. What should you state first?"
+    competency: communication
+    options:
+      - {id: conclusion, text: "The conclusion and the key uncertainty behind it"}
+      - {id: code, text: "The training code"}
+      - {id: hardware, text: "The GPU used"}
+      - {id: opinion, text: "Your personal opinion"}
+    correct_option: conclusion

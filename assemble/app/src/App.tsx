@@ -7,7 +7,7 @@ import {
   archiveTarget,
   getProfile,
   getRoleCatalog,
-  installTarget,
+  installBundled,
   listTargets,
   reorderTargets,
   saveProfile,
@@ -158,19 +158,15 @@ export default function App() {
     [saveWithRefresh],
   );
 
-  const installTargetFor = useCallback((input: TargetInput) => {
-    void installTarget({
-      specializationId: input.specializationId,
-      primarySector: input.primarySector,
-      secondarySector: input.secondarySector,
-    }).catch(() => undefined);
+  const installTargetFor = useCallback(() => {
+    void installBundled().catch(() => undefined);
   }, []);
 
   const handleAddTarget = useCallback(
     (input: TargetInput) =>
       saveWithRefresh(async () => {
         await addTarget(input);
-        installTargetFor(input);
+        installTargetFor();
       }),
     [installTargetFor, saveWithRefresh],
   );
@@ -179,7 +175,7 @@ export default function App() {
     (id: string, input: TargetInput) =>
       saveWithRefresh(async () => {
         await updateTarget(id, input);
-        installTargetFor(input);
+        installTargetFor();
       }),
     [installTargetFor, saveWithRefresh],
   );

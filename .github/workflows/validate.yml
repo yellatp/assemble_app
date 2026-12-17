@@ -28,3 +28,5 @@ jobs:
         run: npm --prefix assemble run pack:verify -- ../assemble-packs
       - name: Check referenced files are tracked
         run: node assemble/tools/check-tracked.mjs
+      - name: Check role availability is consistent
+        run: node assemble/tools/check-availability.mjs

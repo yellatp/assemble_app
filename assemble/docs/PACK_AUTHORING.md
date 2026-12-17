@@ -61,3 +61,17 @@ build:
 - `runtime: sql` missions run through Python's `sqlite3` (no separate SQL engine yet).
 - `tests[].name` is the human-readable label shown to the learner; `id` stays the stable key.
 - Data must be synthetic and deterministic — no real customer, patient, or claim information.
+
+## Role availability
+
+Only roles with published content are offered. Two files declare availability and must agree:
+
+- `assemble/starter-pack/roles/catalog.yaml` — the bundled role picker (family + specialization `available`).
+- `assemble-packs/paths.yaml` — the delivery catalog (`availability: available|coming_later`).
+
+`tools/check-availability.mjs` fails CI when these two sources disagree. When adding a role,
+set its family + specialization `available: true` in `catalog.yaml`, add the matching
+`path_families` entry + specialization pack in `assemble-packs`, and run the check.
+
+The app bundles the available role packs plus the `general` sector as `bundled-packs`
+resources, so first run installs missions offline without a catalog server.

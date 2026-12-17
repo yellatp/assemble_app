@@ -9,7 +9,8 @@ use assemble_core::packs::MissionKey;
 use assemble_core::packs::catalog::{Catalog, CatalogPack};
 use assemble_core::packs::install::{
     DeliveryResult, HttpTransport, RemovalResult, Selection, fetch_signed_catalog,
-    import_bundle as core_import_bundle, install_signed, remove_pack as core_remove_pack,
+    import_bundle as core_import_bundle, install_bundled_packs, install_signed,
+    remove_pack as core_remove_pack,
 };
 use assemble_core::packs::load::{
     MissionBundle, PackType, load_all_pack_manifests, load_content_packs, load_starter_pack,
@@ -51,6 +52,7 @@ use tauri::{AppHandle, Manager};
 
 const APP_CONFIG_RESOURCE: &str = "app.config.yaml";
 const STARTER_PACK_RESOURCE: &str = "starter-pack";
+const BUNDLED_PACKS_RESOURCE: &str = "bundled-packs";
 const DATABASE_FILE: &str = "assemble.sqlite3";
 const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -772,6 +774,42 @@ pub fn install_target(
     };
     reload_installed_registry(&state)?;
     Ok(DeliveryView::from(result))
+}
+
+#[tauri::command]
+pub fn install_bundled(
+    app: AppHandle,
+    state: tauri::State<'_, AppState>,
+) -> std::result::Result<DeliveryView, String> {
+    let resource = app
+        .path()
+        .resolve(BUNDLED_PACKS_RESOURCE, BaseDirectory::Resource)
+        .ok()
+        .filter(|path| path.is_dir())
+        .unwrap_or_else(fallback_bundled_packs_path);
+    log::info!("installing bundled packs from {}", resource.display());
+    let mut pack_ids = state
+        .roles
+        .view()
+        .specializations
+        .iter()
+        .filter(|role| role.available)
+        .map(|role| role.id.clone())
+        .collect::<Vec<_>>();
+    pack_ids.push("general".to_string());
+    let installed = {
+        let storage = state.storage.lock().map_err(storage_lock_error)?;
+        install_bundled_packs(&storage, &state.delivery.app_data_dir, &resource, &pack_ids)
+            .map_err(to_string)?
+    };
+    reload_installed_registry(&state)?;
+    Ok(DeliveryView {
+        catalog_version: 1,
+        installed_pack_ids: installed,
+        mission_keys: Vec::new(),
+        deferred_pack_ids: Vec::new(),
+        activated: true,
+    })
 }
 
 #[tauri::command]
@@ -1678,6 +1716,10 @@ fn fallback_config_path() -> PathBuf {
 
 fn fallback_starter_pack_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../starter-pack")
+}
+
+fn fallback_bundled_packs_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../assemble-packs")
 }
 
 fn to_string(error: CoreError) -> String {

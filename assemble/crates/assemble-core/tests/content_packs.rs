@@ -1,9 +1,11 @@
+use assemble_core::packs::install::install_bundled_packs;
 use assemble_core::packs::load::{
     MissionBundle, MissionKey, MissionKind, RuntimeKind, load_content_packs, load_starter_pack,
 };
 use assemble_core::packs::registry::{MissionOrigin, MissionRegistry};
 use assemble_core::packs::view::mission_view;
 use assemble_core::storage::Storage;
+use std::fs;
 use std::path::{Path, PathBuf};
 
 fn fixture(name: &str) -> PathBuf {
@@ -261,6 +263,53 @@ fn sector_scenarios_override_brief_per_sector() {
         .brief,
         "brief.md"
     );
+}
+
+#[test]
+fn bundled_packs_install_offline_and_strip_solution() {
+    let packs_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../assemble-packs");
+    if !packs_root.is_dir() {
+        return; // content repo not present in this checkout
+    }
+    let suffix = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let db = std::env::temp_dir().join(format!("assemble-bundled-{suffix}.db"));
+    let app_data = std::env::temp_dir().join(format!("assemble-bundled-data-{suffix}"));
+    let _ = fs::remove_file(&db);
+    let _ = fs::remove_dir_all(&app_data);
+    let storage = Storage::open(&db).expect("storage opens");
+    let pack_ids = vec![
+        "analytics.data-analyst".to_string(),
+        "ai.ml-engineer".to_string(),
+        "data-science.data-scientist".to_string(),
+        "general".to_string(),
+    ];
+    let installed =
+        install_bundled_packs(&storage, &app_data, &packs_root, &pack_ids).expect("install");
+    assert_eq!(installed.len(), 4);
+    assert_eq!(storage.list_installed_packs().expect("list").len(), 4);
+
+    let active = app_data.join("packs").join("active");
+    let analyst = active.join("analytics.data-analyst-1.0.0");
+    assert!(
+        analyst
+            .join("missions/revenue-trends/src/service.py")
+            .is_file()
+    );
+    assert!(!analyst.join("missions/revenue-trends/solution").exists());
+
+    let bundles = load_content_packs(&active).expect("installed packs load");
+    let analyst_bundle = bundles
+        .iter()
+        .find(|bundle| bundle.mission.id == "analytics.data-analyst.revenue-trends")
+        .expect("analyst bundle");
+    assert!(analyst_bundle.mission.build.solution.is_none());
+
+    drop(storage);
+    let _ = fs::remove_file(&db);
+    let _ = fs::remove_dir_all(&app_data);
 }
 
 #[test]

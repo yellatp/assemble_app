@@ -53,7 +53,11 @@
     ],
     "resources": {
       "../app.config.yaml": "app.config.yaml",
-      "../../starter-pack": "starter-pack"
+      "../../starter-pack": "starter-pack",
+      "../../../assemble-packs/specializations/data-analyst": "bundled-packs/specializations/data-analyst",
+      "../../../assemble-packs/specializations/ml-engineer": "bundled-packs/specializations/ml-engineer",
+      "../../../assemble-packs/specializations/data-scientist": "bundled-packs/specializations/data-scientist",
+      "../../../assemble-packs/sectors/general": "bundled-packs/sectors/general"
     }
   }
 }

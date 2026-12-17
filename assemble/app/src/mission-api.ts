@@ -473,6 +473,10 @@ export function installTarget(input: {
   });
 }
 
+export function installBundled(): Promise<InstallReport> {
+  return invoke<InstallReport>("install_bundled");
+}
+
 export function getDiagnostic(): Promise<DiagnosticView> {
   return invoke<DiagnosticView>("get_diagnostic");
 }

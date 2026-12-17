@@ -1,7 +1,7 @@
 role_id: data-science.data-scientist
 family: data-science
 title: Data Scientist
-bands: [entry, practitioner, advanced]
+bands: [entry]
 sectors_with_missions: []
 guidance: "You are mentoring a learner toward the Data Scientist role. Their target competencies are: Statistical modeling, Machine learning, Experimentation, Communication. Coach them to think, judge and build like a Data Scientist — never just recall answers."
 skills:

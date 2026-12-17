@@ -1,6 +1,6 @@
 use crate::error::{Error, Result};
 use crate::packs::catalog::{Catalog, SignedCatalog};
-use crate::packs::load::load_content_packs;
+use crate::packs::load::{MissionDocument, load_content_packs, read_pack_manifest};
 use crate::packs::verify::{
     MAX_ARCHIVE_BYTES, MAX_CATALOG_BYTES, compare_versions, safe_unpack, verify_app_version,
     verify_pack_bytes, verify_signature,
@@ -212,6 +212,138 @@ pub fn import_bundle(
         selection,
         app_version,
     )
+}
+
+/// Installs the role packs bundled with the application without touching the
+/// network. Bundled packs are trusted application resources (shipped with the
+/// installer), so no catalog signature is required.
+pub fn install_bundled_packs(
+    storage: &Storage,
+    app_data_dir: &Path,
+    bundled_dir: &Path,
+    pack_ids: &[String],
+) -> Result<Vec<String>> {
+    if !bundled_dir.is_dir() {
+        return Ok(Vec::new());
+    }
+    let requested: BTreeSet<&str> = pack_ids.iter().map(String::as_str).collect();
+    let mut sources = BTreeMap::new();
+    for file in discover_pack_files(bundled_dir)? {
+        let pack = read_pack_manifest(&file)?;
+        if !requested.contains(pack.id.as_str()) {
+            continue;
+        }
+        let source = file
+            .parent()
+            .ok_or_else(|| Error::Pack("bundled pack has no parent directory".to_string()))?
+            .to_path_buf();
+        sources.insert(pack.id.clone(), (pack, source));
+    }
+
+    let active_dir = app_data_dir.join("packs").join("active");
+    fs::create_dir_all(&active_dir)?;
+    let mut desired: BTreeMap<String, InstalledPack> = storage
+        .list_installed_packs()?
+        .into_iter()
+        .map(|pack| (pack.pack_id.clone(), pack))
+        .collect();
+    let installed_at = now();
+    let mut installed = Vec::new();
+    for (pack_id, (pack, source)) in &sources {
+        if desired
+            .get(pack_id)
+            .is_some_and(|existing| existing.version == pack.version)
+        {
+            installed.push(pack_id.clone());
+            continue;
+        }
+        let target = active_dir.join(pack_dir_name(pack_id, &pack.version));
+        if target.exists() {
+            fs::remove_dir_all(&target)?;
+        }
+        copy_bundled_pack(source, &target)?;
+        desired.insert(
+            pack_id.clone(),
+            InstalledPack {
+                pack_id: pack_id.clone(),
+                pack_type: format!("{:?}", pack.r#type).to_lowercase(),
+                version: pack.version.clone(),
+                sha256: String::new(),
+                state: "active".to_string(),
+                installed_at,
+            },
+        );
+        installed.push(pack_id.clone());
+    }
+    let records: Vec<InstalledPack> = desired.into_values().collect();
+    storage.set_delivery_state(1, &records)?;
+    Ok(installed)
+}
+
+fn discover_pack_files(root: &Path) -> Result<Vec<PathBuf>> {
+    let mut found = Vec::new();
+    let mut pending = vec![root.to_path_buf()];
+    while let Some(current) = pending.pop() {
+        for entry in fs::read_dir(&current)? {
+            let entry = entry?;
+            let kind = entry.file_type()?;
+            if kind.is_symlink() {
+                continue;
+            }
+            if kind.is_dir() {
+                pending.push(entry.path());
+            } else if kind.is_file() && entry.file_name().to_string_lossy() == "pack.yaml" {
+                found.push(entry.path());
+            }
+        }
+    }
+    found.sort();
+    Ok(found)
+}
+
+fn copy_bundled_pack(source: &Path, target: &Path) -> Result<()> {
+    let mut pending = vec![source.to_path_buf()];
+    while let Some(current) = pending.pop() {
+        for entry in fs::read_dir(&current)? {
+            let entry = entry?;
+            let kind = entry.file_type()?;
+            if kind.is_symlink() {
+                continue;
+            }
+            let entry_path = entry.path();
+            let relative = entry_path
+                .strip_prefix(source)
+                .map_err(|_| Error::Pack("bundled pack path escapes its root".to_string()))?;
+            if relative
+                .components()
+                .any(|component| component.as_os_str() == "solution")
+            {
+                continue;
+            }
+            if kind.is_dir() {
+                fs::create_dir_all(target.join(relative))?;
+                pending.push(entry.path());
+                continue;
+            }
+            if !kind.is_file() {
+                continue;
+            }
+            let destination = target.join(relative);
+            if let Some(parent) = destination.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            if entry.file_name().to_string_lossy() == "mission.yaml" {
+                let text = fs::read_to_string(entry.path())?;
+                let mut mission: MissionDocument = noyalib::compat::serde_yaml::from_str(&text)?;
+                mission.build.solution = None;
+                let stripped = noyalib::compat::serde_yaml::to_string(&mission)?;
+                fs::write(destination, stripped)?;
+            } else {
+                fs::copy(entry.path(), &destination)?;
+            }
+        }
+    }
+    Ok(())
 }
 
 pub fn install_signed(

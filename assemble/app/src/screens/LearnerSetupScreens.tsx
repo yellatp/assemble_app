@@ -306,9 +306,10 @@ export type TargetFieldsProps = {
 
 export function TargetFields({ catalog, value, onChange, errors, idPrefix }: TargetFieldsProps) {
   const specialization = catalog.specializations.find((item) => item.id === value.specializationId);
-  const sectors = catalog.sectors.filter((sector) => sector.available);
+  const sectorIds = new Set(specialization?.sectorsWithMissions ?? []);
+  const sectors = catalog.sectors.filter((sector) => sector.available && sectorIds.has(sector.id));
   const specializations = catalog.specializations.filter(
-    (item) => item.available && item.familyId === value.familyId,
+    (item) => item.familyId === value.familyId,
   );
 
   return (
@@ -334,13 +335,12 @@ export function TargetFields({ catalog, value, onChange, errors, idPrefix }: Tar
           }}
           value={value.familyId}
         >
-          {catalog.families
-            .filter((family) => family.available)
-            .map((family) => (
-              <option key={family.id} value={family.id}>
-                {family.title}
-              </option>
-            ))}
+          {catalog.families.map((family) => (
+            <option disabled={!family.available} key={family.id} value={family.id}>
+              {family.title}
+              {family.available ? "" : " — coming later"}
+            </option>
+          ))}
         </select>
       </label>
       <label htmlFor={`${idPrefix}-specialization`}>
@@ -361,8 +361,9 @@ export function TargetFields({ catalog, value, onChange, errors, idPrefix }: Tar
           value={value.specializationId}
         >
           {specializations.map((item) => (
-            <option key={item.id} value={item.id}>
+            <option disabled={!item.available} key={item.id} value={item.id}>
               {item.title}
+              {item.available ? "" : " — coming later"}
             </option>
           ))}
         </select>
@@ -381,38 +382,46 @@ export function TargetFields({ catalog, value, onChange, errors, idPrefix }: Tar
           ))}
         </select>
       </label>
-      <label htmlFor={`${idPrefix}-primary-sector`}>
-        Primary sector
-        <select
-          id={`${idPrefix}-primary-sector`}
-          onChange={(event) => onChange({ ...value, primarySector: event.target.value || null })}
-          value={value.primarySector ?? ""}
-        >
-          <option value="">None</option>
-          {sectors.map((sector) => (
-            <option key={sector.id} value={sector.id}>
-              {sector.title}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label htmlFor={`${idPrefix}-secondary-sector`}>
-        Secondary sector
-        <select
-          id={`${idPrefix}-secondary-sector`}
-          onChange={(event) => onChange({ ...value, secondarySector: event.target.value || null })}
-          value={value.secondarySector ?? ""}
-        >
-          <option value="">None</option>
-          {sectors
-            .filter((sector) => sector.id !== value.primarySector)
-            .map((sector) => (
-              <option key={sector.id} value={sector.id}>
-                {sector.title}
-              </option>
-            ))}
-        </select>
-      </label>
+      {sectors.length > 0 ? (
+        <>
+          <label htmlFor={`${idPrefix}-primary-sector`}>
+            Primary sector
+            <select
+              id={`${idPrefix}-primary-sector`}
+              onChange={(event) =>
+                onChange({ ...value, primarySector: event.target.value || null })
+              }
+              value={value.primarySector ?? ""}
+            >
+              <option value="">None</option>
+              {sectors.map((sector) => (
+                <option key={sector.id} value={sector.id}>
+                  {sector.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label htmlFor={`${idPrefix}-secondary-sector`}>
+            Secondary sector
+            <select
+              id={`${idPrefix}-secondary-sector`}
+              onChange={(event) =>
+                onChange({ ...value, secondarySector: event.target.value || null })
+              }
+              value={value.secondarySector ?? ""}
+            >
+              <option value="">None</option>
+              {sectors
+                .filter((sector) => sector.id !== value.primarySector)
+                .map((sector) => (
+                  <option key={sector.id} value={sector.id}>
+                    {sector.title}
+                  </option>
+                ))}
+            </select>
+          </label>
+        </>
+      ) : null}
       <label htmlFor={`${idPrefix}-date`}>
         Target date, optional
         <input

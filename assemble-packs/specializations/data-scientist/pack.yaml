@@ -1,0 +1,13 @@
+id: data-science.data-scientist
+display_name: Data Scientist
+specialization: data-science.data-scientist
+type: specialization
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+competencies:
+  - {id: statistical-modeling, core: true}
+  - {id: machine-learning, core: true}
+  - {id: experimentation, core: true}
+  - {id: communication, core: true}
+diagnostic: diagnostic.yaml

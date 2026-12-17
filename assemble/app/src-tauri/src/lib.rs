@@ -2,10 +2,11 @@ mod commands;
 
 use commands::get_app_config;
 use commands::{
-    add_target, ask_ai_hint, fetch_catalog, get_ai_config, import_bundle, install_path,
-    install_selected_path, install_target, list_packs, remove_pack, reorder_targets, request_hint,
-    resume_attempt, run_delivery_proof, run_starter_proof, save_ai_config, save_draft,
-    save_profile, set_ai_api_key, start_attempt, submit_step, update_pack, update_target,
+    add_target, ask_ai_hint, fetch_catalog, get_ai_config, import_bundle, install_bundled,
+    install_path, install_selected_path, install_target, list_packs, remove_pack, reorder_targets,
+    request_hint, resume_attempt, run_delivery_proof, run_starter_proof, save_ai_config,
+    save_draft, save_profile, set_ai_api_key, start_attempt, submit_step, update_pack,
+    update_target,
 };
 use commands::{
     answer_diagnostic, archive_target, document_index_status, export_backup, export_diagnostics,
@@ -60,6 +61,7 @@ pub fn run() {
             set_path_selection,
             install_selected_path,
             install_target,
+            install_bundled,
             get_diagnostic,
             answer_diagnostic,
             get_mission_queue,

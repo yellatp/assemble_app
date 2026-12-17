@@ -116,12 +116,9 @@ pub fn validate_target(input: &TargetInput, catalog: &RoleCatalog) -> Result<()>
         .into_iter()
         .flatten()
     {
-        let available = catalog.sector(sector).is_some_and(|value| value.available)
-            && role.view.sectors_with_missions.contains(sector);
+        let available = catalog.sector(sector).is_some_and(|value| value.available);
         if !available {
-            return Err(Error::User(format!(
-                "Sector is not available for this role: {sector}"
-            )));
+            return Err(Error::User(format!("Sector is not available: {sector}")));
         }
     }
     if let Some(date) = &input.target_date {

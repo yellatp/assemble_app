@@ -1,0 +1,58 @@
+id: ai.ml-engineer.preprocessing-skew
+version: 1.0.0
+kind: standard
+simulation_type: debug
+experience_band: entry
+sequence: 4
+requires_sectors: []
+specialization: ai.ml-engineer
+requires_capabilities: []
+competencies: [data, deployment]
+skills: [mle.data.split, mle.data.scale]
+title: "Fix the training/serving skew"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/pipeline.md, data/serving.csv]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/pipeline.md:4"]
+  root_causes:
+    - {id: scaling-skew, text: "Serving passes raw features while training used scaled features, so the model sees a different input distribution", correct: true}
+    - {id: wrong-model, text: "The model weights are wrong", correct: false, why_wrong: "The weights are fine; the inputs are on the wrong scale."}
+    - {id: missing-data, text: "Some features are missing at serving time", correct: false, why_wrong: "Both features are present; they are just not scaled."}
+decide:
+  reason_required: true
+  options:
+    - {id: scale-serving, points: 100, text: "Apply the training scaling inside predict before scoring"}
+    - {id: retrain-raw, points: 60, text: "Retrain the model on raw features", why_wrong: "Retraining works but duplicates work and leaves the pipeline fragile; the skew is the real bug."}
+    - {id: ship-as-is, points: 20, text: "Ship the predictions as-is", why_wrong: "The unscaled inputs produce wrong decisions."}
+    - {id: guess, points: 0, text: "Approve everyone", why_wrong: "Approving everyone ignores the model entirely."}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: serving, file: data/serving.csv}
+  tests:
+    - {id: predict, name: "Predict applies the training scaling", file: tests/test_predict.py, critical: true}
+defend:
+  questions:
+    - Why does unscaled serving input change the predictions?
+    - Where should the scaling live so this cannot happen again?
+  checklist:
+    - States that the input scale changed
+    - States that scaling should live in the serving code
+reflect:
+  report_prompt: In three sentences, explain the bug, the fix, and how to prevent it.
+  checklist:
+    - States the scale mismatch
+    - States scaling inside predict as the fix
+    - States a guardrail (e.g., one shared preprocessing function)
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

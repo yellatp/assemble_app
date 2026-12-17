@@ -1,0 +1,58 @@
+id: ai.ml-engineer.rare-class-recall
+version: 1.0.0
+kind: standard
+simulation_type: analyze
+experience_band: entry
+sequence: 5
+requires_sectors: []
+specialization: ai.ml-engineer
+requires_capabilities: []
+competencies: [evaluation]
+skills: [mle.eval.metric, mle.eval.baseline, mle.eval.holdout]
+title: "Choose the threshold"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/model_report.md]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/model_report.md:2"]
+  root_causes:
+    - {id: threshold-too-high, text: "The 0.9 threshold is too high, so the model only flags the highest-score frauds and misses most of the rare class", correct: true}
+    - {id: model-broken, text: "The model itself is broken", correct: false, why_wrong: "The model ranks frauds well; the decision threshold is what misses them."}
+    - {id: data-wrong, text: "The fraud labels are wrong", correct: false, why_wrong: "The labels are correct; the recall problem comes from the threshold, not the data."}
+decide:
+  reason_required: true
+  options:
+    - {id: lower-threshold, points: 100, text: "Lower the threshold and choose it from precision/recall (or F1), not accuracy"}
+    - {id: keep-threshold, points: 60, text: "Keep the 0.9 threshold because accuracy is high", why_wrong: "High accuracy hides that most frauds are missed."}
+    - {id: retrain, points: 20, text: "Retrain the model with more data", why_wrong: "The model already ranks frauds; retraining does not fix the threshold choice."}
+    - {id: disable, points: 0, text: "Disable the fraud model", why_wrong: "The model is useful; it just needs the right threshold."}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: transactions, file: data/transactions.csv}
+  tests:
+    - {id: threshold-evaluation, name: "Threshold metrics match the data", file: tests/test_evaluate.py, critical: true}
+defend:
+  questions:
+    - Why is accuracy misleading when fraud is rare?
+    - Which metric would you use to pick the threshold and why?
+  checklist:
+    - States that accuracy is dominated by the majority class
+    - Names recall/F1 as the threshold metric
+reflect:
+  report_prompt: In three sentences, tell the fraud team which threshold to use and why.
+  checklist:
+    - States the recall at the high threshold
+    - States the recall at the lower threshold
+    - Recommends choosing the threshold from recall/F1
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

@@ -13,12 +13,12 @@ title: "Fitting a line"
 brief: brief.md
 reference_answer: reference.md
 hints: hints.md
-evidence: [src/service.py, evidence/observations.md]
+evidence: [src/service.py, evidence/data.csv]
 evidence_on_request: []
 investigate:
   required_citations: 1
   max_citations: 1
-  accepted_citations: ["evidence/observations.md:3"]
+  accepted_citations: ["evidence/data.csv:4"]
   root_causes:
     - {id: linear-relationship, text: "The model is linear; the least-squares line is the best straight-line fit", correct: true}
     - {id: data-shuffled, text: "The data is shuffled and must be sorted first", correct: false, why_wrong: "Ordering does not change the least-squares fit; the line is the same for shuffled points."}

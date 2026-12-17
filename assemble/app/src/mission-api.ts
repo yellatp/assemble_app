@@ -500,6 +500,10 @@ export function getProfile(): Promise<ProfileView | null> {
   return invoke<ProfileView | null>("get_profile");
 }
 
+export function resetProfile(): Promise<void> {
+  return invoke<void>("reset_profile");
+}
+
 export function saveProfile(input: ProfileInput): Promise<ProfileView> {
   return invoke<ProfileView>("save_profile", {
     input: {

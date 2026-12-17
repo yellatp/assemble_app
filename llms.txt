@@ -1,0 +1,20 @@
+# Assemble
+
+Local-first Tauri desktop app that turns learners into professionals through role × sector ×
+level missions. Two content areas: the app (`assemble/`) and content packs (`assemble-packs/`).
+
+## Docs
+
+- [README.md](README.md) — what Assemble is and how to run it.
+- [assemble/docs/SPEC.md](assemble/docs/SPEC.md) — product source of truth and hard rules.
+- [assemble/docs/ARCHITECTURE.md](assemble/docs/ARCHITECTURE.md) — module boundaries and data flow.
+- [assemble/docs/ROADMAP.md](assemble/docs/ROADMAP.md) — phase sequencing.
+- [assemble/docs/CURRICULUM.md](assemble/docs/CURRICULUM.md) — curriculum, simulation types, quality model.
+- [assemble/docs/adr/README.md](assemble/docs/adr/README.md) — architecture decision records.
+- [assemble/docs/SECURITY_MODEL.md](assemble/docs/SECURITY_MODEL.md) — keychain, sandbox, and pack verification.
+- [assemble/docs/SETUP.md](assemble/docs/SETUP.md) — environment and toolchain.
+- [assemble/docs/TESTING.md](assemble/docs/TESTING.md) — how tests are organized and run.
+- [assemble/docs/PACK_AUTHORING.md](assemble/docs/PACK_AUTHORING.md) — pack and mission authoring.
+- [assemble/docs/DOCUMENT_LAYER.md](assemble/docs/DOCUMENT_LAYER.md) — document-intelligence layer.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute roles and missions.
+- [roles-sectors.md](roles-sectors.md) — role × sector cardinality and domain groups.

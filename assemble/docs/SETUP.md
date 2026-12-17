@@ -80,3 +80,20 @@ Phase 1 approval covered all four Windows prerequisites. All were installed and 
 - Microsoft C++ Build Tools: added `Microsoft.VisualStudio.Workload.VCTools --includeRecommended`; `vswhere` reports `17.14.37516.0`. See `docs/fixes/logs/FIX-0003-modify-success.log`.
 - WebView2: installed the Evergreen Runtime 158.0.4370.33. See `docs/fixes/logs/FIX-0004-install-diagnosis.log`.
 - macOS Command Line Tools: run `xcode-select --install`; not verified on macOS.
+
+## Backup & restore
+
+Assemble keeps all learner state in one SQLite database (`assemble.sqlite3`) under the app data
+directory, with downloaded packs under `packs/`. Backup and restore use a single JSON envelope.
+
+- **Export** — `export_backup` snapshots the database with SQLite's backup API (safe while the
+  app is running, and WAL journaling is enabled) and records the installed pack references
+  (`id`, `version`, `sha256`).
+- **Restore** — `restore_backup` validates the envelope, restores the database transactionally,
+  and re-fetches the referenced packs from the signed catalog. Packs are immutable, versioned,
+  checksummed content, so they are re-downloaded rather than stored inside the backup.
+- **No secrets** — the envelope contains no API keys; those live only in the OS keychain.
+
+To restore a fresh install, open the app and use the backup restore action with the exported
+envelope. The app re-downloads the packs and resumes the learner's progress. Back up before
+using "Reset all data" in the Profile page, which wipes the database and downloaded packs.

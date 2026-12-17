@@ -4,29 +4,73 @@
 
 <h1 align="center">Assemble</h1>
 
-<p align="center"><strong>Initiate. Gradient. Propagate.</strong></p>
+<p align="center"><strong>A Professional Capability Development Platform</strong></p>
 
-A local-first desktop app that turns learners into capable professionals — developers, ML
-engineers, data scientists, and more — through real missions, mock interviews, and evidence
-of work, not puzzle-bank grinding.
+<p align="center"><em>It's never too late to unlearn and re-learn.</em></p>
 
-> Graduate with more than knowledge. Develop the thinking, judgment, and practical
-> capabilities to operate in a professional environment.
+```
+INITIATE → UNDERSTAND → BUILD → BREAK → FIX → REPEAT
+    ↑                                                │
+    └─────────────── unlearn & re-learn ─────────────┘
+```
+
+Assemble transforms learners into capable professionals — developers, ML engineers, data
+scientists, and more — through real-world missions, AI-guided practice, technical
+simulations, mock interviews, and demonstrable evidence of work.
+
+Move beyond passive learning and puzzle-bank grinding. Develop the technical skills,
+problem-solving ability, judgment, and professional confidence required to operate in
+real-world environments.
+
+**Learn by doing. Grow through practice. Graduate with evidence.**
+
+---
 
 ## What it is
 
-- **Tauri 2 + React 19 + Rust** desktop app with a blueprint-styled, paper-textured UI.
-- A **career-path catalog**: 14 path families, 25 roles, 33 sectors, each with its own AI
-  guidance.
-- **Sandboxed runners** — Python (Pyodide) and SQL (SQLite WASM) in Web Workers, so learners
-  run real code safely offline.
-- **Versioned, signed content packs** — foundation, specialization, sector and bridge packs,
-  delivered and verified against a signed catalog.
-- **Bring-your-own-key AI assistant** — OpenAI, Anthropic, Gemini, DeepSeek, GLM, Qwen,
-  OpenRouter, or any OpenAI-compatible API; keys stay in the OS keychain and the assistant
-  composes role- and sector-specific guidance.
-- A **document-intelligence layer** that hands the AI a compact document map instead of file
-  dumps.
+- **A native desktop application** — built with Tauri 2, React 19, and Rust, distributed as
+  Windows `.exe` / `.msi` installers (macOS and Linux on the roadmap).
+- **Structured career pathways** — a catalog of path families, roles, and sectors, each with
+  its own AI guidance so practice always fits the profession and its industry.
+- **Practical execution environments** — integrated Python and SQL runners (Pyodide and
+  SQLite WASM) that execute learner code inside isolated Web Workers.
+- **AI-powered mentorship** — bring your own API key and work with OpenAI, Anthropic, Gemini,
+  DeepSeek, GLM, Qwen, OpenRouter, or any OpenAI-compatible provider; the assistant composes
+  role- and sector-specific guidance.
+- **Versioned, signed learning content** — foundation, specialization, sector, and bridge
+  packs delivered and verified against a signed catalog.
+- **Document intelligence** — a compact document-mapping layer that gives the AI assistant
+  structured context instead of indiscriminate file dumps.
+- **Privacy-conscious by design** — local execution, OS-keychain credential storage, and
+  controlled data handling.
+
+## How it works
+
+Assemble combines structured learning pathways, practical missions, technical execution
+environments, and AI-guided feedback into one continuous professional-development loop:
+**initiate** a task, **understand** the problem, **build** a solution, **break** and **fix**
+it under realistic constraints, then **repeat** — each cycle unlearning bad habits and
+re-learning better judgment.
+
+Learners build capability through practice and leave with **evidence of what they can
+actually do**, not just what they have memorized.
+
+## Product, experience, and architecture
+
+| Layer | What it means |
+| --- | --- |
+| **Product identity** | Professional capability development — what Assemble does and why it matters. |
+| **User experience** | A desktop-native learning environment — how you install and use it. |
+| **Technical philosophy** | Local-first, AI-powered architecture — how it works and protects your data. |
+
+Local-first is an architectural advantage, not the whole identity: the application runs
+locally while optional online services provide AI and content distribution.
+
+- **Offline execution** — Python and SQL run on your machine; no cloud sandbox, no lag, works
+  on a plane.
+- **Your data stays yours** — progress, mission artifacts, and evidence live locally, not
+  behind a SaaS subscription.
+- **No vendor lock-in on AI** — bring your own API key, stored in the OS keychain.
 
 ## Repository layout
 
@@ -44,10 +88,12 @@ commands.
 - [`assemble/docs/SPEC.md`](assemble/docs/SPEC.md) — product and build specification.
 - [`assemble/docs/ARCHITECTURE.md`](assemble/docs/ARCHITECTURE.md) — system architecture.
 - [`assemble/docs/ROADMAP.md`](assemble/docs/ROADMAP.md) — roadmap.
+- [`assemble/docs/CURRICULUM.md`](assemble/docs/CURRICULUM.md) — curriculum and simulation model.
 - [`assemble/docs/adr/`](assemble/docs/adr/) — architecture decision records.
 - [`assemble/docs/SECURITY_MODEL.md`](assemble/docs/SECURITY_MODEL.md) — security model.
 - [`assemble/docs/SETUP.md`](assemble/docs/SETUP.md) and
   [`assemble/docs/TESTING.md`](assemble/docs/TESTING.md) — contributor setup and testing.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to contribute roles and missions.
 
 ## License
 

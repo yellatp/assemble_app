@@ -325,7 +325,7 @@ export default function App() {
           <LogoMark width={44} />
           <div>
             <h1>Assemble</h1>
-            <p>Initiate. Gradient. Propagate.</p>
+            <p>It's never too late to unlearn and re-learn.</p>
           </div>
         </div>
         {(["learn", "application", "support"] as const).map((section) => (

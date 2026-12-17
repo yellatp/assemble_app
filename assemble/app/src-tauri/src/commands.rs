@@ -187,6 +187,22 @@ pub fn list_targets(
 }
 
 #[tauri::command]
+pub fn reset_profile(state: tauri::State<'_, AppState>) -> std::result::Result<(), String> {
+    {
+        let storage = state.storage.lock().map_err(storage_lock_error)?;
+        storage.wipe_learner_data().map_err(to_string)?;
+    }
+    let active_dir = state.delivery.app_data_dir.join("packs").join("active");
+    if active_dir.is_dir() {
+        fs::remove_dir_all(&active_dir).map_err(|error| error.to_string())?;
+    }
+    if let Ok(mut registry) = state.registry.lock() {
+        registry.replace_installed(Vec::new());
+    }
+    Ok(())
+}
+
+#[tauri::command]
 pub fn add_target(
     state: tauri::State<'_, AppState>,
     input: TargetInput,

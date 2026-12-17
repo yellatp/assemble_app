@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LogoMark } from "../components/LogoMark";
+import { exportBackup, resetProfile, restoreBackup } from "../mission-api";
 import type {
   AvatarColor,
   ProfileInput,
@@ -10,7 +11,7 @@ import type {
   TargetView,
 } from "../mission-api";
 
-export const TAGLINE = "Initiate. Gradient. Propagate.";
+export const TAGLINE = "It's never too late to unlearn and re-learn.";
 export const PROMISE =
   "Graduate with more than knowledge. Develop the thinking, judgment, and practical capabilities to operate in a professional environment.";
 export const PRIVACY_PROMISE = "Everything you do here stays on this computer.";
@@ -722,8 +723,21 @@ export function TargetManager({
         <ul className="target-manager-list">
           {visible.map((target, index) => (
             <li className={target.active ? "active" : undefined} key={target.id}>
-              <span className="target-manager-label">{formatTargetLabel(target, catalog)}</span>
-              {target.active && <span className="target-manager-badge">Active</span>}
+              <button
+                className="target-manager-label"
+                disabled={target.active}
+                onClick={() => {
+                  void onSetActiveTarget(target.id).catch((error) => {
+                    setErrors([
+                      errorMessage(error, "We couldn't switch targets. Please try again."),
+                    ]);
+                  });
+                }}
+                title={target.active ? "Current target" : "Switch to this target"}
+                type="button"
+              >
+                {formatTargetLabel(target, catalog)}
+              </button>
               <span className="target-manager-meta">
                 Created {target.createdAt ? new Date(target.createdAt).toLocaleDateString() : "—"}
               </span>
@@ -738,20 +752,6 @@ export function TargetManager({
                 >
                   Move down
                 </button>
-                {!target.active && (
-                  <button
-                    onClick={() => {
-                      void onSetActiveTarget(target.id).catch((error) => {
-                        setErrors([
-                          errorMessage(error, "We couldn't switch targets. Please try again."),
-                        ]);
-                      });
-                    }}
-                    type="button"
-                  >
-                    Make active
-                  </button>
-                )}
                 <button
                   onClick={() => {
                     setEditingId(target.id);
@@ -826,6 +826,48 @@ export function ProfileScreen({
   );
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const [resetStatus, setResetStatus] = useState("");
+  const [backup, setBackup] = useState("");
+  const [restorePayload, setRestorePayload] = useState("");
+  const [backupStatus, setBackupStatus] = useState("");
+  const [confirmingRestore, setConfirmingRestore] = useState(false);
+
+  const resetAll = async () => {
+    setResetStatus("Resetting…");
+    try {
+      await resetProfile();
+      setResetStatus("Cleared. Restarting on a clean slate…");
+      window.setTimeout(() => window.location.reload(), 900);
+    } catch (error) {
+      setResetStatus(errorMessage(error, "We couldn't reset. Please try again."));
+      setConfirmingReset(false);
+    }
+  };
+
+  const doExport = async () => {
+    setBackupStatus("Exporting…");
+    try {
+      const data = await exportBackup();
+      setBackup(data);
+      await navigator.clipboard.writeText(data);
+      setBackupStatus("Backup copied to your clipboard.");
+    } catch (error) {
+      setBackupStatus(errorMessage(error, "We couldn't export. Please try again."));
+    }
+  };
+
+  const doRestore = async () => {
+    setBackupStatus("Restoring…");
+    try {
+      await restoreBackup(restorePayload.trim());
+      setBackupStatus("Restored. Reloading…");
+      window.setTimeout(() => window.location.reload(), 900);
+    } catch (error) {
+      setBackupStatus(errorMessage(error, "We couldn't restore. Please try again."));
+      setConfirmingRestore(false);
+    }
+  };
 
   const save = async () => {
     const found = validateProfileDraft(draft);
@@ -860,6 +902,78 @@ export function ProfileScreen({
       </div>
       <h2>Your targets</h2>
       <TargetManager {...managerProps} />
+      <div className="backup-section">
+        <h2>Backup &amp; restore</h2>
+        <p>Save your progress to a file or clipboard, and restore it on another computer.</p>
+        <div className="screen-actions">
+          <button onClick={() => void doExport()} type="button">
+            Export backup
+          </button>
+        </div>
+        {backup ? (
+          <label className="backup-field">
+            Backup (copied to clipboard)
+            <textarea readOnly rows={4} value={backup} />
+          </label>
+        ) : null}
+        <label className="backup-field">
+          Restore from backup
+          <textarea
+            onChange={(event) => setRestorePayload(event.currentTarget.value)}
+            placeholder="Paste your backup here"
+            rows={4}
+            value={restorePayload}
+          />
+        </label>
+        {confirmingRestore ? (
+          <div className="screen-actions">
+            <button onClick={() => void doRestore()} type="button">
+              Yes, restore this backup
+            </button>
+            <button onClick={() => setConfirmingRestore(false)} type="button">
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <div className="screen-actions">
+            <button
+              disabled={!restorePayload.trim()}
+              onClick={() => setConfirmingRestore(true)}
+              type="button"
+            >
+              Restore backup
+            </button>
+          </div>
+        )}
+        {backupStatus ? (
+          <p className="ai-settings-status" role="status">
+            {backupStatus}
+          </p>
+        ) : null}
+      </div>
+      <div className="about-danger">
+        <h2>Reset</h2>
+        <p>Delete your profile, targets, progress and downloaded packs to start over.</p>
+        {confirmingReset ? (
+          <div className="screen-actions">
+            <button onClick={() => void resetAll()} type="button">
+              Yes, delete everything
+            </button>
+            <button onClick={() => setConfirmingReset(false)} type="button">
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <button onClick={() => setConfirmingReset(true)} type="button">
+            Reset all data
+          </button>
+        )}
+        {resetStatus ? (
+          <p className="ai-settings-status" role="status">
+            {resetStatus}
+          </p>
+        ) : null}
+      </div>
     </section>
   );
 }

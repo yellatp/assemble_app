@@ -13,8 +13,8 @@ use commands::{
     get_document_map, get_document_section, get_mission, get_mission_queue, get_passport,
     get_profile, get_role_catalog, get_setup_options, get_starter_mission, list_missions,
     list_targets, load_local_packs, record_check_results, reindex_documents,
-    reindex_installed_documents, request_evidence, restore_backup, set_active_target,
-    set_path_selection,
+    reindex_installed_documents, request_evidence, reset_profile, restore_backup,
+    set_active_target, set_path_selection,
 };
 use tauri::Manager;
 
@@ -68,6 +68,7 @@ pub fn run() {
             export_backup,
             restore_backup,
             export_diagnostics,
+            reset_profile,
             document_index_status,
             reindex_documents,
             reindex_installed_documents,

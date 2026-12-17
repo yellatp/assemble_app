@@ -76,7 +76,7 @@ describe("OnboardingScreen", () => {
     expect(labels.every((index) => index >= 0)).toBe(true);
     expect(labels).toEqual([...labels].sort((left, right) => left - right));
     expect(html).toContain("Step 1 of 4");
-    expect(html).toContain("Initiate. Gradient. Propagate.");
+    expect(html).toContain("never too late to unlearn and re-learn.");
     expect(html).toContain(
       "Graduate with more than knowledge. Develop the thinking, judgment, and practical capabilities to operate in a professional environment.",
     );

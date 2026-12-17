@@ -63,7 +63,7 @@ export function LogoMark({ width = 48 }: { width?: number }) {
       width={width}
       height={width}
       role="img"
-      aria-label="Assemble — Initiate · Gradient · Propagate"
+      aria-label="Assemble logo"
     >
       {dots.map((dot, index) => (
         <circle

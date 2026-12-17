@@ -146,6 +146,7 @@ impl Storage {
         }
         let connection = Connection::open(path)?;
         connection.execute_batch("PRAGMA foreign_keys = ON;")?;
+        connection.execute_batch("PRAGMA journal_mode = WAL;")?;
         let transaction = connection.unchecked_transaction()?;
         let has_migration_table: bool = transaction
             .query_row(
@@ -407,6 +408,39 @@ impl Storage {
              ON CONFLICT(key) DO UPDATE SET value = excluded.value",
             params![key, value],
         )?;
+        Ok(())
+    }
+
+    /// Wipe all learner data (profile, targets, attempts, settings, installed packs,
+    /// and the document index) while keeping the schema and migration version intact.
+    pub fn wipe_learner_data(&self) -> Result<()> {
+        self.connection
+            .execute_batch("PRAGMA foreign_keys = OFF;")?;
+        let tables = [
+            "submission",
+            "check_result",
+            "score",
+            "attempt",
+            "diagnostic_answer",
+            "selection",
+            "installed_pack",
+            "catalog_state",
+            "competency_state",
+            "target",
+            "app_setting",
+            "profile",
+            "document_doc_tag",
+            "document_element",
+            "document_reference",
+            "document_section",
+            "document_tag",
+            "document",
+        ];
+        for table in tables {
+            self.connection
+                .execute(&format!("DELETE FROM {table}"), [])?;
+        }
+        self.connection.execute_batch("PRAGMA foreign_keys = ON;")?;
         Ok(())
     }
 

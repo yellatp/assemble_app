@@ -1,6 +1,6 @@
 # Assemble
 
-Assemble is one local-first desktop app that runs a learner's chosen career path. It is not a
+Assemble is one privacy-conscious desktop app that runs a learner's chosen career path. It is not a
 coding-puzzle app, a quiz bank, or a course platform.
 
 This repository holds the Tauri 2 application, its pack loader, learners' local data stores, the

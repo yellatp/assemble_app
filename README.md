@@ -44,6 +44,17 @@ real-world environments.
 - **Privacy-conscious by design** — local execution, OS-keychain credential storage, and
   controlled data handling.
 
+## Download
+
+Prebuilt installers are published on the [releases page](https://github.com/yellatp/assemble_app/releases):
+
+- **Windows 11** — `Assemble_<version>_x64-setup.exe` (NSIS installer) or
+  `Assemble_<version>_x64_en-US.msi`.
+- **macOS 13+** — `.dmg` installers for Apple silicon and Intel.
+
+Installed builds check for updates automatically (signed updater). To build from source instead,
+see [`assemble/README.md`](assemble/README.md).
+
 ## How it works
 
 Assemble combines structured learning pathways, practical missions, technical execution
@@ -61,10 +72,10 @@ actually do**, not just what they have memorized.
 | --- | --- |
 | **Product identity** | Professional capability development — what Assemble does and why it matters. |
 | **User experience** | A desktop-native learning environment — how you install and use it. |
-| **Technical philosophy** | Local-first, AI-powered architecture — how it works and protects your data. |
+| **Technical philosophy** | Privacy-conscious, AI-powered architecture — how it works and protects your data. |
 
-Local-first is an architectural advantage, not the whole identity: the application runs
-locally while optional online services provide AI and content distribution.
+Privacy-conscious by design is an architectural advantage, not the whole identity: the
+application runs locally while optional online services provide AI and content distribution.
 
 - **Offline execution** — Python and SQL run on your machine; no cloud sandbox, no lag, works
   on a plane.

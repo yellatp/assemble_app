@@ -34,7 +34,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU3RjZGMDVCNjExNkE1NDQKUldSRXBSWmhXL0QyNXpzd29xeXJGVStIK1h3ZHo1OFNwRVYzQWwrQjA3V20zN0dKUVBKNk9jUzYK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY0OUE2NjIwNUEwQTc2RTQKUldUa2RncGFJR2FhOUxQK0Q4d3BldC9nSkhjNEIvdFNZOEZSZU84VURja2NHMytJbm5jRUQreHcK",
       "endpoints": [
         "https://github.com/yellatp/assemble_app/releases/latest/download/latest.json"
       ]

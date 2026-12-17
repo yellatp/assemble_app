@@ -1,6 +1,6 @@
 # Contributing to Assemble
 
-Assemble is a local-first desktop app that turns learners into professionals through
+Assemble is a privacy-conscious desktop app that turns learners into professionals through
 realistic, role × sector × level missions. Content lives in two places, and both are
 contributed without touching the app.
 

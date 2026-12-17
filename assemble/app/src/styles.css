@@ -118,7 +118,7 @@ button:disabled {
 .side-nav::after {
   border: 1px solid var(--side-muted);
   color: var(--side-muted);
-  content: "LOCAL-FIRST · NO TELEMETRY";
+  content: "PRIVACY-CONSCIOUS · NO TELEMETRY";
   font-family: var(--font-code);
   font-size: 9px;
   letter-spacing: 0.1em;

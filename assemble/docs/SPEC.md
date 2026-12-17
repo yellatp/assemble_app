@@ -4,7 +4,7 @@ Nov 26, 2026 · @PY
 
 ## Vision and principles
 
-Assemble is one local-first desktop app that downloads only the career path a learner chooses.
+Assemble is one privacy-conscious desktop app that downloads only the career path a learner chooses.
 
 **Initiate. Gradient. Propagate.**
 
@@ -27,7 +27,7 @@ These owner rules are the source of truth. They win over any earlier text, promp
 
 ### Learner-facing interface
 
-- Never show learners `Local-first desktop app`, `Config loaded`, bundle identifiers, `Sandbox self-tests`, `Starter proof`, timings, pack debug output, raw JSON delivery reports, developer local-pack controls, or any other engineering proof state.
+- Never show learners `Privacy-conscious desktop app`, `Config loaded`, bundle identifiers, `Sandbox self-tests`, `Starter proof`, timings, pack debug output, raw JSON delivery reports, developer local-pack controls, or any other engineering proof state.
 - Technical checks belong only in Settings > Diagnostics.
 - The sidebar includes Profile (Personalization), Dashboard (Progress/readiness by skill for the target role), Settings (Application), and any other section that directly helps the learner think, act or see progress.
 - A horizontal navbar presents target sections derived from the learner's chosen roles/targets.
@@ -69,7 +69,7 @@ These owner rules are the source of truth. They win over any earlier text, promp
 | Capability over puzzle count | Learners work through realistic job situations and defend their decisions |
 | One app, one active path | An SDE learner never downloads or browses SOC or sales content |
 | Compose, never duplicate | Core, specialization and sector content each have one owner |
-| Local-first | Runs on PC and Mac, works offline once a path is downloaded, keeps learner data on the device |
+| Privacy-conscious | Runs on PC and Mac, works offline once a path is downloaded, keeps learner data on the device |
 | Light by default | Installs only the chosen packs; the AI model is optional |
 | Evidence over completion | Progress comes from checked work, not pages read |
 
@@ -315,7 +315,7 @@ Packs live in a separate public `assemble-packs` repository. The newest release 
 | Pack others depend on | Remove it only after its dependents are removed |
 | New computer | Restore a backup file, then download the listed packs |
 
-## Local-first architecture
+## Privacy-conscious architecture
 
 Assemble is one small Tauri 2 desktop app that works fully offline once a path is downloaded.
 

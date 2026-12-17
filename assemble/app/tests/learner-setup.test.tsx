@@ -83,7 +83,7 @@ describe("OnboardingScreen", () => {
     expect(html).toContain("Everything you do here stays on this computer.");
     expect(html).toContain(">Back</button>");
     expect(html).toContain(">Continue</button>");
-    expect(html).not.toContain("Local-first");
+    expect(html).not.toContain("Privacy-conscious");
     expect(html).not.toContain("Starter proof");
   });
 

@@ -8,7 +8,7 @@
 
 ## Context
 
-Phase 4 needs one offline starter mission, typed pack and mission schemas, SQLite progress that survives restart, a three-pane Workspace, seven mission steps, requestable evidence, line citations, autosave, hints, scoring, and answer-key gating. The MVP must remain local-first, offline after install, and must not expose hidden answer keys to the webview before the matching step is submitted.
+Phase 4 needs one offline starter mission, typed pack and mission schemas, SQLite progress that survives restart, a three-pane Workspace, seven mission steps, requestable evidence, line citations, autosave, hints, scoring, and answer-key gating. The MVP must remain offline after install, and must not expose hidden answer keys to the webview before the matching step is submitted.
 
 ## Choice
 

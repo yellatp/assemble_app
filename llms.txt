@@ -1,6 +1,6 @@
 # Assemble
 
-Local-first Tauri desktop app that turns learners into professionals through role × sector ×
+Privacy-conscious Tauri desktop app that turns learners into professionals through role × sector ×
 level missions. Two content areas: the app (`assemble/`) and content packs (`assemble-packs/`).
 
 ## Docs

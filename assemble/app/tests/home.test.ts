@@ -33,7 +33,7 @@ describe("HomeScreen", () => {
   it("does not render developer status text", () => {
     const html = renderHome();
     for (const forbidden of [
-      "Local-first",
+      "Privacy-conscious",
       "Config loaded",
       "Sandbox self-tests",
       "Starter proof",

@@ -6,6 +6,8 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 
 ### Added
 
+- Signed updater verified end-to-end: a signing key pair was generated (public key committed in `tauri.conf.json`), and `tauri:build:release` produces `.sig` signatures for the Windows installers.
+- README `Download` section pointing at the releases page (`.exe` / `.msi` / `.dmg`).
 - Runtime update check wired: `updater:default` capability, `@tauri-apps/plugin-updater`, and a "Check for updates" action in the About screen (`app/src/update-api.ts`), with a corrected updater endpoint.
 - Signing/build separation (`docs/SIGNING.md`): community builds no longer require a signing key (`bundle.createUpdaterArtifacts: false` by default), official releases opt in via `tauri.release.conf.json` + the `tauri:build:release` script, and forks can generate their own key and endpoint.
 - Versioning defined (`docs/VERSIONING.md`): app SemVer with a CI agreement check (`tools/check-app-version.mjs`), pack SemVer + `min_app_version` + dependency ranges, and `catalog_version` as a monotonic delivery counter sourced from `assemble-packs/paths.yaml`.
@@ -14,6 +16,7 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 
 ### Changed
 
+- Product terminology: `Local-first` → `Privacy-conscious by design` across README, SPEC, AGENTS, CONTRIBUTING, ADRs, `llms.txt`, tests, and the UI badge.
 - Updater endpoint now points at `github.com/yellatp/assemble_app` (was the `OWNER` placeholder).
 - `bundle.createUpdaterArtifacts` is `false` in `tauri.conf.json` (community/CI builds succeed unsigned) and `true` in the new `tauri.release.conf.json`, which `release.yml` passes via `--config`.
 - `catalog_version` is now a monotonic delivery counter (`minimum: 1` instead of `const: 1`) so the app's "reject an older catalog" guard can actually advance past 1; `pack-cli publish` reads it from `assemble-packs/paths.yaml`.

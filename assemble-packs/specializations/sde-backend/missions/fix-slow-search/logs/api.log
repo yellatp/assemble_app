@@ -1,0 +1,6 @@
+2026-11-26T11:04:02Z INFO request=req-3101 event=search reference=inv-2049 rows=5000
+2026-11-26T11:04:02Z INFO request=req-3101 matched=1 elapsed_ms=1840
+2026-11-26T11:04:03Z WARN request=req-3101 event=slow_query threshold_ms=500
+2026-11-26T11:04:04Z INFO request=req-3102 event=search reference=inv-2050 rows=5001
+2026-11-26T11:04:06Z WARN request=req-3102 event=slow_query threshold_ms=500
+2026-11-26T11:04:07Z INFO index_name=idx_record_reference used=false

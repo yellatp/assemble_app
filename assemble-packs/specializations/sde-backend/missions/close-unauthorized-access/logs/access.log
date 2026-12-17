@@ -1,0 +1,7 @@
+2026-11-26T10:02:01Z INFO gateway request=req-2101 source=access-service actor=ACTOR-2049 record=rec-100
+2026-11-26T10:02:01Z INFO gateway stored_role=none record_owner=ACTOR-2100
+2026-11-26T10:02:02Z WARN gateway decision=allow caller_role=viewer stored_grant=false
+2026-11-26T10:02:03Z INFO gateway request=req-2102 source=access-service actor=ACTOR-2049 record=rec-200
+2026-11-26T10:02:03Z INFO gateway stored_role=viewer record_owner=ACTOR-2049
+2026-11-26T10:02:04Z INFO gateway decision=allow caller_role=viewer stored_grant=true
+2026-11-26T10:02:05Z WARN gateway audit_event_missing=true for request=req-2101

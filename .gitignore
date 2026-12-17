@@ -39,6 +39,10 @@ app/src-tauri/gen/
 .DS_Store
 Thumbs.db
 *.log
+# ...but keep the authored mission evidence and test fixtures that are .log files
+!assemble-packs/**/logs/*.log
+!assemble/starter-pack/missions/**/logs/*.log
+!assemble/crates/assemble-core/tests/fixtures/**/logs/*.log
 
 # Internal working docs — kept locally, never published
 HANDOVER.md

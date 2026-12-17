@@ -9,6 +9,14 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ["tools/**/*.{mjs,js}"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: { ...globals.node },
+    },
+  },
+  {
     files: ["app/**/*.{ts,tsx}", "packages/**/*.{ts,tsx}"],
     languageOptions: {
       ecmaVersion: 2022,

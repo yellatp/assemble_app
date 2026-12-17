@@ -12,17 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: release-approval
     steps:
-      - name: Check out content packs
-        uses: actions/checkout@v7
-        with:
-          path: assemble-packs
-      - name: Check out sibling app
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ github.repository_owner }}/assemble
-          path: assemble
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
           node-version: 26.13.1
           cache: npm

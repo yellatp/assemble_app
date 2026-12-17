@@ -1,0 +1,7 @@
+2026-11-26T11:04:02Z INFO plan request=req-3101 relation=records rows=5000
+2026-11-26T11:04:02Z INFO plan node=Seq Scan filter=reference LIKE '%inv-2049%'
+2026-11-26T11:04:03Z INFO plan index=idx_record_reference used=false reason=leading-wildcard
+2026-11-26T11:04:04Z INFO plan estimated_rows=1 actual_rows=1
+2026-11-26T11:04:05Z WARN plan cost=1840.00 rows_removed=4999
+2026-11-26T11:04:06Z INFO recommendation=normalized-key-exact-match
+2026-11-26T11:04:07Z WARN note=index-maintenance-required-on-write

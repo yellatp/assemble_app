@@ -9,12 +9,16 @@ jobs:
   test:
     name: test (windows)
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: assemble
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 26.13.1
           cache: npm
+          cache-dependency-path: assemble/package-lock.json
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.100.0
@@ -46,12 +50,15 @@ jobs:
         with:
           node-version: 26.13.1
           cache: npm
+          cache-dependency-path: assemble/package-lock.json
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.100.0
       - run: npm ci
+        working-directory: assemble
       - uses: tauri-apps/tauri-action@v1
         with:
+          working-directory: assemble
           projectPath: app
           tauriScript: npm run tauri --workspace @assemble/app --
           uploadWorkflowArtifacts: true

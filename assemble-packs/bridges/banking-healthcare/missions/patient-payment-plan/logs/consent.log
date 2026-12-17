@@ -1,0 +1,6 @@
+2026-11-26T12:01:01Z INFO privacy request=req-4101 claim=claim-410 consent_recorded=true
+2026-11-26T12:01:02Z INFO privacy scope=payment_plan actor=Synthetic patient 2049
+2026-11-26T12:01:03Z INFO privacy claim=claim-410 method=electronic
+2026-11-26T12:01:04Z WARN privacy request=req-4103 claim=claim-999 consent_recorded=false
+2026-11-26T12:01:05Z WARN privacy caller_consent=true stored_consent=false claim=claim-999
+2026-11-26T12:01:06Z INFO privacy decision=deny claim=claim-999

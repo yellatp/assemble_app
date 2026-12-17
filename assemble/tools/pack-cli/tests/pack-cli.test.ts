@@ -23,6 +23,7 @@ function baseMission(overrides: Record<string, unknown> = {}) {
     id: "sde.backend.test",
     version: "1.0.0",
     kind: "standard",
+    simulation_type: "debug",
     experience_band: "entry",
     sequence: 1,
     requires_sectors: [],

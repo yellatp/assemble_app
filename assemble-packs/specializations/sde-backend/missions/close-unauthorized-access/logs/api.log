@@ -1,0 +1,7 @@
+2026-11-26T10:02:01Z INFO request=req-2101 event=access.check actor="Synthetic {{entity.actor}} 2049" record=rec-100
+2026-11-26T10:02:01Z INFO request=req-2101 caller_role=viewer
+2026-11-26T10:02:02Z WARN request=req-2101 decision=allow reason=caller-role
+2026-11-26T10:02:03Z INFO request=req-2102 event=access.check actor="Synthetic {{entity.actor}} 2049" record=rec-200
+2026-11-26T10:02:03Z INFO request=req-2102 caller_role=viewer
+2026-11-26T10:02:04Z INFO request=req-2102 decision=allow reason=caller-role
+2026-11-26T10:02:05Z WARN audit_events=0 grant_checks=0

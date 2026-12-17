@@ -22,7 +22,7 @@
     "build": "npm run tauri:build --workspace @assemble/app",
     "pack:validate": "node tools/pack-cli/src/main.ts validate",
     "pack:verify": "node tools/pack-cli/src/main.ts verify",
-    "lint": "eslint . && prettier --check \"app/src/**/*.{ts,tsx,css}\" \"app/*.{ts,json,html}\" \"packages/**/*.{ts,tsx,json}\" \"tools/**/*.{ts,json}\" \"tests/**/*.{ts,json}\" \"*.json\" \"*.js\" \".github/**/*.yml\"",
+    "lint": "eslint . && prettier --check \"app/src/**/*.{ts,tsx,css}\" \"app/*.{ts,json,html}\" \"packages/**/*.{ts,tsx,json}\" \"tools/**/*.{ts,json,mjs}\" \"tests/**/*.{ts,json}\" \"*.json\" \"*.js\" \"../.github/**/*.yml\"",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

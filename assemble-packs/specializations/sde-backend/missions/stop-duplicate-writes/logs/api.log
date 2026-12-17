@@ -1,0 +1,7 @@
+2026-11-26T09:14:02Z INFO request=req-1042 event={{entity.write}}.create status=received
+2026-11-26T09:14:02Z INFO request=req-1042 key=pay-881 actor="Synthetic {{entity.actor}} 2049" amount=25.00
+2026-11-26T09:14:03Z INFO request=req-1042 event={{entity.write}}.commit write=txn-7719
+2026-11-26T09:14:05Z WARN request=req-1042 event=upstream.timeout after=commit
+2026-11-26T09:14:06Z INFO request=req-1042 event={{entity.write}}.commit write=txn-7720
+2026-11-26T09:14:06Z WARN key=pay-881 duplicate_commits=2
+2026-11-26T09:14:07Z INFO reconciliation mismatch writes=2 expected=1

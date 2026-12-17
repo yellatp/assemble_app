@@ -1,0 +1,7 @@
+2026-11-26T12:01:01Z INFO request=req-4101 event=plan.received plan_key=plan-410 claim=claim-410 amount=120.00
+2026-11-26T12:01:02Z INFO request=req-4101 event=claim.commit status=committed
+2026-11-26T12:01:03Z WARN request=req-4101 event=transfer.schedule status=ambiguous
+2026-11-26T12:01:04Z INFO request=req-4102 event=plan.received plan_key=plan-410 claim=claim-410 amount=120.00
+2026-11-26T12:01:05Z WARN request=req-4102 event=transfer.schedule status=duplicate
+2026-11-26T12:01:06Z INFO plan_key=plan-410 scheduled_transfers=2 expected=1
+2026-11-26T12:01:07Z INFO request=req-4103 plan_key=plan-411 consent_source=caller

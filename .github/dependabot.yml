@@ -1,13 +1,13 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /
+    directory: assemble/
     schedule:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
   - package-ecosystem: cargo
-    directory: /
+    directory: assemble/
     schedule:
       interval: weekly
       day: monday

@@ -27,6 +27,9 @@ app/src-tauri/gen/
 *.id_rsa
 *.id_ed25519
 
+# Locally generated signing config (forks / self-publishing)
+app/src-tauri/tauri.signing.local.json
+
 # Tool logs that are not build records
 npm-debug.log*
 yarn-debug.log*

@@ -6,6 +6,7 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 
 ### Added
 
+- Self-publishing for forks/non-developers: `npm run setup:signing` generates a local key and a gitignored `tauri.signing.local.json` override, and the `tauri:build:release` wrapper merges it and signs automatically. The developer key remains in GitHub Secrets only.
 - Signed updater verified end-to-end: a signing key pair was generated (public key committed in `tauri.conf.json`), and `tauri:build:release` produces `.sig` signatures for the Windows installers.
 - README `Download` section pointing at the releases page (`.exe` / `.msi` / `.dmg`).
 - Runtime update check wired: `updater:default` capability, `@tauri-apps/plugin-updater`, and a "Check for updates" action in the About screen (`app/src/update-api.ts`), with a corrected updater endpoint.

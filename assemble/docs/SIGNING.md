@@ -22,10 +22,12 @@ never is.
 
 ## Official release
 
-`TAURI_SIGNING_PRIVATE_KEY` and (only when the key is encrypted) `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
-are read from environment variables. In GitHub Actions they come exclusively from GitHub Actions
-Secrets; `.github/workflows/release.yml` runs the `release-approval` environment and passes
-`--config src-tauri/tauri.release.conf.json` to `tauri build`.
+The updater signing key is **developer-owned**: it lives in GitHub Actions Secrets, never in the
+repository, and is never pushed to the remote. `TAURI_SIGNING_PRIVATE_KEY` and (only when the key is
+encrypted) `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` are read from environment variables. In GitHub
+Actions they come exclusively from GitHub Actions Secrets; `.github/workflows/release.yml` runs the
+`release-approval` environment and passes `--config src-tauri/tauri.release.conf.json` to
+`tauri build`.
 
 The committed updater endpoint is `https://github.com/yellatp/assemble_app/releases/latest/download/latest.json`,
 and the runtime check is wired in the About screen (`Check for updates`) through `app/src/update-api.ts`
@@ -41,28 +43,33 @@ cd assemble && npm run tauri:build:release --workspace @assemble/app
 
 ## Forks and independent distributions
 
-A fork ships its own key and updater endpoint, independent of this project.
+A fork ships its own key and updater endpoint, independent of this project. One command sets the
+whole thing up:
 
-1. Generate a key pair (the `-w` path is where the private key is written; keep it out of Git):
-   ```sh
-   cd assemble/app && npx tauri signer generate -w ~/.assemble/fork-updater.key
-   ```
-   This prints the public key.
-2. Put the public key in `app/src-tauri/tauri.conf.json` under `plugins.updater.pubkey`.
-3. Point `plugins.updater.endpoints` at your release URL (for example
-   `https://github.com/<your-owner>/<your-repo>/releases/latest/download/latest.json`).
-4. Set `TAURI_SIGNING_PRIVATE_KEY` (and password) in your own CI secrets and run
-   `tauri:build:release`.
+```sh
+cd assemble && npm run setup:signing --workspace @assemble/app -- --endpoint=https://github.com/<your-owner>/<your-repo>/releases/latest/download/latest.json
+```
 
-Do not commit the private key or password. The release config file is key-agnostic, so the same
-`tauri.release.conf.json` works for any fork's key.
+`setup:signing` generates an Ed25519 key pair on the local machine
+(`~/.assemble/dev/tauri-updater.key` by default) and writes a gitignored
+`app/src-tauri/tauri.signing.local.json` holding the fork's public key and endpoint. The
+`tauri:build:release` script then merges that override and signs with the local key automatically,
+so no environment variables are needed. The committed `tauri.conf.json` (official public key) is
+left untouched.
+
+Manual equivalent (not usually needed): run `npx tauri signer generate -w <path>` and place the
+public key and endpoint in a `tauri.signing.local.json` override.
+
+Do not commit the private key or the `tauri.signing.local.json` file (both are gitignored). The
+`tauri.release.conf.json` file is key-agnostic, so it works for any fork's key.
 
 ## Security invariants
 
 - No private key, password, or secret value is committed to the repository.
 - No signing credential appears in frontend code, logs, or build artifacts.
-- Builds never generate, replace, or silently fall back on a signing key; a release build without a
-  key fails with an explicit "no private key" error instead of producing unsigned updater artifacts.
+- `setup:signing` is the only key-generation entry point, and it is explicit and idempotent — it never
+  runs as a silent side effect of `npm ci`, `build`, or `cargo`. A release build without a key fails
+  with an explicit "no private key" error instead of producing unsigned updater artifacts.
 - `plugins.updater.pubkey` is the only runtime trust anchor and is never weakened.
 
 ## Secrets (names only)

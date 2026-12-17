@@ -6,12 +6,14 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 
 ### Added
 
+- Signing/build separation (`docs/SIGNING.md`): community builds no longer require a signing key (`bundle.createUpdaterArtifacts: false` by default), official releases opt in via `tauri.release.conf.json` + the `tauri:build:release` script, and forks can generate their own key and endpoint.
 - Versioning defined (`docs/VERSIONING.md`): app SemVer with a CI agreement check (`tools/check-app-version.mjs`), pack SemVer + `min_app_version` + dependency ranges, and `catalog_version` as a monotonic delivery counter sourced from `assemble-packs/paths.yaml`.
 - Keyboard-only mission flow: a skip link, a focus-managed step heading, polite live regions for hints/checks/answer reviews, a WCAG AA contrast fix (section-title accent), and automated checks (`core-ui/tests/a11y.test.tsx`, `tools/check-contrast.mjs` wired into CI).
 - Supported operating systems clarified as Windows 11 + macOS 13+ across README and the CI test matrix (tests now run on both OS).
 
 ### Changed
 
+- `bundle.createUpdaterArtifacts` is `false` in `tauri.conf.json` (community/CI builds succeed unsigned) and `true` in the new `tauri.release.conf.json`, which `release.yml` passes via `--config`.
 - `catalog_version` is now a monotonic delivery counter (`minimum: 1` instead of `const: 1`) so the app's "reject an older catalog" guard can actually advance past 1; `pack-cli publish` reads it from `assemble-packs/paths.yaml`.
 - Data-loss resilience proof: full backup/restore round-trip, migration from every earlier schema version (1–5), interrupted-restore rollback, crash-mid-mission resume, and startup quarantine of corrupt installed packs with a recovery notice in the shell.
 - Phase 0: repository skeleton, rules, policies, source-of-truth spec, issue forms, tool checks and build records.

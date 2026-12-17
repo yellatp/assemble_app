@@ -8,6 +8,7 @@
     "tauri:dev": "tauri dev",
     "build:web": "tsc --noEmit && vite build",
     "tauri:build": "tauri build",
+    "tauri:build:release": "tauri build --config src-tauri/tauri.release.conf.json",
     "tauri": "tauri",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

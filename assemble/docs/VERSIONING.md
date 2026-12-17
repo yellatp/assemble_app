@@ -70,4 +70,4 @@ Additional distribution secrets (names only, no values):
 - **macOS signing/notarization**: `APPLE_CERTIFICATE` (base64 `.p12`), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `KEYCHAIN_PASSWORD`; notarization via App Store Connect API (`APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_KEY_PATH`) or Apple ID (`APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`).
 - **GitHub**: `GITHUB_TOKEN` (automatic) and a `release-approval` environment with required reviewers.
 
-The detailed local runbook (including credential retrieval methods) is `docs/RELEASE.md`.
+The community-vs-official build separation and fork instructions are in `docs/SIGNING.md`; the detailed local runbook (including credential retrieval methods) is `docs/RELEASE.md`.

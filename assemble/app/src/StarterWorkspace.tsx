@@ -18,6 +18,7 @@ import {
   startAttempt,
   submitStep,
 } from "./mission-api";
+import { askAiHint, previewAiHint, type HintInput } from "./ai-api";
 import { logError, logInfo } from "./logging";
 import { buildPythonModules } from "./python-files";
 import { MissionResultScreen } from "./screens/MissionResultScreen";
@@ -143,6 +144,12 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
   const [scores, setScores] = useState<MissionScores | null>(null);
   const [saveStatus, setSaveStatus] = useState("Not saved yet");
   const [rubric, setRubric] = useState<RubricAssessment | "not-assessed" | undefined>(undefined);
+  const [mentor, setMentor] = useState<{
+    tried: string;
+    response: string;
+    busy: boolean;
+    preview: { role: string; content: string }[];
+  }>({ tried: "", response: "", busy: false, preview: [] });
   const [resultVisible, setResultVisible] = useState(false);
   const hydrated = useRef(false);
   const saveSequence = useRef(0);
@@ -347,6 +354,30 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
     }
   };
 
+  const onAskMentor = async () => {
+    if (!mission || !progress) return;
+    setMentor((current) => ({ ...current, busy: true, preview: [], response: "" }));
+    const input: HintInput = {
+      question: `Give me one nudge for the ${activeStep} step.`,
+      missionId: mission.mission_id,
+      missionTitle: mission.title,
+      brief: mission.brief,
+      step: activeStep,
+      learnerWork: draft.code || draft.report || draft.defendAnswers.join(" ") || "",
+      tried: mentor.tried,
+      attemptId: progress.attempt.id,
+    };
+    try {
+      const preview = await previewAiHint(input);
+      setMentor((current) => ({ ...current, preview }));
+      const result = await askAiHint(input);
+      setMentor((current) => ({ ...current, response: result.text, busy: false }));
+    } catch (reason) {
+      const message = reason instanceof Error ? reason.message : String(reason);
+      setMentor((current) => ({ ...current, busy: false, response: message }));
+    }
+  };
+
   const onSubmitStep = async (step: string) => {
     if (!progress || !mission) return;
     if (step === "brief") {
@@ -427,6 +458,9 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
             return { ...current, reportChecklist: checklist };
           })
         }
+        mentor={mentor}
+        onAskMentor={() => void onAskMentor()}
+        onMentorTriedChange={(value) => setMentor((current) => ({ ...current, tried: value }))}
         onRequestEvidence={(id) => void onRequestEvidence(id)}
         onRequestHint={() => void onRequestHint()}
         onRootCause={(id) => setDraft((current) => ({ ...current, rootCause: id }))}

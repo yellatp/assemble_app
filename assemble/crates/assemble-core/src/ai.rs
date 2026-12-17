@@ -7,9 +7,11 @@
 use crate::error::{Error, Result};
 use serde::{Deserialize, Serialize};
 
-const SYSTEM_PROMPT: &str = "You are the Assemble mentor. Give one short hint or critique \
-that helps the learner think for themselves. Never give the answer, a score, reference text, \
-hidden data, or completed work. Never mention the answer key or the reference solution.";
+const SYSTEM_PROMPT: &str = "You are the Assemble mentor. First name the likely misconception \
+behind the learner's struggle, then ask one question or give one small nudge that helps them \
+think for themselves. When asked, discuss trade-offs between options. Never give the answer, \
+code, a score, reference text, hidden data, or completed work. Never mention the answer key or \
+the reference solution.";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -84,6 +86,8 @@ pub struct HintContext {
     pub learner_work: String,
     pub question: String,
     #[serde(default)]
+    pub tried: String,
+    #[serde(default)]
     pub role_guidance: String,
     #[serde(default)]
     pub sector_guidance: String,
@@ -104,6 +108,51 @@ pub struct HintResult {
     pub text: String,
 }
 
+/// Transport abstraction so the AI client can be tested with a fake provider.
+pub trait AiTransport: Send + Sync {
+    fn post(&self, endpoint: &str, headers: &[(&str, &str)], body: &str) -> Result<String>;
+}
+
+/// The real HTTP transport: a `ureq` agent with a hard timeout.
+pub struct HttpAiTransport {
+    timeout: std::time::Duration,
+}
+
+impl Default for HttpAiTransport {
+    fn default() -> Self {
+        Self {
+            timeout: std::time::Duration::from_secs(30),
+        }
+    }
+}
+
+impl AiTransport for HttpAiTransport {
+    fn post(&self, endpoint: &str, headers: &[(&str, &str)], body: &str) -> Result<String> {
+        let config = ureq::Agent::config_builder()
+            .timeout_global(Some(self.timeout))
+            .build();
+        let agent: ureq::Agent = config.new_agent();
+        let mut request = agent
+            .post(endpoint)
+            .header("Content-Type", "application/json");
+        for (name, value) in headers {
+            request = request.header(*name, *value);
+        }
+        let mut response = request
+            .send(body)
+            .map_err(|error| Error::User(format!("AI request failed: {error}")))?;
+        let status = response.status();
+        let raw = response
+            .body_mut()
+            .read_to_string()
+            .map_err(|error| Error::User(format!("AI response unreadable: {error}")))?;
+        if status != 200 {
+            return Err(Error::User(format!("AI provider returned HTTP {status}")));
+        }
+        Ok(raw)
+    }
+}
+
 /// Build the two-message request. The system prompt forbids answers/scores/reference, and
 /// the user message carries only whitelisted context plus a structural document map.
 pub fn build_hint_messages(
@@ -112,7 +161,7 @@ pub fn build_hint_messages(
     document_map: &str,
 ) -> Vec<AiMessage> {
     let _ = config;
-    let user = [
+    let mut user = vec![
         format!("Mission: {}", sanitize(&context.mission_id, 200)),
         format!("Title: {}", sanitize(&context.mission_title, 300)),
         format!("Step: {}", sanitize(&context.step, 100)),
@@ -123,8 +172,17 @@ pub fn build_hint_messages(
             sanitize(document_map, 6000)
         ),
         format!("Question: {}", sanitize(&context.question, 1000)),
-    ]
-    .join("\n\n");
+    ];
+    if !context.tried.trim().is_empty() {
+        user.insert(
+            5,
+            format!(
+                "What the learner has tried:\n{}",
+                sanitize(&context.tried, 2000)
+            ),
+        );
+    }
+    let user = user.join("\n\n");
     vec![
         AiMessage {
             role: "system".to_string(),
@@ -143,6 +201,16 @@ pub fn build_hint_messages(
 /// whitelisted context plus the structural document map.
 /// Compose the hints-only system prompt from the base guardrails plus role and sector
 /// guidance, so every role and sector gets its own designated instruction.
+/// The exact messages that would be sent, exposed so the UI can show the learner a
+/// preview before the request leaves the machine.
+pub fn preview_hint_messages(
+    config: &AiConfig,
+    context: &HintContext,
+    document_map: &str,
+) -> Vec<AiMessage> {
+    build_hint_messages(config, context, document_map)
+}
+
 pub fn compose_system_prompt(role_guidance: &str, sector_guidance: &str) -> String {
     let mut prompt = SYSTEM_PROMPT.to_string();
     if !role_guidance.trim().is_empty() {
@@ -196,6 +264,7 @@ pub fn assess_rubric(
     rubric_lines: &[String],
     learner_text: &str,
     api_key: &str,
+    transport: &dyn AiTransport,
 ) -> Result<RubricAssessment> {
     let rubric = rubric_lines
         .iter()
@@ -211,8 +280,8 @@ line numbers it does not), plus \"feedback\" (one short, kind sentence). Return 
         sanitize(learner_text, 4000)
     );
     let raw = match config.provider {
-        AiProvider::Anthropic => request_anthropic(config, system, &user, api_key)?,
-        AiProvider::Gemini => request_gemini(config, system, &user, api_key)?,
+        AiProvider::Anthropic => request_anthropic(config, system, &user, api_key, transport)?,
+        AiProvider::Gemini => request_gemini(config, system, &user, api_key, transport)?,
         _ => request_openai_compatible(
             config,
             &[
@@ -226,6 +295,7 @@ line numbers it does not), plus \"feedback\" (one short, kind sentence). Return 
                 },
             ],
             api_key,
+            transport,
         )?,
     };
     parse_rubric_assessment(&raw, rubric_lines)
@@ -267,6 +337,7 @@ pub fn request_hint(
     context: &HintContext,
     document_map: &str,
     api_key: &str,
+    transport: &dyn AiTransport,
 ) -> Result<HintResult> {
     let messages = build_hint_messages(config, context, document_map);
     let system = messages
@@ -289,9 +360,9 @@ pub fn request_hint(
     }
 
     let text = match config.provider {
-        AiProvider::Anthropic => request_anthropic(config, system, user, api_key)?,
-        AiProvider::Gemini => request_gemini(config, system, user, api_key)?,
-        _ => request_openai_compatible(config, &messages, api_key)?,
+        AiProvider::Anthropic => request_anthropic(config, system, user, api_key, transport)?,
+        AiProvider::Gemini => request_gemini(config, system, user, api_key, transport)?,
+        _ => request_openai_compatible(config, &messages, api_key, transport)?,
     };
     if text.is_empty() {
         return Err(Error::User("AI provider returned no text".to_string()));
@@ -316,6 +387,7 @@ fn request_openai_compatible(
     config: &AiConfig,
     messages: &[AiMessage],
     api_key: &str,
+    transport: &dyn AiTransport,
 ) -> Result<String> {
     let endpoint = format!("{}/chat/completions", base_url(config));
     let body = serde_json::json!({
@@ -325,7 +397,11 @@ fn request_openai_compatible(
         "temperature": 0.2,
     });
     let auth = format!("Bearer {api_key}");
-    let raw = post_json(&endpoint, &[("Authorization", auth.as_str())], &body)?;
+    let raw = transport.post(
+        &endpoint,
+        &[("Authorization", auth.as_str())],
+        &serde_json::to_string(&body).map_err(|error| Error::User(format!("AI body: {error}")))?,
+    )?;
     let parsed: serde_json::Value = serde_json::from_str(&raw)
         .map_err(|error| Error::User(format!("AI response was not JSON: {error}")))?;
     Ok(parsed["choices"][0]["message"]["content"]
@@ -335,7 +411,13 @@ fn request_openai_compatible(
         .to_string())
 }
 
-fn request_anthropic(config: &AiConfig, system: &str, user: &str, api_key: &str) -> Result<String> {
+fn request_anthropic(
+    config: &AiConfig,
+    system: &str,
+    user: &str,
+    api_key: &str,
+    transport: &dyn AiTransport,
+) -> Result<String> {
     let endpoint = format!("{}/messages", base_url(config));
     let body = serde_json::json!({
         "model": config.model,
@@ -343,10 +425,10 @@ fn request_anthropic(config: &AiConfig, system: &str, user: &str, api_key: &str)
         "system": system,
         "messages": [{"role": "user", "content": user}],
     });
-    let raw = post_json(
+    let raw = transport.post(
         &endpoint,
         &[("x-api-key", api_key), ("anthropic-version", "2023-06-01")],
-        &body,
+        &serde_json::to_string(&body).map_err(|error| Error::User(format!("AI body: {error}")))?,
     )?;
     let parsed: serde_json::Value = serde_json::from_str(&raw)
         .map_err(|error| Error::User(format!("AI response was not JSON: {error}")))?;
@@ -357,18 +439,28 @@ fn request_anthropic(config: &AiConfig, system: &str, user: &str, api_key: &str)
         .to_string())
 }
 
-fn request_gemini(config: &AiConfig, system: &str, user: &str, api_key: &str) -> Result<String> {
+fn request_gemini(
+    config: &AiConfig,
+    system: &str,
+    user: &str,
+    api_key: &str,
+    transport: &dyn AiTransport,
+) -> Result<String> {
+    // Gemini authenticates via the x-goog-api-key header, never the URL.
     let endpoint = format!(
-        "{}/models/{}:generateContent?key={}",
+        "{}/models/{}:generateContent",
         base_url(config),
-        config.model,
-        api_key
+        config.model
     );
     let body = serde_json::json!({
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
     });
-    let raw = post_json(&endpoint, &[], &body)?;
+    let raw = transport.post(
+        &endpoint,
+        &[("x-goog-api-key", api_key)],
+        &serde_json::to_string(&body).map_err(|error| Error::User(format!("AI body: {error}")))?,
+    )?;
     let parsed: serde_json::Value = serde_json::from_str(&raw)
         .map_err(|error| Error::User(format!("AI response was not JSON: {error}")))?;
     Ok(parsed["candidates"][0]["content"]["parts"][0]["text"]
@@ -376,27 +468,6 @@ fn request_gemini(config: &AiConfig, system: &str, user: &str, api_key: &str) ->
         .unwrap_or_default()
         .trim()
         .to_string())
-}
-
-fn post_json(endpoint: &str, headers: &[(&str, &str)], body: &serde_json::Value) -> Result<String> {
-    let body_string =
-        serde_json::to_string(body).map_err(|error| Error::User(format!("AI body: {error}")))?;
-    let mut request = ureq::post(endpoint).header("Content-Type", "application/json");
-    for (name, value) in headers {
-        request = request.header(*name, *value);
-    }
-    let mut response = request
-        .send(body_string)
-        .map_err(|error| Error::User(format!("AI request failed: {error}")))?;
-    let status = response.status();
-    let raw = response
-        .body_mut()
-        .read_to_string()
-        .map_err(|error| Error::User(format!("AI response unreadable: {error}")))?;
-    if status != 200 {
-        return Err(Error::User(format!("AI provider returned HTTP {status}")));
-    }
-    Ok(raw)
 }
 
 fn sanitize(value: &str, maximum: usize) -> String {
@@ -416,4 +487,111 @@ fn sanitize(value: &str, maximum: usize) -> String {
         truncated.push('…');
     }
     truncated
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::Mutex;
+
+    struct FakeAiTransport {
+        endpoint: Mutex<Option<String>>,
+        headers: Mutex<Vec<(String, String)>>,
+        response: String,
+    }
+
+    impl AiTransport for FakeAiTransport {
+        fn post(&self, endpoint: &str, headers: &[(&str, &str)], _body: &str) -> Result<String> {
+            *self.endpoint.lock().unwrap() = Some(endpoint.to_string());
+            *self.headers.lock().unwrap() = headers
+                .iter()
+                .map(|(name, value)| (name.to_string(), value.to_string()))
+                .collect();
+            Ok(self.response.clone())
+        }
+    }
+
+    fn gemini_config() -> AiConfig {
+        AiConfig {
+            provider: AiProvider::Gemini,
+            model: "gemini-1.5-flash".to_string(),
+            base_url: None,
+        }
+    }
+
+    fn context() -> HintContext {
+        HintContext {
+            mission_id: "m1".to_string(),
+            mission_title: "title".to_string(),
+            brief: "brief".to_string(),
+            step: "build".to_string(),
+            learner_work: "work".to_string(),
+            question: "question".to_string(),
+            tried: "I tried joining the tables".to_string(),
+            role_guidance: String::new(),
+            sector_guidance: String::new(),
+        }
+    }
+
+    #[test]
+    fn gemini_key_is_sent_as_header_not_url() {
+        let transport = FakeAiTransport {
+            endpoint: Mutex::new(None),
+            headers: Mutex::new(Vec::new()),
+            response: r#"{"candidates":[{"content":{"parts":[{"text":"a nudge"}]}}]}"#.to_string(),
+        };
+        let result =
+            request_hint(&gemini_config(), &context(), "map", "SECRET", &transport).unwrap();
+        assert_eq!(result.text, "a nudge");
+        let endpoint = transport.endpoint.lock().unwrap().clone().unwrap();
+        assert!(
+            !endpoint.contains("key="),
+            "Gemini key must not be in the URL: {endpoint}"
+        );
+        let headers = transport.headers.lock().unwrap().clone();
+        assert!(
+            headers
+                .iter()
+                .any(|(name, value)| name == "x-goog-api-key" && value == "SECRET"),
+            "Gemini key must be sent as the x-goog-api-key header"
+        );
+    }
+
+    #[test]
+    fn mentor_prompt_names_misconception_and_includes_what_was_tried() {
+        let messages = preview_hint_messages(&gemini_config(), &context(), "document map");
+        let system = messages
+            .iter()
+            .find(|message| message.role == "system")
+            .unwrap()
+            .content
+            .clone();
+        let user = messages
+            .iter()
+            .find(|message| message.role == "user")
+            .unwrap()
+            .content
+            .clone();
+        assert!(system.contains("Never give the answer"));
+        assert!(system.contains("misconception"));
+        assert!(system.contains("trade-offs"));
+        assert!(user.contains("What the learner has tried"));
+        assert!(user.contains("I tried joining the tables"));
+    }
+
+    #[test]
+    fn extraction_attempts_receive_only_whitelisted_context() {
+        let messages = preview_hint_messages(&gemini_config(), &context(), "document map");
+        let user = messages
+            .iter()
+            .find(|message| message.role == "user")
+            .unwrap()
+            .content
+            .clone();
+        // The outgoing prompt must never carry reference-answer material; only the
+        // whitelisted context plus the (answer-free) document map.
+        assert!(!user.contains("reference"));
+        assert!(!user.contains("solution"));
+        assert!(user.contains("document map"));
+    }
 }

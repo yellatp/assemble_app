@@ -76,6 +76,14 @@ type WorkspaceProps = {
   reveals: Record<string, unknown>;
   checks: WorkspaceCheck[];
   rubricAssessment?: { met: string[]; missed: string[]; feedback: string } | "not-assessed";
+  mentor?: {
+    tried: string;
+    response: string;
+    busy: boolean;
+    preview: { role: string; content: string }[];
+  };
+  onMentorTriedChange?: (value: string) => void;
+  onAskMentor?: () => void;
   scores: WorkspaceScores | null;
   onStart: () => void;
   onSelectStep: (step: string) => void;
@@ -591,6 +599,9 @@ export function WorkspaceScreen({
   reveals,
   checks,
   rubricAssessment,
+  mentor,
+  onMentorTriedChange,
+  onAskMentor,
   onStart,
   onSelectStep,
   onRequestEvidence,
@@ -696,6 +707,33 @@ export function WorkspaceScreen({
               <button id="mission-request-hint" onClick={onRequestHint} type="button">
                 Request a hint
               </button>
+              {mentor ? (
+                <section className="mentor-panel" aria-label="Mentor">
+                  <h4>Mentor</h4>
+                  <label htmlFor="mission-mentor-tried">
+                    What have you tried?
+                    <textarea
+                      id="mission-mentor-tried"
+                      onChange={(event) => onMentorTriedChange?.(event.target.value)}
+                      value={mentor.tried}
+                    />
+                  </label>
+                  <button disabled={mentor.busy} onClick={onAskMentor} type="button">
+                    {mentor.busy ? "Asking…" : "Ask mentor"}
+                  </button>
+                  {mentor.response ? <p className="mentor-response">{mentor.response}</p> : null}
+                  {mentor.preview.length ? (
+                    <details>
+                      <summary>What will be sent</summary>
+                      {mentor.preview.map((message, index) => (
+                        <pre className="mentor-preview" key={index}>
+                          [{message.role}] {message.content}
+                        </pre>
+                      ))}
+                    </details>
+                  ) : null}
+                </section>
+              ) : null}
               {rubricAssessment ? (
                 <section className="rubric-assessment" aria-label="AI feedback">
                   <h4>AI feedback</h4>

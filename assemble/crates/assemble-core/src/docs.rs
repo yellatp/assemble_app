@@ -816,15 +816,30 @@ fn collect_markdown(root: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
         let entry = entry?;
         let path = entry.path();
         if path.is_dir() {
+            // Skip solution and reference directories entirely.
+            if entry.file_name().to_string_lossy() == "solution"
+                || entry.file_name().to_string_lossy() == "reference"
+            {
+                continue;
+            }
             collect_markdown(&path, out)?;
         } else if path
             .extension()
             .is_some_and(|ext| ext == "md" || ext == "markdown")
+            && !is_answer_file(&path)
         {
             out.push(path);
         }
     }
     Ok(())
+}
+
+fn is_answer_file(path: &Path) -> bool {
+    let name = path
+        .file_name()
+        .map(|value| value.to_string_lossy())
+        .unwrap_or_default();
+    name == "reference.md" || name == "hints.md" || name == "reference_answer.md"
 }
 
 fn canonical(path: &Path) -> Result<String> {
@@ -1058,4 +1073,31 @@ fn build_map_entry(
         related,
         tags,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn answer_files_are_excluded_from_the_index() {
+        let dir = std::env::temp_dir().join(format!("assemble-docs-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("missions/m1/solution")).unwrap();
+        fs::write(dir.join("missions/m1/brief.md"), "brief").unwrap();
+        fs::write(dir.join("missions/m1/hints.md"), "hint").unwrap();
+        fs::write(dir.join("missions/m1/reference.md"), "answer").unwrap();
+        fs::write(dir.join("missions/m1/solution/service.md"), "solution").unwrap();
+        let mut out = Vec::new();
+        collect_markdown(&dir, &mut out).unwrap();
+        let names: Vec<String> = out
+            .iter()
+            .map(|path| path.file_name().unwrap().to_string_lossy().to_string())
+            .collect();
+        assert!(names.contains(&"brief.md".to_string()));
+        assert!(!names.contains(&"hints.md".to_string()));
+        assert!(!names.contains(&"reference.md".to_string()));
+        assert!(!names.contains(&"service.md".to_string()));
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

@@ -13,6 +13,13 @@ export type HintInput = {
   brief: string;
   step: string;
   learnerWork: string;
+  tried?: string;
+  attemptId?: string;
+};
+
+export type AiMessage = {
+  role: string;
+  content: string;
 };
 
 export type AiConfig = {
@@ -24,6 +31,10 @@ export type AiConfig = {
 
 export function askAiHint(input: HintInput): Promise<HintResult> {
   return invoke<HintResult>("ask_ai_hint", { input });
+}
+
+export function previewAiHint(input: HintInput): Promise<AiMessage[]> {
+  return invoke<AiMessage[]>("preview_ai_hint", { input });
 }
 
 export function getAiConfig(): Promise<AiConfig> {

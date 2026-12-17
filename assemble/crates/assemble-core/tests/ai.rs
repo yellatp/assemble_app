@@ -18,6 +18,7 @@ fn context() -> HintContext {
         step: "build".to_string(),
         learner_work: "def fit(x): pass".to_string(),
         question: "Why does squared error pick the mean?".to_string(),
+        tried: String::new(),
         role_guidance: String::new(),
         sector_guidance: String::new(),
     }

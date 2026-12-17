@@ -1139,6 +1139,14 @@ impl Storage {
         Ok(())
     }
 
+    pub fn mark_mentor_use(&self, attempt_id: &str) -> Result<()> {
+        self.connection.execute(
+            "UPDATE attempt SET assisted = 1, updated_at = ?2 WHERE id = ?1",
+            params![attempt_id, now()],
+        )?;
+        Ok(())
+    }
+
     pub fn save_draft(&self, attempt_id: &str, step: &str, payload: &Value) -> Result<()> {
         self.write_submission(attempt_id, &format!("draft:{step}"), payload, false, true)?;
         self.set_step(attempt_id, step)

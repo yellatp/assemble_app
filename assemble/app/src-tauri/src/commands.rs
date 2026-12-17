@@ -1,6 +1,7 @@
 use assemble_core::ai::{
-    AiConfig, HintContext, HintResult, RubricAssessment, assess_rubric as ai_assess_rubric,
-    parse_provider, request_hint as ai_request_hint,
+    AiConfig, AiMessage, HintContext, HintResult, HttpAiTransport, RubricAssessment,
+    assess_rubric as ai_assess_rubric, parse_provider, preview_hint_messages,
+    request_hint as ai_request_hint,
 };
 use assemble_core::config::{self, AppConfig};
 use assemble_core::diagnostics;
@@ -337,6 +338,10 @@ pub struct HintInput {
     pub brief: String,
     pub step: String,
     pub learner_work: String,
+    #[serde(default)]
+    pub tried: String,
+    #[serde(default)]
+    pub attempt_id: Option<String>,
 }
 
 #[derive(Debug, serde::Deserialize)]
@@ -395,6 +400,37 @@ pub fn ask_ai_hint(
     state: tauri::State<'_, AppState>,
     input: HintInput,
 ) -> std::result::Result<HintResult, String> {
+    // Build everything that needs the database under the lock, then drop the lock
+    // before the blocking network request so the DB stays free during the call.
+    let (config, api_key, map_json, context) = hint_request_parts(&state, &input)?;
+    let result = ai_request_hint(
+        &config,
+        &context,
+        &map_json,
+        &api_key,
+        &HttpAiTransport::default(),
+    )
+    .map_err(to_string)?;
+    if let Some(attempt_id) = input.attempt_id.as_deref() {
+        let storage = state.storage.lock().map_err(storage_lock_error)?;
+        storage.mark_mentor_use(attempt_id).map_err(to_string)?;
+    }
+    Ok(result)
+}
+
+#[tauri::command]
+pub fn preview_ai_hint(
+    state: tauri::State<'_, AppState>,
+    input: HintInput,
+) -> std::result::Result<Vec<AiMessage>, String> {
+    let (config, _api_key, map_json, context) = hint_request_parts(&state, &input)?;
+    Ok(preview_hint_messages(&config, &context, &map_json))
+}
+
+fn hint_request_parts(
+    state: &tauri::State<'_, AppState>,
+    input: &HintInput,
+) -> std::result::Result<(AiConfig, String, String, HintContext), String> {
     let storage = state.storage.lock().map_err(storage_lock_error)?;
     let config = load_ai_config(&storage)?;
     let api_key = read_ai_api_key(config.provider)?;
@@ -402,7 +438,25 @@ pub fn ask_ai_hint(
         .get_document_map(&input.question, 5)
         .map_err(to_string)?;
     let map_json = serde_json::to_string(&document_map).map_err(|error| error.to_string())?;
+    let (role_guidance, sector_guidance) = active_guidance(state, &storage)?;
+    let context = HintContext {
+        mission_id: input.mission_id.clone(),
+        mission_title: input.mission_title.clone(),
+        brief: input.brief.clone(),
+        step: input.step.clone(),
+        learner_work: input.learner_work.clone(),
+        tried: input.tried.clone(),
+        question: input.question.clone(),
+        role_guidance,
+        sector_guidance,
+    };
+    Ok((config, api_key, map_json, context))
+}
 
+fn active_guidance(
+    state: &tauri::State<'_, AppState>,
+    storage: &Storage,
+) -> std::result::Result<(String, String), String> {
     let mut role_guidance = String::new();
     let mut sector_guidance = String::new();
     if let Some(active) = storage
@@ -425,18 +479,7 @@ pub fn ask_ai_hint(
         }
         sector_guidance = sector_bits.join(" ");
     }
-
-    let context = HintContext {
-        mission_id: input.mission_id,
-        mission_title: input.mission_title,
-        brief: input.brief,
-        step: input.step,
-        learner_work: input.learner_work,
-        question: input.question,
-        role_guidance,
-        sector_guidance,
-    };
-    ai_request_hint(&config, &context, &map_json, &api_key).map_err(to_string)
+    Ok((role_guidance, sector_guidance))
 }
 
 #[tauri::command]
@@ -475,7 +518,14 @@ pub fn assess_text(
         )?;
         (payload.report, bundle.mission.reflect.checklist.clone())
     };
-    let assessment = ai_assess_rubric(&config, &rubric, &text, &api_key).map_err(to_string)?;
+    let assessment = ai_assess_rubric(
+        &config,
+        &rubric,
+        &text,
+        &api_key,
+        &HttpAiTransport::default(),
+    )
+    .map_err(to_string)?;
     Ok(Some(assessment))
 }
 

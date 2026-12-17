@@ -459,6 +459,56 @@ pub fn load_content_packs(root: impl AsRef<Path>) -> Result<Vec<MissionBundle>> 
     Ok(bundles)
 }
 
+/// Moves pack directories that cannot be parsed (a corrupt `pack.yaml` or
+/// `mission.yaml`, or an invalid pack manifest) out of `root` so that a single
+/// bad pack cannot block application launch. Returns the directory names that
+/// were quarantined; IO failures are ignored so startup never fails here.
+pub fn quarantine_corrupt_packs(root: impl AsRef<Path>) -> Vec<String> {
+    let root = root.as_ref();
+    let Ok(pack_files) = discover_files_named(root, "pack.yaml") else {
+        return Vec::new();
+    };
+    let Some(parent) = root.parent() else {
+        return Vec::new();
+    };
+    let quarantine_root = parent.join("quarantine");
+    let mut quarantined = Vec::new();
+    for pack_file in pack_files {
+        let Some(pack_dir) = pack_file.parent() else {
+            continue;
+        };
+        let valid = (|| -> Result<()> {
+            let pack = read_pack_manifest(&pack_file)?;
+            validate_pack(&pack)?;
+            let missions_root = safe_join(pack_dir, "missions")?;
+            for mission_file in discover_files_named(&missions_root, "mission.yaml")? {
+                let _ = load_mission_document(&mission_file)?;
+            }
+            Ok(())
+        })();
+        if valid.is_ok() {
+            continue;
+        }
+        let Some(name) = pack_dir
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+        else {
+            continue;
+        };
+        let suffix = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let destination = quarantine_root.join(format!("{name}-{suffix}"));
+        if fs::create_dir_all(&quarantine_root).is_ok()
+            && fs::rename(pack_dir, &destination).is_ok()
+        {
+            quarantined.push(name);
+        }
+    }
+    quarantined
+}
+
 fn bridge_sector_packs<'a>(
     mission: &MissionDocument,
     sectors: &'a [(PathBuf, PackManifest)],

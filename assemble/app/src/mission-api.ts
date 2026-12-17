@@ -380,6 +380,10 @@ export function getStarterMission(): Promise<MissionView> {
   return invoke<MissionView>("get_starter_mission");
 }
 
+export function getStartupRecovery(): Promise<string[]> {
+  return invoke<string[]>("get_startup_recovery");
+}
+
 export function runStarterProof(): Promise<StarterProof> {
   return invoke<StarterProof>("run_starter_proof");
 }

@@ -7,6 +7,7 @@ import {
   archiveTarget,
   getProfile,
   getRoleCatalog,
+  getStartupRecovery,
   installBundled,
   listTargets,
   reorderTargets,
@@ -53,6 +54,7 @@ type LoadedData = {
   profile: ProfileView | null;
   targets: TargetView[];
   catalog: RoleCatalogView;
+  startupRecovery: string[];
 };
 
 type LoadState = "loading" | "ready" | "error";
@@ -66,6 +68,7 @@ export default function App() {
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [reloadToken, setReloadToken] = useState(0);
   const [actionError, setActionError] = useState("");
+  const [startupRecovery, setStartupRecovery] = useState<string[]>([]);
   const [onboardingStep, setOnboardingStep] = useState<OnboardingStep>("welcome");
 
   useEffect(() => {
@@ -91,18 +94,25 @@ export default function App() {
   }, []);
 
   const loadData = useCallback(async (): Promise<LoadedData> => {
-    const [nextProfile, nextTargets, nextCatalog] = await Promise.all([
+    const [nextProfile, nextTargets, nextCatalog, nextRecovery] = await Promise.all([
       getProfile(),
       listTargets(),
       getRoleCatalog(),
+      getStartupRecovery(),
     ]);
-    return { profile: nextProfile, targets: nextTargets, catalog: nextCatalog };
+    return {
+      profile: nextProfile,
+      targets: nextTargets,
+      catalog: nextCatalog,
+      startupRecovery: nextRecovery,
+    };
   }, []);
 
   const applyData = useCallback((data: LoadedData) => {
     setProfile(data.profile);
     setTargets(data.targets);
     setCatalog(data.catalog);
+    setStartupRecovery(data.startupRecovery);
   }, []);
 
   useEffect(() => {
@@ -362,6 +372,19 @@ export default function App() {
           </button>
         </header>
         <main className="content">
+          {startupRecovery.length > 0 && (
+            <div className="app-recovery" role="status">
+              <p>
+                {startupRecovery.length === 1
+                  ? "One installed pack could not be read and was moved aside"
+                  : `${startupRecovery.length} installed packs could not be read and were moved aside`}
+                . Re-install them from the setup screens to restore those missions.
+              </p>
+              <button onClick={() => setStartupRecovery([])} type="button">
+                Dismiss
+              </button>
+            </div>
+          )}
           {actionError && (
             <p aria-live="polite" className="app-error" role="alert">
               {actionError}

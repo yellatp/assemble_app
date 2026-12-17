@@ -13,9 +13,9 @@ use commands::{
     export_passport_html, get_attempt_progress, get_diagnostic, get_document_diagram,
     get_document_map, get_document_section, get_mission, get_mission_queue, get_passport,
     get_profile, get_role_catalog, get_setup_options, get_skill_progress, get_starter_mission,
-    list_missions, list_targets, load_local_packs, record_check_results, reindex_documents,
-    reindex_installed_documents, request_evidence, reset_profile, restore_backup,
-    set_active_target, set_path_selection,
+    get_startup_recovery, list_missions, list_targets, load_local_packs, record_check_results,
+    reindex_documents, reindex_installed_documents, request_evidence, reset_profile,
+    restore_backup, set_active_target, set_path_selection,
 };
 use tauri::Manager;
 
@@ -87,6 +87,7 @@ pub fn run() {
             save_profile,
             get_role_catalog,
             get_skill_progress,
+            get_startup_recovery,
             list_targets,
             add_target,
             update_target,

@@ -6,6 +6,7 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 
 ### Added
 
+- Data-loss resilience proof: full backup/restore round-trip, migration from every earlier schema version (1–5), interrupted-restore rollback, crash-mid-mission resume, and startup quarantine of corrupt installed packs with a recovery notice in the shell.
 - Phase 0: repository skeleton, rules, policies, source-of-truth spec, issue forms, tool checks and build records.
 - Phase 1: blueprint review, accepted decisions and ADR-0001 for the TypeScript `pack-cli`.
 - Phase 2: Tauri 2 React TypeScript Vite app shell, app config loader, six skeleton routes, local logging, pinned dependencies, lockfiles, CI workflow and Dependabot configuration.

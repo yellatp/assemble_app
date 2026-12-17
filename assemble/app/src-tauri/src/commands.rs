@@ -16,7 +16,7 @@ use assemble_core::packs::install::{
 };
 use assemble_core::packs::load::{
     MissionBundle, PackType, load_all_pack_manifests, load_content_packs, load_starter_pack,
-    read_pack_manifest,
+    quarantine_corrupt_packs, read_pack_manifest,
 };
 use assemble_core::packs::registry::MissionRegistry;
 use assemble_core::packs::verify::compare_versions;
@@ -683,6 +683,7 @@ pub struct AppState {
     pub delivery: DeliveryState,
     pub roles: RoleCatalog,
     pub skill_maps: std::collections::BTreeMap<String, SkillMap>,
+    pub startup_recovery: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -726,8 +727,13 @@ pub fn init_state(app: &AppHandle) -> std::result::Result<AppState, String> {
         .map_err(|error| error.to_string())?;
     let storage = Storage::open(data_dir.join(DATABASE_FILE)).map_err(|error| error.to_string())?;
     let active_dir = data_dir.join("packs").join("active");
+    let mut startup_recovery = Vec::new();
     if active_dir.is_dir() {
-        let bundles = load_content_packs(&active_dir).map_err(|error| error.to_string())?;
+        startup_recovery = quarantine_corrupt_packs(&active_dir);
+        if !startup_recovery.is_empty() {
+            log::warn!("quarantined corrupt packs: {startup_recovery:?}");
+        }
+        let bundles = load_content_packs(&active_dir).unwrap_or_default();
         registry.replace_installed(bundles);
     }
     Ok(AppState {
@@ -740,7 +746,13 @@ pub fn init_state(app: &AppHandle) -> std::result::Result<AppState, String> {
         },
         roles,
         skill_maps,
+        startup_recovery,
     })
+}
+
+#[tauri::command]
+pub fn get_startup_recovery(state: tauri::State<'_, AppState>) -> Vec<String> {
+    state.startup_recovery.clone()
 }
 
 #[tauri::command]

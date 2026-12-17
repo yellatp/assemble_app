@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/conversion_query.sql:2"]
   root_causes:
-    - {id: avg-ignores-nulls, text: "AVG ignores NULL values, so the rate drops nulls from both the numerator and the denominator", correct: true}
+    - {id: avg-ignores-nulls, text: "AVG ignores NULL values, so the rate drops nulls from both the numerator and the denominator", correct: true, why_right: "AVG drops NULLs from both numerator and denominator, so the reported rate is too high."}
     - {id: paid-only, text: "The denominator counts only paid sessions", correct: false, why_wrong: "The query has no channel filter; every session is counted."}
     - {id: duplicate-sessions, text: "Sessions are duplicated in the table", correct: false, why_wrong: "Each session_id is unique; there are no duplicate rows."}
 decide:
   reason_required: true
   options:
-    - {id: coalesce, points: 100, text: "COALESCE nulls to 0 and divide by all sessions"}
+    - {id: coalesce, points: 100, text: "COALESCE nulls to 0 and divide by all sessions", why_right: "COALESCE treats NULL as not-converted and divides by all sessions, the correct rate."}
     - {id: drop-nulls, points: 60, text: "Filter out the NULL rows, then average the rest", why_wrong: "Removing nulls shrinks the denominator and overstates the rate."}
     - {id: count-converted, points: 20, text: "Use COUNT(converted) as the denominator", why_wrong: "COUNT(converted) also drops nulls, so the denominator is too small."}
     - {id: report-as-is, points: 0, text: "Report the number as-is", why_wrong: "The as-is number is inflated by the missing nulls."}
@@ -54,5 +54,5 @@ reflect:
     - States one guardrail (e.g., compare COUNT(*) to COUNT(column))
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

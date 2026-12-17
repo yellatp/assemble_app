@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/model_report.md:3"]
   root_causes:
-    - {id: leaking-feature, text: "A feature (engagement_score) copies the target, so the model predicts the target instead of learning from real signals", correct: true}
+    - {id: leaking-feature, text: "A feature (engagement_score) copies the target, so the model predicts the target instead of learning from real signals", correct: true, why_right: "engagement_score copies the target, so the model predicts the target directly."}
     - {id: genuinely-good, text: "The model is genuinely that good", correct: false, why_wrong: "No model reaches 99.9% on this data; the feature copies the target."}
     - {id: too-small, text: "The training set is too small", correct: false, why_wrong: "The data is adequate; the perfect feature, not the sample size, causes the result."}
 decide:
   reason_required: true
   options:
-    - {id: remove-leak, points: 100, text: "Remove the leaking feature and re-evaluate on a holdout split"}
+    - {id: remove-leak, points: 100, text: "Remove the leaking feature and re-evaluate on a holdout split", why_right: "Removing the leaky feature and re-evaluating on a holdout gives a true accuracy."}
     - {id: ship, points: 60, text: "Keep the feature and ship the model", why_wrong: "The model will fail on new data because the leaky feature is unavailable at prediction time."}
     - {id: add-features, points: 20, text: "Add more features to improve accuracy further", why_wrong: "More features do not fix a leak; the target is already in the features."}
     - {id: report-accuracy, points: 0, text: "Report the 99.9% accuracy to stakeholders", why_wrong: "The number is inflated by leakage and misleads."}
@@ -54,5 +54,5 @@ reflect:
     - States removal as the fix
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

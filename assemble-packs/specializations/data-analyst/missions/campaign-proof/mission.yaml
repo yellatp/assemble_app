@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/campaign_counts.csv:3"]
   root_causes:
-    - {id: small-sample, text: "The treated group converted slightly more, but the sample is only 60 subjects, so the difference could easily be noise", correct: true}
+    - {id: small-sample, text: "The treated group converted slightly more, but the sample is only 60 subjects, so the difference could easily be noise", correct: true, why_right: "60 subjects is too few to distinguish a 10-point gap from chance."}
     - {id: clearly-worked, text: "The campaign clearly worked because the treated rate is higher", correct: false, why_wrong: "A 10-point gap on 30 subjects per group is within random variation; it is not proof."}
     - {id: biased-data, text: "The data is biased because control subjects are missing", correct: false, why_wrong: "Both groups have 30 subjects; the data is complete but small."}
 decide:
   reason_required: true
   options:
-    - {id: honest-inconclusive, points: 100, text: "Report both rates and the gap, and state that the sample is too small to conclude the campaign worked"}
+    - {id: honest-inconclusive, points: 100, text: "Report both rates and the gap, and state that the sample is too small to conclude the campaign worked", why_right: "Reporting both rates and the gap while stating the sample is too small is the honest answer."}
     - {id: declare-success, points: 60, text: "Declare the campaign a success because the treated rate is higher", why_wrong: "The difference is not statistically reliable on this sample size."}
     - {id: treated-only, points: 20, text: "Report only the treated group's rate", why_wrong: "Without the control group there is no comparison."}
     - {id: declare-failure, points: 0, text: "Declare the campaign a failure", why_wrong: "The data does not prove failure either; the honest answer is inconclusive."}
@@ -54,5 +54,5 @@ reflect:
     - States that the result is inconclusive
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

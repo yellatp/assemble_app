@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/aggregate_report.md:2"]
   root_causes:
-    - {id: mix-confounds, text: "Women are admitted at a higher rate in both departments, but more women apply to the harder department, so the overall rate reverses", correct: true}
+    - {id: mix-confounds, text: "Women are admitted at a higher rate in both departments, but more women apply to the harder department, so the overall rate reverses", correct: true, why_right: "Women are admitted at a higher rate in both departments, but the mix reverses the overall rate."}
     - {id: data-wrong, text: "The per-department data is wrong", correct: false, why_wrong: "The per-department rates are correct; the reversal comes from how applicants are distributed across departments."}
     - {id: men-higher-everywhere, text: "Men are admitted at a higher rate in every department", correct: false, why_wrong: "Within each department women are admitted at a higher rate."}
 decide:
   reason_required: true
   options:
-    - {id: per-department, points: 100, text: "Report the per-department rates and note the application mix as the confound"}
+    - {id: per-department, points: 100, text: "Report the per-department rates and note the application mix as the confound", why_right: "Per-department rates reveal the true pattern and the mix confound."}
     - {id: overall-only, points: 60, text: "Report only the overall rates", why_wrong: "The overall rates reverse the per-department pattern and mislead."}
     - {id: pool, points: 20, text: "Pool all departments into one rate", why_wrong: "Pooling hides the segment structure that explains the result."}
     - {id: bias-claim, points: 0, text: "Conclude the process is biased against women", why_wrong: "Within every department women are favoured, so the process is not biased against them."}
@@ -54,5 +54,5 @@ reflect:
     - States that the mix, not bias, explains it
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

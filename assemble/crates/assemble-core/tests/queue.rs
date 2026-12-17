@@ -162,7 +162,7 @@ reflect:
     - States the impact
 scoring:
   thinking: {{citations: 50, root_cause: 50}}
-  judgment: {{decision: 70, defense_checklist: 15, report_checklist: 15}}
+  judgment: {{decision: 100}}
   practical: {{tests: 100}}
 "#
     );

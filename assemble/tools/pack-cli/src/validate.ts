@@ -749,13 +749,33 @@ function validateMissionQuality(
 function validateWhyWrong(doc: MissionDoc, file: string, diagnostics: PackDiagnostic[]) {
   const investigate = doc.investigate as
     | {
-        root_causes?: Array<{ id?: string; correct?: boolean; why_wrong?: string }>;
+        root_causes?: Array<{
+          id?: string;
+          correct?: boolean;
+          why_right?: string;
+          why_wrong?: string;
+        }>;
       }
     | undefined;
   const causes = Array.isArray(investigate?.root_causes) ? investigate.root_causes : [];
   causes.forEach((cause, index) => {
+    if (!cause) return;
     if (
-      cause &&
+      cause.correct === true &&
+      (typeof cause.why_right !== "string" || cause.why_right.trim() === "")
+    ) {
+      diagnostics.push(
+        diagnostic(
+          "SCHEMA_INVALID",
+          `root cause ${cause.id ?? index} is correct but has no why_right explanation`,
+          {
+            file,
+            path: `/investigate/root_causes/${index}/why_right`,
+          },
+        ),
+      );
+    }
+    if (
       cause.correct === false &&
       (typeof cause.why_wrong !== "string" || cause.why_wrong.trim() === "")
     ) {
@@ -772,13 +792,30 @@ function validateWhyWrong(doc: MissionDoc, file: string, diagnostics: PackDiagno
     }
   });
   const decide = doc.decide as
-    { options?: Array<{ id?: string; points?: number; why_wrong?: string }> } | undefined;
+    | { options?: Array<{ id?: string; points?: number; why_right?: string; why_wrong?: string }> }
+    | undefined;
   const options = Array.isArray(decide?.options) ? decide.options : [];
   const maxPoints = Math.max(
     ...options.map((option) => (typeof option?.points === "number" ? option.points : 0)),
   );
   options.forEach((option, index) => {
+    if (!option) return;
     const points = typeof option?.points === "number" ? option.points : 0;
+    if (
+      points === maxPoints &&
+      (typeof option.why_right !== "string" || option.why_right.trim() === "")
+    ) {
+      diagnostics.push(
+        diagnostic(
+          "SCHEMA_INVALID",
+          `decision option ${option.id ?? index} is best but has no why_right explanation`,
+          {
+            file,
+            path: `/decide/options/${index}/why_right`,
+          },
+        ),
+      );
+    }
     if (
       points < maxPoints &&
       (typeof option.why_wrong !== "string" || option.why_wrong.trim() === "")

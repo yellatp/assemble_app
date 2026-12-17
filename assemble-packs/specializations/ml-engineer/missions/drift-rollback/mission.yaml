@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/monitoring_report.md:3"]
   root_causes:
-    - {id: data-drift, text: "The input data drifted (drift score rose to 0.65), so the deployed model's accuracy decayed", correct: true}
+    - {id: data-drift, text: "The input data drifted (drift score rose to 0.65), so the deployed model's accuracy decayed", correct: true, why_right: "The drift score rose while accuracy fell, so the input distribution changed."}
     - {id: code-changed, text: "The model code changed", correct: false, why_wrong: "The model is unchanged; the input distribution drifted."}
     - {id: monitoring-broken, text: "The monitoring is broken", correct: false, why_wrong: "Accuracy and drift move together consistently, so monitoring is working."}
 decide:
   reason_required: true
   options:
-    - {id: investigate-first, points: 100, text: "Investigate the drift first — confirm what changed in the data before rolling back or retraining"}
+    - {id: investigate-first, points: 100, text: "Investigate the drift first — confirm what changed in the data before rolling back or retraining", why_right: "Confirming what drifted before acting avoids retraining on the wrong data."}
     - {id: retrain-now, points: 60, text: "Retrain immediately on the latest data", why_wrong: "Retraining without understanding the drift may bake in the same broken data."}
     - {id: rollback, points: 20, text: "Roll back to the previous model", why_wrong: "Rolling back restores the old model but does not address the drift."}
     - {id: do-nothing, points: 0, text: "Do nothing and keep monitoring", why_wrong: "Accuracy is still dropping; doing nothing risks continued bad predictions."}
@@ -54,5 +54,5 @@ reflect:
     - States why retraining blindly is risky
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

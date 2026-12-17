@@ -37,6 +37,7 @@ export type RootCause = {
   id: string;
   text: string;
   correct: boolean;
+  why_right?: string;
   why_wrong?: string;
 };
 
@@ -44,6 +45,7 @@ export type DecisionOption = {
   id: string;
   points: number;
   text: string;
+  why_right?: string;
   why_wrong?: string;
 };
 
@@ -99,8 +101,6 @@ export type ScoringSpec = {
   };
   judgment: {
     decision: number;
-    defense_checklist: number;
-    report_checklist: number;
   };
   practical: {
     tests: number;

@@ -2,12 +2,14 @@ import { WorkspaceScreen, type WorkspaceDraft } from "@assemble/core-ui";
 import { runPythonProject } from "@assemble/runners";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  assessText,
   getAttemptProgress,
   getMission,
   type AttemptProgress,
   type CheckResult,
   type MissionView,
   type MissionScores,
+  type RubricAssessment,
   recordCheckResults,
   requestEvidence,
   requestHint,
@@ -140,6 +142,7 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
   const [status, setStatus] = useState("Loading mission…");
   const [scores, setScores] = useState<MissionScores | null>(null);
   const [saveStatus, setSaveStatus] = useState("Not saved yet");
+  const [rubric, setRubric] = useState<RubricAssessment | "not-assessed" | undefined>(undefined);
   const [resultVisible, setResultVisible] = useState(false);
   const hydrated = useRef(false);
   const saveSequence = useRef(0);
@@ -359,6 +362,12 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
       setResultVisible(step === "reflect" && result.scores !== null);
       const suffix = result.scored ? " Scored submission saved." : " Draft saved.";
       setStatus(`${step} submitted.${suffix}`);
+      if (step === "defend" || step === "reflect") {
+        setRubric(undefined);
+        void assessText(progress.attempt.id, step)
+          .then((assessment) => setRubric(assessment ?? "not-assessed"))
+          .catch(() => setRubric("not-assessed"));
+      }
       if (result.scores?.passed) {
         await logInfo(`Mission passed: ${JSON.stringify(result.scores)}`);
       }
@@ -438,6 +447,7 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
         }
         requestedEvidence={requestedEvidence}
         reveals={progress?.reveals ?? {}}
+        rubricAssessment={rubric}
         saveStatus={saveStatus}
         scores={scores}
         status={status}

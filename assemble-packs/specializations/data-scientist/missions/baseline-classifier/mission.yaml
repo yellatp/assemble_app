@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/model_report.md:3"]
   root_causes:
-    - {id: imbalanced-class, text: "The default class is rare (10%), so a baseline that always says 'no default' gets high accuracy while missing every default", correct: true}
+    - {id: imbalanced-class, text: "The default class is rare (10%), so a baseline that always says 'no default' gets high accuracy while missing every default", correct: true, why_right: "The rare default class means accuracy is dominated by the majority."}
     - {id: strong-model, text: "The baseline is a strong model", correct: false, why_wrong: "It never predicts a default; the 90% accuracy is just the majority share."}
     - {id: too-many-features, text: "The data has too many features", correct: false, why_wrong: "The issue is the metric and the imbalanced class, not the number of features."}
 decide:
   reason_required: true
   options:
-    - {id: recall-f1, points: 100, text: "Report recall/F1 (which penalise missing defaults) and split before evaluating"}
+    - {id: recall-f1, points: 100, text: "Report recall/F1 (which penalise missing defaults) and split before evaluating", why_right: "Recall and F1 penalise missing defaults, the metric that matters."}
     - {id: accuracy-only, points: 60, text: "Report accuracy alone", why_wrong: "Accuracy is 90% even though every default is missed."}
     - {id: duplicate-defaults, points: 20, text: "Balance the classes by duplicating defaults", why_wrong: "Duplicating data is not a correct fix and can leak between split sets."}
     - {id: ship-baseline, points: 0, text: "Ship the baseline as-is", why_wrong: "A model that never flags a default is useless for the credit team."}
@@ -54,5 +54,5 @@ reflect:
     - States that the baseline is not useful
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

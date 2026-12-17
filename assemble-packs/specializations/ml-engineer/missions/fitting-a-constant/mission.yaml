@@ -20,14 +20,14 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/loss_table.csv:3"]
   root_causes:
-    - {id: loss-picks-average, text: "The loss function, not the data, decides which average the model learns", correct: true}
+    - {id: loss-picks-average, text: "The loss function, not the data, decides which average the model learns", correct: true, why_right: "The loss function's penalty decides whether the model learns the mean or the median."}
     - {id: data-too-small, text: "The dataset is too small to fit anything", correct: false, why_wrong: "Five points are enough to fit one number; the loss choice, not the sample size, decides the result."}
     - {id: code-bug, text: "The starter code contains a bug", correct: false, why_wrong: "The starter is a clean stub with no bug; the difference comes from which loss is minimized."}
 decide:
   reason_required: true
   options:
-    - {id: squared-loss, points: 100, text: "Minimize squared error, so the model learns the mean"}
-    - {id: absolute-loss, points: 100, text: "Minimize absolute error, so the model learns the median"}
+    - {id: squared-loss, points: 100, text: "Minimize squared error, so the model learns the mean", why_right: "Squared error is minimised at the mean, so the model learns the average."}
+    - {id: absolute-loss, points: 100, text: "Minimize absolute error, so the model learns the median", why_right: "Absolute error is minimised at the median, so the model learns the typical value."}
     - {id: huber-loss, points: 80, text: "Use Huber loss to balance the mean and the median against outliers", why_wrong: "Huber is a compromise between the mean and the median, so it does not show which single average a pure loss picks."}
     - {id: random-guess, points: 0, text: "Pick a random number", why_wrong: "A random number ignores the data entirely."}
 build:
@@ -53,5 +53,5 @@ reflect:
     - States one limit of the chosen approach
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/pilot_summary.md:2"]
   root_causes:
-    - {id: underpowered, text: "The pilot has only 50 subjects per group, which is far too few to detect a 10-point lift with 80% power", correct: true}
+    - {id: underpowered, text: "The pilot has only 50 subjects per group, which is far too few to detect a 10-point lift with 80% power", correct: true, why_right: "50 per group is too few to detect a 10-point lift with 80% power."}
     - {id: undetectable, text: "The lift is too small to ever detect", correct: false, why_wrong: "The lift can be detected; the pilot is simply underpowered, and a larger sample would find it."}
     - {id: unbalanced, text: "The control and treated groups are unbalanced", correct: false, why_wrong: "Both groups have 50 subjects; the issue is the total sample size, not balance."}
 decide:
   reason_required: true
   options:
-    - {id: run-powered, points: 100, text: "Run a full experiment with about 392 subjects per group and randomise at the subject level"}
+    - {id: run-powered, points: 100, text: "Run a full experiment with about 392 subjects per group and randomise at the subject level", why_right: "A powered sample (about 392 per group) can reliably detect the lift."}
     - {id: ship-pilot, points: 60, text: "Ship based on the pilot's 10-point lift", why_wrong: "A 100-subject pilot cannot reliably distinguish a 10-point lift from noise."}
     - {id: add-sixty, points: 20, text: "Run 60 more subjects and decide", why_wrong: "That still leaves the test underpowered."}
     - {id: skip, points: 0, text: "Skip the experiment and launch", why_wrong: "Launching without a powered test risks a false result."}
@@ -54,5 +54,5 @@ reflect:
     - States ~392 per group
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

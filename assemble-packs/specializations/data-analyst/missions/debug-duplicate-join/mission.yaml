@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/revenue_query.sql:4"]
   root_causes:
-    - {id: join-duplicates, text: "The join to attributions duplicates each order, so the same amount is summed once per attribution row", correct: true}
+    - {id: join-duplicates, text: "The join to attributions duplicates each order, so the same amount is summed once per attribution row", correct: true, why_right: "The join multiplies each order by its attribution rows, so SUM counts the same amount twice."}
     - {id: wrong-sign, text: "The amounts are stored with the wrong sign", correct: false, why_wrong: "The orders table stores positive amounts; the join, not the sign, doubles the total."}
     - {id: missing-orders, text: "Some orders are missing from the dataset", correct: false, why_wrong: "Every order is present; the total is too high, not too low."}
 decide:
   reason_required: true
   options:
-    - {id: aggregate-orders, points: 100, text: "Aggregate the orders table directly, then join only if channel detail is needed"}
+    - {id: aggregate-orders, points: 100, text: "Aggregate the orders table directly, then join only if channel detail is needed", why_right: "Aggregating orders directly sums each order once, removing the duplication."}
     - {id: distinct-amount, points: 60, text: "Use SUM(DISTINCT amount)", why_wrong: "Two different orders can share the same amount, so DISTINCT would under-count them."}
     - {id: group-channel, points: 20, text: "GROUP BY channel and SUM", why_wrong: "An order appears under two channels, so it is still counted twice."}
     - {id: recheck, points: 0, text: "Re-check the numbers by hand", why_wrong: "Re-checking does not fix the join."}
@@ -55,5 +55,5 @@ reflect:
     - States one guardrail (e.g., verify row counts after a join)
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

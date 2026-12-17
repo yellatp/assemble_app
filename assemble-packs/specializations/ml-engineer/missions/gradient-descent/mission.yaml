@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/training_log.csv:4"]
   root_causes:
-    - {id: learning-rate-too-large, text: "The step size (learning rate) is too large, so each update overshoots and the loss grows instead of shrinking", correct: true}
+    - {id: learning-rate-too-large, text: "The step size (learning rate) is too large, so each update overshoots and the loss grows instead of shrinking", correct: true, why_right: "A too-large step overshoots the minimum, so loss grows each epoch."}
     - {id: data-not-linear, text: "The data cannot be represented by a straight line", correct: false, why_wrong: "The points lie exactly on y = 2x + 1, so the data is perfectly linear."}
     - {id: wrong-loss, text: "The gradient is computed for the wrong loss function", correct: false, why_wrong: "The gradient is correct for mean squared error; the issue is the step size, not the loss."}
 decide:
   reason_required: true
   options:
-    - {id: gradient-descent, points: 100, text: "Start from an initial guess and repeatedly step downhill on the mean squared error"}
+    - {id: gradient-descent, points: 100, text: "Start from an initial guess and repeatedly step downhill on the mean squared error", why_right: "Repeatedly stepping downhill on the MSE finds the fitted line."}
     - {id: closed-form, points: 60, text: "Solve the normal equations directly for the least-squares line", why_wrong: "A closed form solves the normal equations but does not demonstrate gradient descent, which the brief asks for."}
     - {id: grid-search, points: 20, text: "Evaluate many (slope, intercept) pairs on a grid and pick the best", why_wrong: "Grid search does not follow the gradient and does not scale."}
     - {id: guess, points: 0, text: "Guess the slope and intercept", why_wrong: "Guessing ignores the gradient entirely."}
@@ -54,5 +54,5 @@ reflect:
     - Names one sign that the learning rate is too large
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

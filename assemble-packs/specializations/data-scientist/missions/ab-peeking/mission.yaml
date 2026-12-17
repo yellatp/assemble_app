@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/peek_log.md:3"]
   root_causes:
-    - {id: peeking, text: "The test was stopped after an early peek, so a 1-point lead was treated as real when it is within noise", correct: true}
+    - {id: peeking, text: "The test was stopped after an early peek, so a 1-point lead was treated as real when it is within noise", correct: true, why_right: "Stopping after a peek turns a random fluctuation into a decision."}
     - {id: wrong-denominator, text: "The conversion rate used the wrong denominator", correct: false, why_wrong: "Both groups are computed the same way; the issue is the early stop, not the denominator."}
     - {id: biased-assignment, text: "The treated group received better subjects", correct: false, why_wrong: "Assignment is random; the groups are balanced and comparable."}
 decide:
   reason_required: true
   options:
-    - {id: report-full, points: 100, text: "Compute the rates over the full dataset and state that a 1-point lift is not meaningful"}
+    - {id: report-full, points: 100, text: "Compute the rates over the full dataset and state that a 1-point lift is not meaningful", why_right: "Evaluating the full data shows the lift is within noise."}
     - {id: declare-win, points: 60, text: "Declare the treatment a winner because it is ahead", why_wrong: "A 1-point gap on this sample is within random variation."}
     - {id: declare-loss, points: 20, text: "Declare the treatment a failure", why_wrong: "The data does not show a loss either; the honest answer is inconclusive."}
     - {id: peek-more, points: 0, text: "Keep checking the dashboard until the result looks good", why_wrong: "Repeated peeking inflates false positives."}
@@ -54,5 +54,5 @@ reflect:
     - States that the early stop made the result untrustworthy
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

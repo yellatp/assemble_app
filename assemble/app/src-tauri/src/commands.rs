@@ -1,5 +1,6 @@
 use assemble_core::ai::{
-    AiConfig, HintContext, HintResult, parse_provider, request_hint as ai_request_hint,
+    AiConfig, HintContext, HintResult, RubricAssessment, assess_rubric as ai_assess_rubric,
+    parse_provider, request_hint as ai_request_hint,
 };
 use assemble_core::config::{self, AppConfig};
 use assemble_core::diagnostics;
@@ -436,6 +437,46 @@ pub fn ask_ai_hint(
         sector_guidance,
     };
     ai_request_hint(&config, &context, &map_json, &api_key).map_err(to_string)
+}
+
+#[tauri::command]
+pub fn assess_text(
+    state: tauri::State<'_, AppState>,
+    attempt_id: String,
+    step: String,
+) -> std::result::Result<Option<RubricAssessment>, String> {
+    if step != "defend" && step != "reflect" {
+        return Err(format!("step cannot be assessed: {step}"));
+    }
+    let bundle = bundle_for_attempt(&state, &attempt_id)?;
+    let storage = state.storage.lock().map_err(storage_lock_error)?;
+    let config = load_ai_config(&storage)?;
+    let api_key = match read_ai_api_key(config.provider) {
+        Ok(key) => key,
+        Err(_) => return Ok(None), // no key -> not assessed
+    };
+    let (text, rubric) = if step == "defend" {
+        let payload = parse_required::<DefendPayload>(
+            storage
+                .submission_payload(&attempt_id, "defend")
+                .map_err(to_string)?,
+            "defend",
+        )?;
+        (
+            payload.answers.join("\n"),
+            bundle.mission.defend.checklist.clone(),
+        )
+    } else {
+        let payload = parse_required::<ReflectPayload>(
+            storage
+                .submission_payload(&attempt_id, "reflect")
+                .map_err(to_string)?,
+            "reflect",
+        )?;
+        (payload.report, bundle.mission.reflect.checklist.clone())
+    };
+    let assessment = ai_assess_rubric(&config, &rubric, &text, &api_key).map_err(to_string)?;
+    Ok(Some(assessment))
 }
 
 #[tauri::command]

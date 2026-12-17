@@ -22,6 +22,12 @@ export type MissionScores = {
   passed: boolean;
 };
 
+export type RubricAssessment = {
+  met: string[];
+  missed: string[];
+  feedback: string;
+};
+
 export type Attempt = {
   id: string;
   profile_id: string;
@@ -388,6 +394,10 @@ export function resumeAttempt(missionKey: string): Promise<AttemptProgress | nul
 
 export function getAttemptProgress(attemptId: string): Promise<AttemptProgress> {
   return invoke<AttemptProgress>("get_attempt_progress", { attemptId });
+}
+
+export function assessText(attemptId: string, step: string): Promise<RubricAssessment | null> {
+  return invoke<RubricAssessment | null>("assess_text", { attemptId, step });
 }
 
 export function requestEvidence(attemptId: string, evidenceId: string): Promise<EvidenceFileView> {

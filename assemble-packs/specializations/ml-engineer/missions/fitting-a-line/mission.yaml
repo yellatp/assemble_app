@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/data.csv:4"]
   root_causes:
-    - {id: linear-relationship, text: "The model is linear; the least-squares line is the best straight-line fit", correct: true}
+    - {id: linear-relationship, text: "The model is linear; the least-squares line is the best straight-line fit", correct: true, why_right: "The points lie on a line, so least squares recovers it exactly."}
     - {id: data-shuffled, text: "The data is shuffled and must be sorted first", correct: false, why_wrong: "Ordering does not change the least-squares fit; the line is the same for shuffled points."}
     - {id: missing-feature, text: "A feature column is missing", correct: false, why_wrong: "A single x feature is all that is needed for a straight line; nothing is missing."}
 decide:
   reason_required: true
   options:
-    - {id: least-squares, points: 100, text: "Fit by minimizing squared vertical errors (least squares)"}
+    - {id: least-squares, points: 100, text: "Fit by minimizing squared vertical errors (least squares)", why_right: "Least squares minimises squared vertical errors, the standard fit for a line."}
     - {id: absolute-line, points: 90, text: "Fit by minimizing absolute vertical errors (L1 regression)", why_wrong: "L1 regression fits a different line and is less standard for this data; least squares is the requested fit."}
     - {id: constant-only, points: 30, text: "Fit a constant instead of a line", why_wrong: "A constant ignores the x feature and cannot represent a trend."}
     - {id: guess, points: 0, text: "Guess the slope and intercept", why_wrong: "Guessing the slope and intercept has no basis in the data."}
@@ -52,5 +52,5 @@ reflect:
     - States one limit of a linear model
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

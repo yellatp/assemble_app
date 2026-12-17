@@ -69,6 +69,8 @@ pub struct RootCause {
     pub text: String,
     pub correct: bool,
     #[serde(default)]
+    pub why_right: Option<String>,
+    #[serde(default)]
     pub why_wrong: Option<String>,
 }
 
@@ -77,6 +79,8 @@ pub struct DecisionOption {
     pub id: String,
     pub points: u8,
     pub text: String,
+    #[serde(default)]
+    pub why_right: Option<String>,
     #[serde(default)]
     pub why_wrong: Option<String>,
 }
@@ -158,8 +162,6 @@ pub struct ThinkingWeights {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct JudgmentWeights {
     pub decision: u8,
-    pub defense_checklist: u8,
-    pub report_checklist: u8,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -650,6 +652,9 @@ fn render_mission(
     for cause in &mut mission.investigate.root_causes {
         render_string(&mut cause.id, vocabulary)?;
         render_string(&mut cause.text, vocabulary)?;
+        if let Some(why_right) = &mut cause.why_right {
+            render_string(why_right, vocabulary)?;
+        }
         if let Some(why_wrong) = &mut cause.why_wrong {
             render_string(why_wrong, vocabulary)?;
         }
@@ -657,6 +662,9 @@ fn render_mission(
     for option in &mut mission.decide.options {
         render_string(&mut option.id, vocabulary)?;
         render_string(&mut option.text, vocabulary)?;
+        if let Some(why_right) = &mut option.why_right {
+            render_string(why_right, vocabulary)?;
+        }
         if let Some(why_wrong) = &mut option.why_wrong {
             render_string(why_wrong, vocabulary)?;
         }
@@ -885,9 +893,7 @@ fn validate_mission(mission: &MissionDocument) -> Result<()> {
     }
     let thinking = u16::from(mission.scoring.thinking.citations)
         + u16::from(mission.scoring.thinking.root_cause);
-    let judgment = u16::from(mission.scoring.judgment.decision)
-        + u16::from(mission.scoring.judgment.defense_checklist)
-        + u16::from(mission.scoring.judgment.report_checklist);
+    let judgment = u16::from(mission.scoring.judgment.decision);
     let practical = u16::from(mission.scoring.practical.tests);
     if thinking != 100 || judgment != 100 || practical != 100 {
         return Err(Error::Pack("scoring weights must total 100".to_string()));

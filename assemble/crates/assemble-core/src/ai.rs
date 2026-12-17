@@ -156,6 +156,112 @@ pub fn compose_system_prompt(role_guidance: &str, sector_guidance: &str) -> Stri
     prompt
 }
 
+/// A rubric assessment of a learner's free-text answer. `met` and `missed` hold the
+/// rubric line texts (or numbers) that the answer satisfied or failed.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RubricAssessment {
+    pub met: Vec<String>,
+    pub missed: Vec<String>,
+    pub feedback: String,
+}
+
+/// Deterministic fallback used by tests (and offline rubric review). A rubric line is
+/// "met" when at least one of its significant words appears in the learner's answer.
+pub fn rubric_met_lines(text: &str, rubric_lines: &[String]) -> Vec<String> {
+    const STOPWORDS: &[&str] = &[
+        "the", "and", "are", "for", "not", "was", "has", "its", "off", "you", "your", "his", "her",
+        "our", "their", "that", "this", "with", "from", "into", "can",
+    ];
+    let lower = text.to_lowercase();
+    rubric_lines
+        .iter()
+        .filter(|line| {
+            line.split_whitespace()
+                .map(|word| {
+                    word.trim_matches(|c: char| !c.is_alphanumeric())
+                        .to_lowercase()
+                })
+                .filter(|word| word.len() >= 3 && !STOPWORDS.contains(&word.as_str()))
+                .any(|word| lower.contains(&word))
+        })
+        .cloned()
+        .collect()
+}
+
+/// Ask the remote provider to assess a free-text answer against a rubric. Returns which
+/// rubric lines were met/missed plus one short sentence of feedback.
+pub fn assess_rubric(
+    config: &AiConfig,
+    rubric_lines: &[String],
+    learner_text: &str,
+    api_key: &str,
+) -> Result<RubricAssessment> {
+    let rubric = rubric_lines
+        .iter()
+        .enumerate()
+        .map(|(index, line)| format!("{}. {}", index + 1, line))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let system = "You assess one short learner answer against a rubric. Return a JSON object \
+with keys \"met\" (array of rubric line numbers the answer satisfies) and \"missed\" (array of \
+line numbers it does not), plus \"feedback\" (one short, kind sentence). Return JSON only.";
+    let user = format!(
+        "Rubric:\n{rubric}\n\nLearner answer:\n{}",
+        sanitize(learner_text, 4000)
+    );
+    let raw = match config.provider {
+        AiProvider::Anthropic => request_anthropic(config, system, &user, api_key)?,
+        AiProvider::Gemini => request_gemini(config, system, &user, api_key)?,
+        _ => request_openai_compatible(
+            config,
+            &[
+                AiMessage {
+                    role: "system".to_string(),
+                    content: system.to_string(),
+                },
+                AiMessage {
+                    role: "user".to_string(),
+                    content: user,
+                },
+            ],
+            api_key,
+        )?,
+    };
+    parse_rubric_assessment(&raw, rubric_lines)
+}
+
+fn parse_rubric_assessment(raw: &str, rubric_lines: &[String]) -> Result<RubricAssessment> {
+    let start = raw.find('{').unwrap_or(0);
+    let end = raw.rfind('}').map(|index| index + 1).unwrap_or(raw.len());
+    let json = &raw[start..end];
+    #[derive(Deserialize)]
+    struct Raw {
+        met: Option<Vec<serde_json::Value>>,
+        missed: Option<Vec<serde_json::Value>>,
+        feedback: Option<String>,
+    }
+    let parsed: Raw = serde_json::from_str(json)
+        .map_err(|error| Error::User(format!("AI rubric response was not JSON: {error}")))?;
+    let to_lines = |values: &[serde_json::Value]| -> Vec<String> {
+        values
+            .iter()
+            .filter_map(|value| {
+                if let Some(number) = value.as_u64() {
+                    rubric_lines.get(number.saturating_sub(1) as usize).cloned()
+                } else {
+                    value.as_str().map(str::to_string)
+                }
+            })
+            .collect()
+    };
+    Ok(RubricAssessment {
+        met: parsed.met.as_deref().map(to_lines).unwrap_or_default(),
+        missed: parsed.missed.as_deref().map(to_lines).unwrap_or_default(),
+        feedback: parsed.feedback.unwrap_or_default(),
+    })
+}
+
 pub fn request_hint(
     config: &AiConfig,
     context: &HintContext,

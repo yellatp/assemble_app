@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/chart_spec.md:2"]
   root_causes:
-    - {id: truncated-axis, text: "The chart's y-axis is truncated to 20-25%, so a small change in churn looks dramatic", correct: true}
+    - {id: truncated-axis, text: "The chart's y-axis is truncated to 20-25%, so a small change in churn looks dramatic", correct: true, why_right: "A 20-25% axis exaggerates a small change, making it look large."}
     - {id: wrong-denominator, text: "The churn rate is computed with the wrong denominator", correct: false, why_wrong: "The metric is correct; the axis, not the calculation, exaggerates the change."}
     - {id: missing-cohorts, text: "Recent cohorts are missing from the data", correct: false, why_wrong: "All cohorts are present; the distortion is visual, not a data gap."}
 decide:
   reason_required: true
   options:
-    - {id: full-axis-line, points: 100, text: "Plot the full churn rate over time on a line chart with a 0-100% (or 0-to-max) axis, and report the rate with its denominator"}
+    - {id: full-axis-line, points: 100, text: "Plot the full churn rate over time on a line chart with a 0-100% (or 0-to-max) axis, and report the rate with its denominator", why_right: "A line chart on a full axis shows the true magnitude of churn changes."}
     - {id: keep-axis, points: 60, text: "Keep the truncated axis to highlight the change", why_wrong: "A truncated axis exaggerates small differences and misleads the reader."}
     - {id: count-only, points: 20, text: "Show only the count of cancellations", why_wrong: "A count without the denominator hides whether churn is actually rising."}
     - {id: pie, points: 0, text: "Use a pie chart of active vs cancelled for one month", why_wrong: "A one-month pie chart cannot show the trend the churn question asks about."}
@@ -54,5 +54,5 @@ reflect:
     - States a non-truncated axis
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

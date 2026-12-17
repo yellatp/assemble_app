@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/pipeline.md:4"]
   root_causes:
-    - {id: scaling-skew, text: "Serving passes raw features while training used scaled features, so the model sees a different input distribution", correct: true}
+    - {id: scaling-skew, text: "Serving passes raw features while training used scaled features, so the model sees a different input distribution", correct: true, why_right: "Serving raw features while training scaled them changes the input distribution."}
     - {id: wrong-model, text: "The model weights are wrong", correct: false, why_wrong: "The weights are fine; the inputs are on the wrong scale."}
     - {id: missing-data, text: "Some features are missing at serving time", correct: false, why_wrong: "Both features are present; they are just not scaled."}
 decide:
   reason_required: true
   options:
-    - {id: scale-serving, points: 100, text: "Apply the training scaling inside predict before scoring"}
+    - {id: scale-serving, points: 100, text: "Apply the training scaling inside predict before scoring", why_right: "Applying the training scaling in predict restores the model's inputs."}
     - {id: retrain-raw, points: 60, text: "Retrain the model on raw features", why_wrong: "Retraining works but duplicates work and leaves the pipeline fragile; the skew is the real bug."}
     - {id: ship-as-is, points: 20, text: "Ship the predictions as-is", why_wrong: "The unscaled inputs produce wrong decisions."}
     - {id: guess, points: 0, text: "Approve everyone", why_wrong: "Approving everyone ignores the model entirely."}
@@ -54,5 +54,5 @@ reflect:
     - States a guardrail (e.g., one shared preprocessing function)
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

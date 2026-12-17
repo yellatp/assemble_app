@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/input_spec.md:1"]
   root_causes:
-    - {id: no-validation, text: "The serving code accepts any input, so malformed or out-of-range values reach the model and produce garbage predictions", correct: true}
+    - {id: no-validation, text: "The serving code accepts any input, so malformed or out-of-range values reach the model and produce garbage predictions", correct: true, why_right: "Without validation, malformed inputs reach the model and produce garbage."}
     - {id: model-wrong, text: "The model itself is wrong", correct: false, why_wrong: "The model is fine; invalid inputs are the problem."}
     - {id: small-data, text: "The training data is too small", correct: false, why_wrong: "The issue is input validation, not the training data."}
 decide:
   reason_required: true
   options:
-    - {id: validate-reject, points: 100, text: "Validate every input against the schema and reject out-of-range values before predicting"}
+    - {id: validate-reject, points: 100, text: "Validate every input against the schema and reject out-of-range values before predicting", why_right: "Rejecting invalid inputs before scoring keeps the model safe."}
     - {id: default-fill, points: 60, text: "Replace invalid values with a default", why_wrong: "Silently defaulting hides bad data instead of rejecting it."}
     - {id: skip-validation, points: 20, text: "Skip validation and predict anyway", why_wrong: "Unvalidated inputs can crash or produce garbage predictions."}
     - {id: log-only, points: 0, text: "Log the error but still predict", why_wrong: "Predicting on invalid data is not safe."}
@@ -52,5 +52,5 @@ reflect:
     - States why silent fixing is unsafe
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

@@ -20,13 +20,13 @@ investigate:
   max_citations: 1
   accepted_citations: ["evidence/orders_sample.csv:8"]
   root_causes:
-    - {id: outliers-and-mix, text: "The average is pulled up by a few huge orders AND by a shift toward higher-spending enterprise customers, so the overall mean misrepresents typical customers", correct: true}
+    - {id: outliers-and-mix, text: "The average is pulled up by a few huge orders AND by a shift toward higher-spending enterprise customers, so the overall mean misrepresents typical customers", correct: true, why_right: "The mean is inflated by outliers and the mix shift while the median stays stable."}
     - {id: median-wrong, text: "The median is computed incorrectly", correct: false, why_wrong: "The median is the middle value and stays stable; the problem is the mean being dragged by extremes."}
     - {id: missing-prev, text: "Orders are missing from the previous month", correct: false, why_wrong: "Both months are complete; the previous month is the stable baseline."}
 decide:
   reason_required: true
   options:
-    - {id: median-segments, points: 100, text: "Compare the median (and per-segment averages) across months, not the overall mean"}
+    - {id: median-segments, points: 100, text: "Compare the median (and per-segment averages) across months, not the overall mean", why_right: "The median and per-segment averages are robust to outliers and show the real trend."}
     - {id: overall-mean, points: 60, text: "Report the overall mean for each month", why_wrong: "The mean is inflated by outliers and the mix shift, so it overstates the change."}
     - {id: maximum, points: 20, text: "Report the maximum order value", why_wrong: "The maximum is a single outlier, not a summary of typical customers."}
     - {id: total-revenue, points: 0, text: "Report the total revenue only", why_wrong: "Total revenue confounds volume, mix and outliers."}
@@ -54,5 +54,5 @@ reflect:
     - Names the mix shift as a confound
 scoring:
   thinking: {citations: 20, root_cause: 80}
-  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  judgment: {decision: 100}
   practical: {tests: 100}

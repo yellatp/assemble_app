@@ -126,6 +126,7 @@
               "id": { "type": "string", "minLength": 1 },
               "text": { "type": "string", "minLength": 1 },
               "correct": { "type": "boolean" },
+              "why_right": { "type": "string", "minLength": 1 },
               "why_wrong": { "type": "string", "minLength": 1 }
             }
           }
@@ -149,6 +150,7 @@
               "id": { "type": "string", "minLength": 1 },
               "points": { "type": "integer", "minimum": 0, "maximum": 100 },
               "text": { "type": "string", "minLength": 1 },
+              "why_right": { "type": "string", "minLength": 1 },
               "why_wrong": { "type": "string", "minLength": 1 }
             }
           }
@@ -239,11 +241,9 @@
         "judgment": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["decision", "defense_checklist", "report_checklist"],
+          "required": ["decision"],
           "properties": {
-            "decision": { "type": "integer", "minimum": 0, "maximum": 100 },
-            "defense_checklist": { "type": "integer", "minimum": 0, "maximum": 100 },
-            "report_checklist": { "type": "integer", "minimum": 0, "maximum": 100 }
+            "decision": { "type": "integer", "minimum": 0, "maximum": 100 }
           }
         },
         "practical": {

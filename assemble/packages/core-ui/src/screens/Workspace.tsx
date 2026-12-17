@@ -75,6 +75,7 @@ type WorkspaceProps = {
   saveStatus?: string;
   reveals: Record<string, unknown>;
   checks: WorkspaceCheck[];
+  rubricAssessment?: { met: string[]; missed: string[]; feedback: string } | "not-assessed";
   scores: WorkspaceScores | null;
   onStart: () => void;
   onSelectStep: (step: string) => void;
@@ -452,16 +453,19 @@ function StepContent({
             />
           </label>
         ))}
-        {mission.defend.checklist.map((item, index) => (
-          <label key={item}>
-            <input
-              checked={draft.defendChecklist[index] ?? false}
-              onChange={(event) => onDefendChecklist(index, event.target.checked)}
-              type="checkbox"
-            />
-            {item}
-          </label>
-        ))}
+        <fieldset className="self-review">
+          <legend>Self-review (not scored)</legend>
+          {mission.defend.checklist.map((item, index) => (
+            <label key={item}>
+              <input
+                checked={draft.defendChecklist[index] ?? false}
+                onChange={(event) => onDefendChecklist(index, event.target.checked)}
+                type="checkbox"
+              />
+              {item}
+            </label>
+          ))}
+        </fieldset>
         <button id="mission-submit-defense" onClick={() => onSubmitStep("defend")} type="button">
           Submit defense
         </button>
@@ -477,16 +481,19 @@ function StepContent({
         onChange={(event) => onReportChange(event.target.value)}
         value={draft.report}
       />
-      {mission.reflect.checklist.map((item, index) => (
-        <label key={item}>
-          <input
-            checked={draft.reportChecklist[index] ?? false}
-            onChange={(event) => onReportChecklist(index, event.target.checked)}
-            type="checkbox"
-          />
-          {item}
-        </label>
-      ))}
+      <fieldset className="self-review">
+        <legend>Self-review (not scored)</legend>
+        {mission.reflect.checklist.map((item, index) => (
+          <label key={item}>
+            <input
+              checked={draft.reportChecklist[index] ?? false}
+              onChange={(event) => onReportChecklist(index, event.target.checked)}
+              type="checkbox"
+            />
+            {item}
+          </label>
+        ))}
+      </fieldset>
       <button id="mission-submit-reflection" onClick={() => onSubmitStep("reflect")} type="button">
         Submit reflection
       </button>
@@ -511,11 +518,18 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
           {causes.map((value, index) => {
             const cause = asObject(value);
             const correct = cause?.correct === true;
+            const whyRight = typeof cause?.why_right === "string" ? cause.why_right : "";
             const whyWrong = typeof cause?.why_wrong === "string" ? cause.why_wrong : "";
             return (
               <li key={String(cause?.id ?? index)}>
                 {String(cause?.text ?? "")}: {correct ? "correct" : "not correct"}
-                {!correct && whyWrong ? <p className="reveal-why-wrong">{whyWrong}</p> : null}
+                {correct ? (
+                  whyRight ? (
+                    <p className="reveal-why-right">{whyRight}</p>
+                  ) : null
+                ) : whyWrong ? (
+                  <p className="reveal-why-wrong">{whyWrong}</p>
+                ) : null}
               </li>
             );
           })}
@@ -534,11 +548,14 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
           {options.map((value, index) => {
             const option = asObject(value);
             const points = Number(option?.points ?? 0);
+            const whyRight = typeof option?.why_right === "string" ? option.why_right : "";
             const whyWrong = typeof option?.why_wrong === "string" ? option.why_wrong : "";
             return (
               <li key={String(option?.id ?? index)}>
                 {String(option?.text ?? "")}: {points} points
-                {points < maxPoints && whyWrong ? (
+                {points === maxPoints && whyRight ? (
+                  <p className="reveal-why-right">{whyRight}</p>
+                ) : points < maxPoints && whyWrong ? (
                   <p className="reveal-why-wrong">{whyWrong}</p>
                 ) : null}
               </li>
@@ -573,6 +590,7 @@ export function WorkspaceScreen({
   saveStatus = "Not saved yet",
   reveals,
   checks,
+  rubricAssessment,
   onStart,
   onSelectStep,
   onRequestEvidence,
@@ -678,6 +696,28 @@ export function WorkspaceScreen({
               <button id="mission-request-hint" onClick={onRequestHint} type="button">
                 Request a hint
               </button>
+              {rubricAssessment ? (
+                <section className="rubric-assessment" aria-label="AI feedback">
+                  <h4>AI feedback</h4>
+                  {rubricAssessment === "not-assessed" ? (
+                    <p>Not assessed — add an AI API key in Settings to get feedback.</p>
+                  ) : (
+                    <>
+                      <p>{rubricAssessment.feedback}</p>
+                      <p>
+                        Met:{" "}
+                        {rubricAssessment.met.length ? rubricAssessment.met.join(", ") : "none"}
+                      </p>
+                      <p>
+                        Missed:{" "}
+                        {rubricAssessment.missed.length
+                          ? rubricAssessment.missed.join(", ")
+                          : "none"}
+                      </p>
+                    </>
+                  )}
+                </section>
+              ) : null}
               {hints ? (
                 <pre className="hint-panel" id="mission-hint-output">
                   {hints}

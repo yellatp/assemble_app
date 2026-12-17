@@ -89,18 +89,14 @@ pub fn decision_points(mission: &MissionDocument, payload: &DecidePayload) -> u8
 pub fn judgment_score(
     mission: &MissionDocument,
     points: u8,
-    defense_checklist: &[bool],
-    report_checklist: &[bool],
+    _defense_checklist: &[bool],
+    _report_checklist: &[bool],
 ) -> f64 {
+    // Self-ticked checklists are self-review, not evidence of understanding, so
+    // judgment is the decision alone. The checklist parameters remain for the
+    // call-site signature but no longer contribute to the score.
     let weights = &mission.scoring.judgment;
-    let decision_fraction = f64::from(points) / 100.0;
-    let defense_fraction = checklist_fraction(defense_checklist);
-    let report_fraction = checklist_fraction(report_checklist);
-    round2(
-        f64::from(weights.decision) * decision_fraction
-            + f64::from(weights.defense_checklist) * defense_fraction
-            + f64::from(weights.report_checklist) * report_fraction,
-    )
+    round2(f64::from(weights.decision) * (f64::from(points) / 100.0))
 }
 
 pub fn practical_score(mission: &MissionDocument, checks: &[CheckResult]) -> f64 {
@@ -157,13 +153,6 @@ pub fn mission_scores(
         critical_passed,
         passed,
     }
-}
-
-fn checklist_fraction(values: &[bool]) -> f64 {
-    if values.is_empty() {
-        return 0.0;
-    }
-    values.iter().filter(|checked| **checked).count() as f64 / values.len() as f64
 }
 
 fn round2(value: f64) -> f64 {
@@ -258,7 +247,7 @@ mod tests {
     }
 
     #[test]
-    fn time_window_scores_fifty_one_in_judgment() {
+    fn time_window_scores_thirty_in_judgment() {
         let bundle = bundle();
         let scores = mission_scores(
             &bundle.mission,
@@ -268,7 +257,7 @@ mod tests {
             &reflect(),
             &passing_checks(&bundle.mission),
         );
-        assert_eq!(scores.judgment, 51.0);
+        assert_eq!(scores.judgment, 30.0);
         assert!(!scores.passed);
     }
 
@@ -322,8 +311,6 @@ mod tests {
         mission.scoring.thinking.citations = 60;
         mission.scoring.thinking.root_cause = 40;
         mission.scoring.judgment.decision = 100;
-        mission.scoring.judgment.defense_checklist = 0;
-        mission.scoring.judgment.report_checklist = 0;
         mission.decide.options[0].points = 60;
         for (index, test) in mission.build.tests.iter_mut().enumerate() {
             test.critical = index < 2;
@@ -366,7 +353,7 @@ mod tests {
     }
 
     #[test]
-    fn checklists_are_not_an_extra_pass_gate() {
+    fn checklists_do_not_change_the_score() {
         let bundle = bundle();
         let scores = mission_scores(
             &bundle.mission,
@@ -382,7 +369,7 @@ mod tests {
             },
             &passing_checks(&bundle.mission),
         );
-        assert_eq!(scores.judgment, 70.0);
+        assert_eq!(scores.judgment, 100.0);
         assert!(scores.passed);
     }
 

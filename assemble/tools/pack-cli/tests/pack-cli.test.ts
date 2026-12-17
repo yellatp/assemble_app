@@ -63,7 +63,7 @@ function baseMission(overrides: Record<string, unknown> = {}) {
     reflect: { report_prompt: "R", checklist: ["C"] },
     scoring: {
       thinking: { citations: 50, root_cause: 50 },
-      judgment: { decision: 70, defense_checklist: 15, report_checklist: 15 },
+      judgment: { decision: 100 },
       practical: { tests: 100 },
     },
     ...overrides,
@@ -143,7 +143,7 @@ describe("pack-cli validate", () => {
       writeMissionFixture(root, {
         scoring: {
           thinking: { citations: 40, root_cause: 50 },
-          judgment: { decision: 70, defense_checklist: 15, report_checklist: 15 },
+          judgment: { decision: 100 },
           practical: { tests: 100 },
         },
       });

@@ -1,0 +1,19 @@
+role_id: sales.client-manager
+family: sales
+title: Client Manager
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Client Manager role. Their target competencies are: Relationship management, Retention, Upselling, Account planning. Coach them to think, judge and communicate like a Client Manager — never just recall answers."
+skills:
+  - id: relationship-management
+    label: "Relationship management"
+    weight: 30
+  - id: retention
+    label: "Retention"
+    weight: 25
+  - id: upselling
+    label: "Upselling"
+    weight: 25
+  - id: account-planning
+    label: "Account planning"
+    weight: 20

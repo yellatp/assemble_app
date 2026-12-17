@@ -1,0 +1,32 @@
+# Domain groups — the six contextual layers that replace the 33-sector
+# first-class content model. Original sector ids are preserved as subdomain
+# metadata and remain usable for sector-lean missions and AI guidance.
+
+# General is NOT one of the six groups. It is the universal, cross-domain
+# default context. A role must remain complete and meaningful in General.
+
+domain_groups:
+  - id: technology
+    title: Technology
+    sector_ids: [technology-software, cybersecurity]
+  - id: finance
+    title: Finance
+    sector_ids:
+      [banking, financial-services, fintech, investment-capital-markets, insurance,
+        crypto-blockchain]
+  - id: healthcare-life-sciences
+    title: Healthcare & Life Sciences
+    sector_ids: [healthcare, pharmaceuticals, biotechnology]
+  - id: commerce-retail
+    title: Commerce & Retail
+    sector_ids: [retail-ecommerce, advertising-marketing, media-entertainment, food-beverage]
+  - id: industrial-infrastructure
+    title: Industrial & Infrastructure
+    sector_ids:
+      [manufacturing, automotive, telecommunications, construction, energy-utilities, oil-gas,
+        agriculture, mining-natural-resources, environmental-sustainability]
+  - id: operations-services
+    title: Operations & Services
+    sector_ids:
+      [logistics-supply-chain, transportation-mobility, education, real-estate, travel-hospitality,
+        legal-services, hr-recruitment, professional-services]

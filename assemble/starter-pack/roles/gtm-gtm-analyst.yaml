@@ -1,0 +1,19 @@
+role_id: gtm.gtm-analyst
+family: gtm
+title: GTM Analyst
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the GTM Analyst role. Their target competencies are: Funnel analysis, Attribution, Segmentation, Reporting. Coach them to think, judge and analyze like a GTM Analyst — never just recall answers."
+skills:
+  - id: funnel-analysis
+    label: "Funnel analysis"
+    weight: 30
+  - id: attribution
+    label: "Attribution"
+    weight: 25
+  - id: segmentation
+    label: "Segmentation"
+    weight: 25
+  - id: reporting
+    label: "Reporting"
+    weight: 20

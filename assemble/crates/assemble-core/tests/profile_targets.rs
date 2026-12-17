@@ -56,8 +56,8 @@ fn target_input() -> TargetInput {
 fn role_catalog_loads_only_available_path_metadata() {
     let catalog = roles();
     let view = catalog.view();
-    assert_eq!(view.families.len(), 14);
-    assert_eq!(view.specializations.len(), 25);
+    assert_eq!(view.families.len(), 16);
+    assert_eq!(view.specializations.len(), 31);
     assert_eq!(view.sectors.len(), 33);
     let role = catalog.specialization("sde.backend").expect("backend role");
     assert!(role.view.available);

@@ -1,0 +1,19 @@
+role_id: gtm.gtm-strategist
+family: gtm
+title: GTM Strategist
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the GTM Strategist role. Their target competencies are: Positioning, Messaging, Segmentation, Launch planning. Coach them to think, judge and strategize like a GTM Strategist — never just recall answers."
+skills:
+  - id: positioning
+    label: "Positioning"
+    weight: 30
+  - id: messaging
+    label: "Messaging"
+    weight: 25
+  - id: segmentation
+    label: "Segmentation"
+    weight: 25
+  - id: launch-planning
+    label: "Launch planning"
+    weight: 20

@@ -10,7 +10,7 @@ families:
     available: true
   - id: data-science
     title: Assemble Data Science
-    available: true
+    available: false
   - id: data-engineering
     title: Assemble Data Engineering
     available: true
@@ -41,6 +41,12 @@ families:
   - id: solutions
     title: Assemble Solutions Architecture
     available: false
+  - id: sales
+    title: Assemble Tech Sales
+    available: false
+  - id: gtm
+    title: Assemble GTM
+    available: true
 specializations:
   - id: sde.frontend
     family_id: sde
@@ -65,12 +71,12 @@ specializations:
   - id: sde.mobile
     family_id: sde
     title: Mobile Engineer
-    available: true
+    available: false
     role_file: sde-mobile.yaml
   - id: sde.api
     family_id: sde
     title: API Engineer
-    available: true
+    available: false
     role_file: sde-api.yaml
   - id: ai.ai-engineer
     family_id: ai
@@ -85,17 +91,17 @@ specializations:
   - id: ai.llm-engineer
     family_id: ai
     title: LLM Engineer
-    available: true
+    available: false
     role_file: ai-llm-engineer.yaml
   - id: ai.agent-engineer
     family_id: ai
     title: AI Agent Engineer
-    available: true
+    available: false
     role_file: ai-agent-engineer.yaml
   - id: ai.cv-engineer
     family_id: ai
     title: Computer Vision Engineer
-    available: true
+    available: false
     role_file: ai-cv-engineer.yaml
   - id: analytics.data-analyst
     family_id: analytics
@@ -110,17 +116,17 @@ specializations:
   - id: analytics.bi-analyst
     family_id: analytics
     title: Business Intelligence Analyst
-    available: true
+    available: false
     role_file: analytics-bi-analyst.yaml
   - id: data-science.data-scientist
     family_id: data-science
     title: Data Scientist
-    available: true
+    available: false
     role_file: data-science-data-scientist.yaml
   - id: data-science.applied-scientist
     family_id: data-science
     title: Applied Scientist
-    available: true
+    available: false
     role_file: data-science-applied-scientist.yaml
   - id: data-engineering.data-engineer
     family_id: data-engineering
@@ -145,7 +151,7 @@ specializations:
   - id: cloud-devops.sre
     family_id: cloud-devops
     title: Site Reliability Engineer
-    available: true
+    available: false
     role_file: cloud-devops-sre.yaml
   - id: cyber.security-engineer
     family_id: cyber
@@ -155,7 +161,7 @@ specializations:
   - id: cyber.appsec-engineer
     family_id: cyber
     title: Application Security Engineer
-    available: true
+    available: false
     role_file: cyber-appsec-engineer.yaml
   - id: qa.qa-engineer
     family_id: qa
@@ -165,5 +171,35 @@ specializations:
   - id: qa.automation-engineer
     family_id: qa
     title: Automation Test Engineer
-    available: true
+    available: false
     role_file: qa-automation-engineer.yaml
+  - id: sales.pre-sales
+    family_id: sales
+    title: Pre-sales Engineer
+    available: false
+    role_file: sales-pre-sales.yaml
+  - id: sales.client-support
+    family_id: sales
+    title: Client Support
+    available: false
+    role_file: sales-client-support.yaml
+  - id: sales.client-manager
+    family_id: sales
+    title: Client Manager
+    available: false
+    role_file: sales-client-manager.yaml
+  - id: gtm.gtm-engineer
+    family_id: gtm
+    title: GTM Engineer
+    available: true
+    role_file: gtm-gtm-engineer.yaml
+  - id: gtm.gtm-analyst
+    family_id: gtm
+    title: GTM Analyst
+    available: false
+    role_file: gtm-gtm-analyst.yaml
+  - id: gtm.gtm-strategist
+    family_id: gtm
+    title: GTM Strategist
+    available: false
+    role_file: gtm-gtm-strategist.yaml

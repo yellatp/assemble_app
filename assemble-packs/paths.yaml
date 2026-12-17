@@ -84,3 +84,13 @@ path_families:
     availability: coming_later
     domains: []
     specializations: []
+  - id: sales
+    display_name: Assemble Tech Sales
+    availability: coming_later
+    domains: []
+    specializations: []
+  - id: gtm
+    display_name: Assemble GTM
+    availability: coming_later
+    domains: []
+    specializations: []

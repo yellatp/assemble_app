@@ -1,0 +1,19 @@
+role_id: gtm.gtm-engineer
+family: gtm
+title: GTM Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the GTM Engineer role. Their target competencies are: Growth engineering, Experimentation, Instrumentation, Activation. Coach them to think, judge and build like a GTM Engineer — never just recall answers."
+skills:
+  - id: growth-engineering
+    label: "Growth engineering"
+    weight: 30
+  - id: experimentation
+    label: "Experimentation"
+    weight: 25
+  - id: instrumentation
+    label: "Instrumentation"
+    weight: 25
+  - id: activation
+    label: "Activation"
+    weight: 20

@@ -1,0 +1,19 @@
+role_id: sales.client-support
+family: sales
+title: Client Support
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Client Support role. Their target competencies are: Troubleshooting, Communication, Escalation, Documentation. Coach them to think, judge and communicate like a Client Support professional — never just recall answers."
+skills:
+  - id: troubleshooting
+    label: "Troubleshooting"
+    weight: 30
+  - id: communication
+    label: "Communication"
+    weight: 25
+  - id: escalation
+    label: "Escalation"
+    weight: 20
+  - id: documentation
+    label: "Documentation"
+    weight: 25

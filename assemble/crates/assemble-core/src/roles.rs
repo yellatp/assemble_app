@@ -225,11 +225,13 @@ pub fn load(dir: impl AsRef<Path>) -> Result<RoleCatalog> {
             );
             views.push(view);
         } else {
-            if specification.role_file.is_some() {
-                return Err(Error::Pack(format!(
-                    "unavailable specialization has a role file: {}",
-                    specification.id
-                )));
+            // Inactive roles keep their role file on disk for future activation;
+            // reference it so the file is not flagged as unreferenced, but do not
+            // load it into the active learning experience.
+            if let Some(relative) = specification.role_file.as_deref() {
+                let role_path = resolve_role_file(root, relative)?;
+                let canonical = fs::canonicalize(&role_path)?;
+                role_files.insert(canonical);
             }
             let view = RoleSpecializationView {
                 id: specification.id.clone(),
@@ -427,7 +429,7 @@ fn validate_role_files(root: &Path, referenced: &BTreeSet<PathBuf>) -> Result<()
             .file_name()
             .and_then(|value| value.to_str())
             .unwrap_or_default();
-        if name == "catalog.yaml" || name == "sectors.yaml" {
+        if name == "catalog.yaml" || name == "sectors.yaml" || name == "domain-groups.yaml" {
             continue;
         }
         let canonical = fs::canonicalize(&path)?;

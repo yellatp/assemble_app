@@ -1,0 +1,19 @@
+role_id: sales.pre-sales
+family: sales
+title: Pre-sales Engineer
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the Pre-sales Engineer role. Their target competencies are: Discovery, Technical demos, Solution design, Objection handling. Coach them to think, judge and communicate like a Pre-sales Engineer — never just recall answers."
+skills:
+  - id: discovery
+    label: "Discovery"
+    weight: 30
+  - id: technical-demo
+    label: "Technical demos"
+    weight: 30
+  - id: solution-design
+    label: "Solution design"
+    weight: 20
+  - id: objection-handling
+    label: "Objection handling"
+    weight: 20

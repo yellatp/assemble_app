@@ -1,0 +1,58 @@
+id: data-science.data-scientist.target-leakage
+version: 1.0.0
+kind: standard
+simulation_type: debug
+experience_band: entry
+sequence: 2
+requires_sectors: []
+specialization: data-science.data-scientist
+requires_capabilities: []
+competencies: [machine-learning]
+skills: [ds.ml.split, ds.ml.fit, ds.ml.evaluate, ds.ml.overfitting]
+title: "Find the leaked target"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/model_report.md]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/model_report.md:3"]
+  root_causes:
+    - {id: leaking-feature, text: "A feature (engagement_score) copies the target, so the model predicts the target instead of learning from real signals", correct: true}
+    - {id: genuinely-good, text: "The model is genuinely that good", correct: false, why_wrong: "No model reaches 99.9% on this data; the feature copies the target."}
+    - {id: too-small, text: "The training set is too small", correct: false, why_wrong: "The data is adequate; the perfect feature, not the sample size, causes the result."}
+decide:
+  reason_required: true
+  options:
+    - {id: remove-leak, points: 100, text: "Remove the leaking feature and re-evaluate on a holdout split"}
+    - {id: ship, points: 60, text: "Keep the feature and ship the model", why_wrong: "The model will fail on new data because the leaky feature is unavailable at prediction time."}
+    - {id: add-features, points: 20, text: "Add more features to improve accuracy further", why_wrong: "More features do not fix a leak; the target is already in the features."}
+    - {id: report-accuracy, points: 0, text: "Report the 99.9% accuracy to stakeholders", why_wrong: "The number is inflated by leakage and misleads."}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: leads, file: data/leads.csv}
+  tests:
+    - {id: leakage-detection, name: "Leakage is detected on the holdout", file: tests/test_leakage.py, critical: true}
+defend:
+  questions:
+    - Why does a feature that copies the target give 100% holdout accuracy?
+    - What should happen to such a feature before training?
+  checklist:
+    - Names that the feature equals the target
+    - States that the feature must be removed
+reflect:
+  report_prompt: In three sentences, explain the leak, its effect on accuracy, and the fix.
+  checklist:
+    - Names engagement_score as the leak
+    - States accuracy is inflated
+    - States removal as the fix
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

@@ -1,0 +1,58 @@
+id: data-science.data-scientist.simpsons-paradox
+version: 1.0.0
+kind: standard
+simulation_type: analyze
+experience_band: entry
+sequence: 3
+requires_sectors: []
+specialization: data-science.data-scientist
+requires_capabilities: []
+competencies: [statistical-modeling, experimentation]
+skills: [ds.stat.summarize, ds.stat.distributions, ds.exp.interpret]
+title: "Explain the reversed admission rates"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/aggregate_report.md]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/aggregate_report.md:2"]
+  root_causes:
+    - {id: mix-confounds, text: "Women are admitted at a higher rate in both departments, but more women apply to the harder department, so the overall rate reverses", correct: true}
+    - {id: data-wrong, text: "The per-department data is wrong", correct: false, why_wrong: "The per-department rates are correct; the reversal comes from how applicants are distributed across departments."}
+    - {id: men-higher-everywhere, text: "Men are admitted at a higher rate in every department", correct: false, why_wrong: "Within each department women are admitted at a higher rate."}
+decide:
+  reason_required: true
+  options:
+    - {id: per-department, points: 100, text: "Report the per-department rates and note the application mix as the confound"}
+    - {id: overall-only, points: 60, text: "Report only the overall rates", why_wrong: "The overall rates reverse the per-department pattern and mislead."}
+    - {id: pool, points: 20, text: "Pool all departments into one rate", why_wrong: "Pooling hides the segment structure that explains the result."}
+    - {id: bias-claim, points: 0, text: "Conclude the process is biased against women", why_wrong: "Within every department women are favoured, so the process is not biased against them."}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: admissions, file: data/admissions.csv}
+  tests:
+    - {id: admission-summary, name: "Admission rates match the data", file: tests/test_admissions.py, critical: true}
+defend:
+  questions:
+    - Why does the overall rate reverse the per-department pattern?
+    - When should you report segment rates instead of an overall rate?
+  checklist:
+    - Names the application mix as the confound
+    - States when segmenting is necessary
+reflect:
+  report_prompt: In three sentences, explain to the committee whether the process is biased.
+  checklist:
+    - States the per-department rates
+    - States the overall reversal
+    - States that the mix, not bias, explains it
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

@@ -1,0 +1,58 @@
+id: data-science.data-scientist.experiment-design
+version: 1.0.0
+kind: standard
+simulation_type: design
+experience_band: entry
+sequence: 4
+requires_sectors: []
+specialization: data-science.data-scientist
+requires_capabilities: []
+competencies: [statistical-modeling, experimentation]
+skills: [ds.stat.distributions, ds.exp.design, ds.exp.metric]
+title: "Plan the experiment"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/pilot_summary.md]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/pilot_summary.md:2"]
+  root_causes:
+    - {id: underpowered, text: "The pilot has only 50 subjects per group, which is far too few to detect a 10-point lift with 80% power", correct: true}
+    - {id: undetectable, text: "The lift is too small to ever detect", correct: false, why_wrong: "The lift can be detected; the pilot is simply underpowered, and a larger sample would find it."}
+    - {id: unbalanced, text: "The control and treated groups are unbalanced", correct: false, why_wrong: "Both groups have 50 subjects; the issue is the total sample size, not balance."}
+decide:
+  reason_required: true
+  options:
+    - {id: run-powered, points: 100, text: "Run a full experiment with about 392 subjects per group and randomise at the subject level"}
+    - {id: ship-pilot, points: 60, text: "Ship based on the pilot's 10-point lift", why_wrong: "A 100-subject pilot cannot reliably distinguish a 10-point lift from noise."}
+    - {id: add-sixty, points: 20, text: "Run 60 more subjects and decide", why_wrong: "That still leaves the test underpowered."}
+    - {id: skip, points: 0, text: "Skip the experiment and launch", why_wrong: "Launching without a powered test risks a false result."}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: pilot, file: data/pilot.csv}
+  tests:
+    - {id: design-summary, name: "Sample size matches the pilot", file: tests/test_design.py, critical: true}
+defend:
+  questions:
+    - Why is the randomisation unit the subject and not the session?
+    - What happens to the required sample size if the lift halves?
+  checklist:
+    - States the subject as the randomisation unit
+    - States that a smaller effect needs a larger sample
+reflect:
+  report_prompt: In three sentences, give the team the metric, randomisation unit, and sample size for the full test.
+  checklist:
+    - States conversion rate as the metric
+    - States subject as the randomisation unit
+    - States ~392 per group
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

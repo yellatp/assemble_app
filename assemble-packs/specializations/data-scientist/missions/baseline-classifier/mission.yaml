@@ -1,0 +1,58 @@
+id: data-science.data-scientist.baseline-classifier
+version: 1.0.0
+kind: standard
+simulation_type: build
+experience_band: entry
+sequence: 5
+requires_sectors: []
+specialization: data-science.data-scientist
+requires_capabilities: []
+competencies: [machine-learning, communication]
+skills: [ds.ml.split, ds.ml.fit, ds.ml.evaluate, ds.comm.story]
+title: "Build a baseline classifier"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [evidence/model_report.md]
+evidence_on_request: []
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["evidence/model_report.md:3"]
+  root_causes:
+    - {id: imbalanced-class, text: "The default class is rare (10%), so a baseline that always says 'no default' gets high accuracy while missing every default", correct: true}
+    - {id: strong-model, text: "The baseline is a strong model", correct: false, why_wrong: "It never predicts a default; the 90% accuracy is just the majority share."}
+    - {id: too-many-features, text: "The data has too many features", correct: false, why_wrong: "The issue is the metric and the imbalanced class, not the number of features."}
+decide:
+  reason_required: true
+  options:
+    - {id: recall-f1, points: 100, text: "Report recall/F1 (which penalise missing defaults) and split before evaluating"}
+    - {id: accuracy-only, points: 60, text: "Report accuracy alone", why_wrong: "Accuracy is 90% even though every default is missed."}
+    - {id: duplicate-defaults, points: 20, text: "Balance the classes by duplicating defaults", why_wrong: "Duplicating data is not a correct fix and can leak between split sets."}
+    - {id: ship-baseline, points: 0, text: "Ship the baseline as-is", why_wrong: "A model that never flags a default is useless for the credit team."}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: loans, file: data/loans.csv}
+  tests:
+    - {id: baseline-report, name: "Baseline metrics match the data", file: tests/test_baseline.py, critical: true}
+defend:
+  questions:
+    - Why is accuracy misleading when defaults are rare?
+    - Which metric would you optimise for the credit team and why?
+  checklist:
+    - States that accuracy is inflated by the majority class
+    - Names recall/F1 as the suited metric
+reflect:
+  report_prompt: In three sentences, tell the credit team how useful the baseline actually is.
+  checklist:
+    - States the accuracy
+    - States that recall and F1 are 0
+    - States that the baseline is not useful
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

@@ -8,6 +8,7 @@ requires_sectors: []
 specialization: data-science.data-scientist
 requires_capabilities: []
 competencies: [statistical-modeling]
+skills: [ds.stat.summarize]
 title: "Summarize a distribution"
 brief: brief.md
 reference_answer: reference.md

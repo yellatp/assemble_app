@@ -1,4 +1,5 @@
-import { dirname } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { existsSync, readFileSync } from "node:fs";
 import { diagnostic, type PackDiagnostic } from "./diagnostics.ts";
 import {
@@ -32,6 +33,27 @@ type MissionInvestigate = {
   accepted_citations?: string[];
 };
 type Vocabulary = Record<string, string>;
+
+type SubSkillSpec = {
+  id?: string;
+  label?: string;
+  objective?: string;
+  prerequisites?: string[];
+};
+type TopSkillSpec = {
+  id?: string;
+  label?: string;
+  sub_skills?: SubSkillSpec[];
+};
+type SkillMapDocument = {
+  specialization_id?: string;
+  skills?: TopSkillSpec[];
+};
+
+type SkillMaps = Map<string, Map<string, string[]>>;
+
+const here = dirname(fileURLToPath(import.meta.url));
+const rolesDir = resolve(here, "../../../starter-pack/roles");
 
 export function validatePath(target: string, options: ValidateOptions = {}): PackDiagnostic[] {
   const diagnostics: PackDiagnostic[] = [];
@@ -111,6 +133,7 @@ export function validatePath(target: string, options: ValidateOptions = {}): Pac
     validateDiagnosticSemantics(value as DiagnosticDoc, file, diagnostics);
   }
 
+  const skillMaps = loadSkillMaps(diagnostics);
   for (const file of missionFiles) {
     const { value, diagnostics: parseDiags } = readYamlFile(file);
     diagnostics.push(...parseDiags);
@@ -123,9 +146,11 @@ export function validatePath(target: string, options: ValidateOptions = {}): Pac
       options,
       providedCapabilities,
       sectorVocabularies,
+      skillMaps,
       diagnostics,
     );
   }
+  validateSkillOrdering(missionFiles, skillMaps, diagnostics);
 
   return dedupeDiagnostics(diagnostics);
 }
@@ -173,8 +198,10 @@ function validateMission(
   options: ValidateOptions,
   providedCapabilities: Set<string>,
   sectorVocabularies: Vocabulary[],
+  skillMaps: SkillMaps,
   diagnostics: PackDiagnostic[],
 ) {
+  validateSkills(doc, file, skillMaps, diagnostics);
   const requiredCaps = Array.isArray(doc.requires_capabilities) ? doc.requires_capabilities : [];
   for (let i = 0; i < requiredCaps.length; i++) {
     const cap = requiredCaps[i];
@@ -434,6 +461,272 @@ function validatePlaceholders(
 function collectPlaceholderKeys(text: string, keys: Set<string>) {
   for (const match of text.matchAll(/{{\s*([A-Za-z0-9_.-]+)\s*}}/g)) {
     if (match[1]) keys.add(match[1]);
+  }
+}
+
+function loadSkillMaps(diagnostics: PackDiagnostic[]): SkillMaps {
+  const file = resolve(rolesDir, "skill-maps.yaml");
+  if (!existsSync(file)) {
+    diagnostics.push(
+      diagnostic("FILE_MISSING", "skill map file is missing: starter-pack/roles/skill-maps.yaml", {
+        file: "starter-pack/roles/skill-maps.yaml",
+      }),
+    );
+    return new Map();
+  }
+  const { value, diagnostics: parseDiags } = readYamlFile(file);
+  diagnostics.push(...parseDiags);
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    diagnostics.push(
+      diagnostic("SCHEMA_INVALID", "skill-maps.yaml must contain an object", { file }),
+    );
+    return new Map();
+  }
+  const maps = (value as { skill_maps?: unknown }).skill_maps;
+  if (!Array.isArray(maps)) {
+    diagnostics.push(
+      diagnostic("SCHEMA_INVALID", "skill_maps must be an array", { file, path: "/skill_maps" }),
+    );
+    return new Map();
+  }
+
+  const result: SkillMaps = new Map();
+  const seen = new Set<string>();
+  maps.forEach((raw, index) => {
+    const doc = raw as SkillMapDocument;
+    const spec = typeof doc.specialization_id === "string" ? doc.specialization_id : "";
+    const path = `/skill_maps/${index}`;
+    if (!spec) {
+      diagnostics.push(
+        diagnostic("SCHEMA_INVALID", "skill map entry has no specialization_id", { file, path }),
+      );
+      return;
+    }
+    if (seen.has(spec)) {
+      diagnostics.push(
+        diagnostic("SCHEMA_INVALID", `duplicate specialization_id in skill map: ${spec}`, {
+          file,
+          path,
+        }),
+      );
+      return;
+    }
+    seen.add(spec);
+
+    const subSkills = new Map<string, string[]>();
+    const topSkills = Array.isArray(doc.skills) ? doc.skills : [];
+    if (topSkills.length === 0) {
+      diagnostics.push(
+        diagnostic("SCHEMA_INVALID", `skill map for ${spec} has no top-level skills`, {
+          file,
+          path,
+        }),
+      );
+      return;
+    }
+    const topIds: string[] = [];
+    topSkills.forEach((top, topIndex) => {
+      const topId = typeof top.id === "string" ? top.id : "";
+      const topPath = `${path}/skills/${topIndex}`;
+      if (!topId) {
+        diagnostics.push(
+          diagnostic("SCHEMA_INVALID", "top-level skill has no id", { file, path: topPath }),
+        );
+        return;
+      }
+      topIds.push(topId);
+      const subs = Array.isArray(top.sub_skills) ? top.sub_skills : [];
+      if (subs.length < 3 || subs.length > 5) {
+        diagnostics.push(
+          diagnostic(
+            "SCHEMA_INVALID",
+            `top-level skill ${topId} must have 3-5 sub-skills, got ${subs.length}`,
+            { file, path: `${topPath}/sub_skills` },
+          ),
+        );
+      }
+      subs.forEach((sub, subIndex) => {
+        const subId = typeof sub.id === "string" ? sub.id : "";
+        const subPath = `${topPath}/sub_skills/${subIndex}`;
+        if (!subId) {
+          diagnostics.push(
+            diagnostic("SCHEMA_INVALID", "sub-skill has no id", { file, path: subPath }),
+          );
+          return;
+        }
+        if (subSkills.has(subId)) {
+          diagnostics.push(
+            diagnostic("SCHEMA_INVALID", `duplicate sub-skill id: ${subId}`, {
+              file,
+              path: subPath,
+            }),
+          );
+          return;
+        }
+        const prerequisites = Array.isArray(sub.prerequisites)
+          ? sub.prerequisites.filter((item): item is string => typeof item === "string")
+          : [];
+        subSkills.set(subId, prerequisites);
+      });
+    });
+
+    const roleIds = roleSkillIds(spec);
+    if (roleIds !== null) {
+      const missing = topIds.filter((id) => !roleIds.has(id));
+      const extra = [...roleIds].filter((id) => !topIds.includes(id));
+      if (missing.length > 0 || extra.length > 0) {
+        diagnostics.push(
+          diagnostic(
+            "SCHEMA_INVALID",
+            `skill map top-level ids do not match role file for ${spec} (missing: ${missing.join(", ") || "none"}; extra: ${extra.join(", ") || "none"})`,
+            { file, path },
+          ),
+        );
+      }
+    }
+
+    for (const [subId, prerequisites] of subSkills) {
+      for (const prerequisite of prerequisites) {
+        if (!subSkills.has(prerequisite)) {
+          diagnostics.push(
+            diagnostic(
+              "SCHEMA_INVALID",
+              `sub-skill ${subId} has unknown prerequisite ${prerequisite}`,
+              { file, path },
+            ),
+          );
+        }
+      }
+    }
+    if (hasSkillCycle(subSkills)) {
+      diagnostics.push(
+        diagnostic("SCHEMA_INVALID", `skill map for ${spec} has a prerequisite cycle`, {
+          file,
+          path,
+        }),
+      );
+    }
+    result.set(spec, subSkills);
+  });
+  return result;
+}
+
+function roleSkillIds(spec: string): Set<string> | null {
+  const catalogFile = resolve(rolesDir, "catalog.yaml");
+  if (!existsSync(catalogFile)) return null;
+  const { value } = readYamlFile(catalogFile);
+  if (!value || typeof value !== "object") return null;
+  const specializations = (value as { specializations?: unknown }).specializations;
+  if (!Array.isArray(specializations)) return null;
+  const entry = (specializations as Array<{ id?: string; role_file?: string }>).find(
+    (item) => item.id === spec,
+  );
+  const roleFile = typeof entry?.role_file === "string" ? entry.role_file : null;
+  if (!roleFile) return null;
+  const rolePath = resolve(rolesDir, roleFile);
+  if (!existsSync(rolePath)) return null;
+  const { value: roleValue } = readYamlFile(rolePath);
+  if (!roleValue || typeof roleValue !== "object") return null;
+  const skills = (roleValue as { skills?: unknown }).skills;
+  if (!Array.isArray(skills)) return null;
+  return new Set(
+    skills
+      .filter((item): item is { id: string } => typeof (item as { id?: unknown }).id === "string")
+      .map((item) => (item as { id: string }).id),
+  );
+}
+
+function hasSkillCycle(subSkills: Map<string, string[]>): boolean {
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+  const visit = (id: string): boolean => {
+    if (visiting.has(id)) return true;
+    if (visited.has(id)) return false;
+    visiting.add(id);
+    for (const prerequisite of subSkills.get(id) ?? []) {
+      if (visit(prerequisite)) return true;
+    }
+    visiting.delete(id);
+    visited.add(id);
+    return false;
+  };
+  for (const id of subSkills.keys()) {
+    if (visit(id)) return true;
+  }
+  return false;
+}
+
+function validateSkills(
+  doc: MissionDoc,
+  file: string,
+  skillMaps: SkillMaps,
+  diagnostics: PackDiagnostic[],
+) {
+  const spec = typeof doc.specialization === "string" ? doc.specialization : "";
+  const subSkills = skillMaps.get(spec);
+  if (!subSkills) return;
+  const skills = Array.isArray(doc.skills) ? doc.skills : [];
+  if (skills.length === 0) {
+    diagnostics.push(
+      diagnostic("SCHEMA_INVALID", "mission must tag at least one sub-skill", {
+        file,
+        path: "/skills",
+      }),
+    );
+    return;
+  }
+  skills.forEach((skill, index) => {
+    if (typeof skill !== "string") return;
+    if (!subSkills.has(skill)) {
+      diagnostics.push(
+        diagnostic("SKILL_UNKNOWN", `unknown sub-skill ${skill} for specialization ${spec}`, {
+          file,
+          path: `/skills/${index}`,
+        }),
+      );
+    }
+  });
+}
+
+function validateSkillOrdering(
+  missionFiles: string[],
+  skillMaps: SkillMaps,
+  diagnostics: PackDiagnostic[],
+) {
+  const bySpec = new Map<string, Array<{ file: string; sequence: number; skills: string[] }>>();
+  for (const file of missionFiles) {
+    const { value } = readYamlFile(file);
+    if (!value || typeof value !== "object") continue;
+    const doc = value as MissionDoc;
+    const spec = typeof doc.specialization === "string" ? doc.specialization : "";
+    if (!skillMaps.has(spec)) continue;
+    const skills = Array.isArray(doc.skills)
+      ? doc.skills.filter((item): item is string => typeof item === "string")
+      : [];
+    const sequence = typeof doc.sequence === "number" ? doc.sequence : 0;
+    const list = bySpec.get(spec) ?? [];
+    list.push({ file, sequence, skills });
+    bySpec.set(spec, list);
+  }
+  for (const [spec, missions] of bySpec) {
+    missions.sort((left, right) => left.sequence - right.sequence);
+    const covered = new Set<string>();
+    for (const mission of missions) {
+      for (const skill of mission.skills) {
+        for (const prerequisite of skillMaps.get(spec)?.get(skill) ?? []) {
+          if (!covered.has(prerequisite) && !mission.skills.includes(prerequisite)) {
+            diagnostics.push(
+              diagnostic(
+                "SKILL_ORDER",
+                `sub-skill ${skill} is used before its prerequisite ${prerequisite}`,
+                { file: mission.file, path: "/skills" },
+              ),
+            );
+          }
+        }
+      }
+      for (const skill of mission.skills) covered.add(skill);
+    }
   }
 }
 

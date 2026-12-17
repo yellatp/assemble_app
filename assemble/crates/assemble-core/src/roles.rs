@@ -429,7 +429,11 @@ fn validate_role_files(root: &Path, referenced: &BTreeSet<PathBuf>) -> Result<()
             .file_name()
             .and_then(|value| value.to_str())
             .unwrap_or_default();
-        if name == "catalog.yaml" || name == "sectors.yaml" || name == "domain-groups.yaml" {
+        if name == "catalog.yaml"
+            || name == "sectors.yaml"
+            || name == "domain-groups.yaml"
+            || name == "skill-maps.yaml"
+        {
             continue;
         }
         let canonical = fs::canonicalize(&path)?;

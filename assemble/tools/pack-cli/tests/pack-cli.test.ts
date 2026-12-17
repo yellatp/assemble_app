@@ -231,6 +231,51 @@ describe("pack-cli validate", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("rejects unknown sub-skills", () => {
+    const root = makeTemp();
+    try {
+      writeMissionFixture(root, {
+        specialization: "analytics.data-analyst",
+        requires_capabilities: [],
+        skills: ["da.nope.skill"],
+      });
+      const diags = validatePath(root);
+      expect(diags.some((d) => d.code === "SKILL_UNKNOWN")).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects sub-skills used before their prerequisites", () => {
+    const root = makeTemp();
+    try {
+      writeMissionFixture(root, {
+        specialization: "analytics.data-analyst",
+        requires_capabilities: [],
+        skills: ["da.sql.aggregate"],
+      });
+      const diags = validatePath(root);
+      expect(diags.some((d) => d.code === "SKILL_ORDER")).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("accepts sub-skills whose prerequisites are tagged together", () => {
+    const root = makeTemp();
+    try {
+      writeMissionFixture(root, {
+        specialization: "analytics.data-analyst",
+        requires_capabilities: [],
+        skills: ["da.sql.select", "da.sql.aggregate", "da.stats.center"],
+      });
+      const diags = validatePath(root);
+      expect(diags.some((d) => d.code === "SKILL_UNKNOWN" || d.code === "SKILL_ORDER")).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("pack-cli catalog", () => {

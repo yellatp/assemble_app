@@ -236,6 +236,8 @@ pub struct MissionDocument {
     pub specialization: String,
     pub requires_capabilities: Vec<String>,
     pub competencies: Vec<String>,
+    #[serde(default)]
+    pub skills: Vec<String>,
     pub title: String,
     pub brief: String,
     pub reference_answer: String,

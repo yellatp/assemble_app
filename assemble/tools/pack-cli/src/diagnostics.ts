@@ -11,7 +11,9 @@ export type DiagnosticCode =
   | "VERIFY_FAILED"
   | "IO_ERROR"
   | "CATALOG_INVALID"
-  | "SIGNING_FAILED";
+  | "SIGNING_FAILED"
+  | "SKILL_UNKNOWN"
+  | "SKILL_ORDER";
 
 export type PackDiagnostic = {
   code: DiagnosticCode;

@@ -8,6 +8,7 @@ requires_sectors: []
 specialization: ai.ml-engineer
 requires_capabilities: []
 competencies: [model-building, evaluation]
+skills: [mle.model.gradient-descent, mle.model.loss]
 title: "Fitting by gradient descent"
 brief: brief.md
 reference_answer: reference.md

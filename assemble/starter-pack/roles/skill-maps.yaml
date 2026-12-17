@@ -1,0 +1,206 @@
+# Entry-level skill maps for the three offered roles.
+# Top-level skill ids must match the role files in this directory
+# (skills[].id), and each top-level skill breaks into 3-5 sub-skills.
+skill_maps:
+  - specialization_id: analytics.data-analyst
+    skills:
+      - id: sql
+        label: SQL
+        sub_skills:
+          - id: da.sql.select
+            label: Select and filter rows
+            objective: "Can select columns, order and filter rows with SELECT / WHERE / ORDER BY / LIMIT."
+            prerequisites: []
+          - id: da.sql.aggregate
+            label: Aggregate with GROUP BY
+            objective: "Can summarize with COUNT / AVG / SUM and GROUP BY / HAVING."
+            prerequisites: [da.sql.select]
+          - id: da.sql.join
+            label: Join tables
+            objective: "Can find the join that duplicates rows."
+            prerequisites: [da.sql.select, da.sql.aggregate]
+      - id: visualization
+        label: Visualization
+        sub_skills:
+          - id: da.viz.choose
+            label: Choose a chart
+            objective: "Can pick the chart type that matches the data's shape."
+            prerequisites: []
+          - id: da.viz.label
+            label: Label a chart
+            objective: "Can label axes, units and a title so a chart stands alone."
+            prerequisites: [da.viz.choose]
+          - id: da.viz.highlight
+            label: Highlight the message
+            objective: "Can emphasize the trend or comparison the audience needs."
+            prerequisites: [da.viz.label]
+      - id: statistics
+        label: Statistics
+        sub_skills:
+          - id: da.stats.center
+            label: Center of a distribution
+            objective: "Can report mean and median and say when each misleads."
+            prerequisites: []
+          - id: da.stats.spread
+            label: Spread of a distribution
+            objective: "Can report variance and range and say why spread matters."
+            prerequisites: [da.stats.center]
+          - id: da.stats.outliers
+            label: Outliers
+            objective: "Can spot outliers and explain their effect on the mean."
+            prerequisites: [da.stats.center]
+          - id: da.stats.compare
+            label: Compare groups
+            objective: "Can compare two groups with a simple summary."
+            prerequisites: [da.stats.center, da.stats.spread]
+      - id: communication
+        label: Communication
+        sub_skills:
+          - id: da.comm.lead
+            label: Lead with the conclusion
+            objective: "Can lead with the conclusion and the metric that supports it."
+            prerequisites: []
+          - id: da.comm.caveat
+            label: State the caveat
+            objective: "Can state the caveat that changes how to read the number."
+            prerequisites: [da.comm.lead]
+          - id: da.comm.recommend
+            label: Recommend an action
+            objective: "Can turn a result into a stakeholder decision."
+            prerequisites: [da.comm.lead, da.comm.caveat]
+  - specialization_id: data-science.data-scientist
+    skills:
+      - id: statistical-modeling
+        label: Statistical modeling
+        sub_skills:
+          - id: ds.stat.summarize
+            label: Summarize a distribution
+            objective: "Can summarize a distribution with count, mean and variance."
+            prerequisites: []
+          - id: ds.stat.distributions
+            label: Describe distributions
+            objective: "Can describe a distribution's shape and parameters."
+            prerequisites: [ds.stat.summarize]
+          - id: ds.stat.hypothesis
+            label: Hypothesis testing
+            objective: "Can state a null hypothesis and interpret a p-value."
+            prerequisites: [ds.stat.distributions]
+          - id: ds.stat.regression
+            label: Simple regression
+            objective: "Can fit and interpret a simple regression."
+            prerequisites: [ds.stat.summarize, ds.stat.distributions]
+      - id: machine-learning
+        label: Machine learning
+        sub_skills:
+          - id: ds.ml.split
+            label: Split data
+            objective: "Can split data into training and holdout sets."
+            prerequisites: []
+          - id: ds.ml.fit
+            label: Fit and predict
+            objective: "Can fit a model and produce predictions."
+            prerequisites: [ds.ml.split]
+          - id: ds.ml.evaluate
+            label: Evaluate a model
+            objective: "Can choose and compute an evaluation metric."
+            prerequisites: [ds.ml.fit]
+          - id: ds.ml.overfitting
+            label: Detect overfitting
+            objective: "Can detect and explain overfitting."
+            prerequisites: [ds.ml.split, ds.ml.evaluate]
+      - id: experimentation
+        label: Experimentation
+        sub_skills:
+          - id: ds.exp.design
+            label: Design an experiment
+            objective: "Can design a comparison with a control and a treatment."
+            prerequisites: []
+          - id: ds.exp.metric
+            label: Choose the primary metric
+            objective: "Can choose a primary metric before the experiment runs."
+            prerequisites: [ds.exp.design]
+          - id: ds.exp.interpret
+            label: Interpret a result
+            objective: "Can read a result and state its uncertainty."
+            prerequisites: [ds.exp.design, ds.exp.metric]
+      - id: communication
+        label: Communication
+        sub_skills:
+          - id: ds.comm.story
+            label: Tell the result
+            objective: "Can explain a result as conclusion + evidence."
+            prerequisites: []
+          - id: ds.comm.uncertainty
+            label: State the uncertainty
+            objective: "Can state the uncertainty that matters."
+            prerequisites: [ds.comm.story]
+          - id: ds.comm.recommend
+            label: Recommend an action
+            objective: "Can turn a result into a recommendation."
+            prerequisites: [ds.comm.story, ds.comm.uncertainty]
+  - specialization_id: ai.ml-engineer
+    skills:
+      - id: model-building
+        label: Model building
+        sub_skills:
+          - id: mle.model.constant
+            label: Fit a constant model
+            objective: "Can fit a single-value model (the mean) to data."
+            prerequisites: []
+          - id: mle.model.loss
+            label: Choose a loss function
+            objective: "Can choose a loss function and state what it penalizes."
+            prerequisites: [mle.model.constant]
+          - id: mle.model.linear
+            label: Fit a linear model
+            objective: "Can fit a line by least squares and interpret slope and intercept."
+            prerequisites: [mle.model.constant, mle.model.loss]
+          - id: mle.model.gradient-descent
+            label: Fit with gradient descent
+            objective: "Can fit parameters by gradient descent with a learning rate."
+            prerequisites: [mle.model.linear, mle.model.loss]
+      - id: evaluation
+        label: Evaluation
+        sub_skills:
+          - id: mle.eval.metric
+            label: Compute an error metric
+            objective: "Can compute an error metric (MSE/MAE) and say what it measures."
+            prerequisites: []
+          - id: mle.eval.baseline
+            label: Compare to a baseline
+            objective: "Can compare a model to a simple baseline."
+            prerequisites: [mle.eval.metric]
+          - id: mle.eval.holdout
+            label: Evaluate on holdout data
+            objective: "Can evaluate on data the model never saw."
+            prerequisites: [mle.eval.baseline]
+      - id: data
+        label: Data
+        sub_skills:
+          - id: mle.data.split
+            label: Split data
+            objective: "Can split data into training and evaluation sets."
+            prerequisites: []
+          - id: mle.data.scale
+            label: Scale features
+            objective: "Can normalize features to a common scale."
+            prerequisites: [mle.data.split]
+          - id: mle.data.leakage
+            label: Detect leakage
+            objective: "Can detect evaluation data leaking into training."
+            prerequisites: [mle.data.split]
+      - id: deployment
+        label: Deployment
+        sub_skills:
+          - id: mle.deploy.serialize
+            label: Save a model
+            objective: "Can save and reload a trained model."
+            prerequisites: []
+          - id: mle.deploy.predict
+            label: Expose a predict function
+            objective: "Can expose a model behind a predict function."
+            prerequisites: [mle.deploy.serialize]
+          - id: mle.deploy.version
+            label: Version a model
+            objective: "Can tag a model version and its training data."
+            prerequisites: [mle.deploy.serialize, mle.deploy.predict]

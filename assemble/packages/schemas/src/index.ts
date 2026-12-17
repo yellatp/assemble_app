@@ -117,6 +117,7 @@ export type MissionDocument = {
   specialization: string;
   requires_capabilities: string[];
   competencies: string[];
+  skills?: string[];
   title: string;
   brief: string;
   reference_answer: string;

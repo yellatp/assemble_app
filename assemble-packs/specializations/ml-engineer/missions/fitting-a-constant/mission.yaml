@@ -8,6 +8,7 @@ requires_sectors: []
 specialization: ai.ml-engineer
 requires_capabilities: []
 competencies: [model-building, evaluation]
+skills: [mle.model.constant, mle.model.loss, mle.eval.metric]
 title: "Fitting a constant"
 brief: brief.md
 reference_answer: reference.md

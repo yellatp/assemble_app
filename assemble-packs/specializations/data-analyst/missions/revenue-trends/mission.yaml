@@ -8,6 +8,7 @@ requires_sectors: []
 specialization: analytics.data-analyst
 requires_capabilities: []
 competencies: [sql, statistics]
+skills: [da.sql.select, da.sql.aggregate, da.stats.center, da.stats.outliers]
 title: "Operational performance trends"
 brief: brief.md
 reference_answer: reference.md

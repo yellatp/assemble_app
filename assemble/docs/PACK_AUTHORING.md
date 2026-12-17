@@ -75,3 +75,24 @@ set its family + specialization `available: true` in `catalog.yaml`, add the mat
 
 The app bundles the available role packs plus the `general` sector as `bundled-packs`
 resources, so first run installs missions offline without a catalog server.
+
+## Skill maps
+
+Each offered role has a skill map in `assemble/starter-pack/roles/skill-maps.yaml`. It uses the
+role file's top-level skills (`skills[].id`) and breaks each into 3-5 entry-level sub-skills,
+each with an observable objective and `prerequisites` (other sub-skill ids).
+
+Missions declare the sub-skills they teach with a top-level `skills` list:
+
+```yaml
+competencies: [sql, statistics]
+skills: [da.sql.select, da.sql.aggregate, da.stats.center, da.stats.outliers]
+```
+
+`pack-cli validate` fails when:
+
+- a mission uses an unknown sub-skill id,
+- a top-level skill has fewer than 3 or more than 5 sub-skills,
+- the prerequisite graph has a cycle,
+- a sub-skill is used in a mission before its prerequisites are covered (covered = same or earlier mission, ordered by `sequence`),
+- a mission of an offered role tags no sub-skills.

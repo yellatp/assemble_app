@@ -6,9 +6,12 @@ export type IsolationFlags = {
 };
 
 export function blockWorkerNetwork(scope: Record<string, unknown>): void {
-  Object.defineProperty(scope, "fetch", { configurable: true, value: undefined });
-  Object.defineProperty(scope, "XMLHttpRequest", { configurable: true, value: undefined });
-  Object.defineProperty(scope, "WebSocket", { configurable: true, value: undefined });
+  // Non-configurable + non-writable so learner code cannot restore the APIs it
+  // would need to reach the network.
+  const removed = { configurable: false, writable: false, value: undefined };
+  Object.defineProperty(scope, "fetch", removed);
+  Object.defineProperty(scope, "XMLHttpRequest", removed);
+  Object.defineProperty(scope, "WebSocket", removed);
 }
 
 export function readIsolationFlags(scope: Record<string, unknown>): IsolationFlags {

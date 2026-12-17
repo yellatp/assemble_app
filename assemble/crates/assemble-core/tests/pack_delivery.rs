@@ -5,7 +5,7 @@ use assemble_core::packs::install::{
     install_signed, install_signed_with_disk, remove_pack,
 };
 use assemble_core::packs::load::PackType;
-use assemble_core::packs::verify::{encode_hex, safe_unpack};
+use assemble_core::packs::verify::{MAX_ARCHIVE_BYTES, encode_hex, safe_unpack};
 use assemble_core::storage::Storage;
 use ed25519_dalek::{Signer, SigningKey};
 use serde_json::json;
@@ -335,6 +335,26 @@ fn size_mismatch_is_rejected_before_activation() {
     fixture.signed.catalog.packs[0].size_bytes += 1;
     let error = install_fixture(&fixture, &root, &["root.pack"], &[]).expect_err("bad size");
     assert!(error.to_string().contains("size does not match"));
+    assert_no_active_packs(&root);
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn oversized_archive_is_rejected_before_activation() {
+    let root = temp_root("oversized");
+    let mut fixture = make_fixture(
+        &root,
+        1,
+        vec![simple_pack(
+            "root.pack",
+            "1.0.0",
+            PackType::Specialization,
+            &[],
+        )],
+    );
+    fixture.signed.catalog.packs[0].size_bytes = MAX_ARCHIVE_BYTES + 1;
+    let error = install_fixture(&fixture, &root, &["root.pack"], &[]).expect_err("oversized");
+    assert!(error.to_string().contains("archive size limit"));
     assert_no_active_packs(&root);
     let _ = fs::remove_dir_all(&root);
 }

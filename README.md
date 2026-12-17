@@ -29,7 +29,7 @@ real-world environments.
 ## What it is
 
 - **A native desktop application** — built with Tauri 2, React 19, and Rust, distributed as
-  Windows `.exe` / `.msi` installers (macOS and Linux on the roadmap).
+  Windows `.exe` / `.msi` and macOS `.dmg` installers (Linux on the roadmap).
 - **Structured career pathways** — a catalog of path families, roles, and sectors, each with
   its own AI guidance so practice always fits the profession and its industry.
 - **Practical execution environments** — integrated Python and SQL runners (Pyodide and
@@ -101,8 +101,8 @@ Legend: ✅ working · ⚠️ partial · 🔜 planned
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Desktop app (Windows `.exe`/`.msi`) | ✅ | Tauri 2 + React 19 + Rust |
-| macOS / Linux installers | 🔜 | On the roadmap |
+| Desktop app (Windows 11 + macOS 13+) | ✅ | Tauri 2 + React 19 + Rust |
+| Linux installers | 🔜 | On the roadmap |
 | Role onboarding (Data Analyst, Data Scientist, ML Engineer) | ✅ | Offline bundled packs |
 | Mission flow (brief → investigate → decide → build → verify → defend → reflect) | ✅ | Synthetic data, planted flaws |
 | Python + SQL sandbox (Pyodide / SQLite WASM) | ✅ | Isolated, timed, no network |

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { ScreenFrame } from "./ScreenFrame";
 
 export type WorkspaceEvidence = {
@@ -289,21 +290,7 @@ function EvidencePane({
   );
 }
 
-function StepContent({
-  mission,
-  activeStep,
-  draft,
-  onRootCause,
-  onDecision,
-  onReason,
-  onCodeChange,
-  onRunChecks,
-  onDefendAnswer,
-  onDefendChecklist,
-  onReportChange,
-  onReportChecklist,
-  onSubmitStep,
-}: Pick<
+type StepContentProps = Pick<
   WorkspaceProps,
   | "mission"
   | "activeStep"
@@ -318,7 +305,38 @@ function StepContent({
   | "onReportChange"
   | "onReportChecklist"
   | "onSubmitStep"
->) {
+>;
+
+function StepContent(props: StepContentProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [props.activeStep]);
+  return (
+    <div className="step-content" id="mission-step-content" tabIndex={-1}>
+      <h4 className="step-heading" ref={headingRef} tabIndex={-1}>
+        {stepLabel(props.activeStep)}
+      </h4>
+      <StepBody {...props} />
+    </div>
+  );
+}
+
+function StepBody({
+  mission,
+  activeStep,
+  draft,
+  onRootCause,
+  onDecision,
+  onReason,
+  onCodeChange,
+  onRunChecks,
+  onDefendAnswer,
+  onDefendChecklist,
+  onReportChange,
+  onReportChecklist,
+  onSubmitStep,
+}: StepContentProps) {
   if (!mission) return <p>Open a mission to begin.</p>;
 
   if (activeStep === "brief") {
@@ -519,7 +537,7 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
       : [];
     const causes = Array.isArray(reveal.root_causes) ? reveal.root_causes : [];
     return (
-      <section className="reveal-panel" aria-label="Investigation answer review">
+      <section aria-live="polite" className="reveal-panel" aria-label="Investigation answer review">
         <h4>Investigation review</h4>
         <p>Accepted citations: {accepted.join(", ")}</p>
         <ul>
@@ -550,7 +568,7 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
     const options = Array.isArray(reveal.options) ? reveal.options : [];
     const maxPoints = Math.max(...options.map((value) => Number(asObject(value)?.points ?? 0)));
     return (
-      <section className="reveal-panel" aria-label="Decision answer review">
+      <section aria-live="polite" className="reveal-panel" aria-label="Decision answer review">
         <h4>Decision review</h4>
         <ul>
           {options.map((value, index) => {
@@ -576,7 +594,7 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
 
   if (activeStep === "defend" && typeof reveal.reference_answer === "string") {
     return (
-      <section className="reveal-panel" aria-label="Reference answer">
+      <section aria-live="polite" className="reveal-panel" aria-label="Reference answer">
         <h4>Reference answer</h4>
         <p>{reveal.reference_answer}</p>
       </section>
@@ -629,6 +647,9 @@ export function WorkspaceScreen({
         </div>
       ) : (
         <div className="workspace">
+          <a className="skip-link" href="#mission-step-content">
+            Skip to current step
+          </a>
           <div className="workspace-panes">
             <section
               className="workspace-pane mission-context-pane"
@@ -687,7 +708,7 @@ export function WorkspaceScreen({
                 {saveStatus}
               </p>
               {checks.length ? (
-                <section aria-label="Check results">
+                <section aria-label="Check results" aria-live="polite">
                   <h4>Check results</h4>
                   <ul className="check-list" id="mission-check-results">
                     {checks.map((check) => {
@@ -757,7 +778,7 @@ export function WorkspaceScreen({
                 </section>
               ) : null}
               {hints ? (
-                <pre className="hint-panel" id="mission-hint-output">
+                <pre aria-live="polite" className="hint-panel" id="mission-hint-output">
                   {hints}
                 </pre>
               ) : null}

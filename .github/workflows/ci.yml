@@ -7,11 +7,12 @@ on:
 
 jobs:
   test:
-    name: test (windows, node ${{ matrix.node }})
-    runs-on: windows-latest
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [windows-latest, macos-latest]
         node: [22, 26]
     defaults:
       run:

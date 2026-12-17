@@ -6,6 +6,8 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 
 ### Added
 
+- Keyboard-only mission flow: a skip link, a focus-managed step heading, polite live regions for hints/checks/answer reviews, a WCAG AA contrast fix (section-title accent), and automated checks (`core-ui/tests/a11y.test.tsx`, `tools/check-contrast.mjs` wired into CI).
+- Supported operating systems clarified as Windows 11 + macOS 13+ across README and the CI test matrix (tests now run on both OS).
 - Data-loss resilience proof: full backup/restore round-trip, migration from every earlier schema version (1–5), interrupted-restore rollback, crash-mid-mission resume, and startup quarantine of corrupt installed packs with a recovery notice in the shell.
 - Phase 0: repository skeleton, rules, policies, source-of-truth spec, issue forms, tool checks and build records.
 - Phase 1: blueprint review, accepted decisions and ADR-0001 for the TypeScript `pack-cli`.

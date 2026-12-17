@@ -32,3 +32,5 @@ jobs:
         run: node assemble/tools/check-availability.mjs
       - name: Check documentation links
         run: node assemble/tools/check-links.mjs
+      - name: Check text contrast
+        run: node assemble/tools/check-contrast.mjs

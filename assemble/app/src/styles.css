@@ -1105,6 +1105,36 @@ textarea:focus {
   margin: 0 0 16px;
 }
 
+.workspace {
+  position: relative;
+}
+
+.skip-link {
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  color: var(--ink);
+  left: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: -48px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.step-heading {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.step-heading:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .workspace-panes {
   align-items: start;
   display: grid;
@@ -1536,7 +1566,7 @@ textarea:focus {
   font-weight: 700;
 }
 .side-section[data-section="application"] .side-section-title {
-  color: var(--amber);
+  color: var(--warn);
   font-weight: 700;
 }
 .side-section[data-section="support"] .side-section-title {

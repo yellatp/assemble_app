@@ -1,6 +1,7 @@
 id: ai.ml-engineer.fitting-a-line
 version: 1.0.0
 kind: standard
+simulation_type: build
 experience_band: entry
 sequence: 2
 requires_sectors: []

@@ -1,6 +1,7 @@
 id: starter.tutorial
 version: 1.0.0
 kind: starter
+simulation_type: debug
 experience_band: entry
 sequence: 0
 requires_sectors: []

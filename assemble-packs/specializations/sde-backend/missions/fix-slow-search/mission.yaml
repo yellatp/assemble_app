@@ -1,6 +1,7 @@
 id: sde.backend.fix-slow-search
 version: 1.0.0
 kind: standard
+simulation_type: debug
 experience_band: entry
 sequence: 3
 requires_sectors: []

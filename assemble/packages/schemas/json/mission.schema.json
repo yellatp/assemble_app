@@ -8,6 +8,7 @@
     "id",
     "version",
     "kind",
+    "simulation_type",
     "experience_band",
     "sequence",
     "requires_sectors",
@@ -33,6 +34,39 @@
     "kind": {
       "type": "string",
       "enum": ["standard", "transfer", "capstone", "bridge", "starter"]
+    },
+    "simulation_type": {
+      "type": "string",
+      "enum": ["build", "debug", "analyze", "design", "respond"]
+    },
+    "sector_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sector_id"],
+        "properties": {
+          "sector_id": { "type": "string", "minLength": 1 },
+          "brief": { "type": "string", "minLength": 1 },
+          "terminology": { "type": "object", "additionalProperties": { "type": "string" } },
+          "kpis": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "constraints": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "dataset": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "level_config": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hints": { "type": "integer", "minimum": 0 },
+          "guidance": { "type": "string", "enum": ["high", "medium", "low"] },
+          "ambiguity": { "type": "string", "enum": ["high", "medium", "low"] },
+          "autonomy": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
     },
     "experience_band": {
       "type": "string",

@@ -1,6 +1,7 @@
 id: sde.backend.close-unauthorized-access
 version: 1.0.0
 kind: standard
+simulation_type: debug
 experience_band: entry
 sequence: 2
 requires_sectors: []

@@ -1,6 +1,7 @@
 id: bridge.banking-healthcare.patient-payment-plan
 version: 1.0.0
 kind: bridge
+simulation_type: debug
 experience_band: entry
 sequence: 4
 requires_sectors: [banking, healthcare]

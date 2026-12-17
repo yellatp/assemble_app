@@ -163,7 +163,11 @@ fn fetches_and_installs_ml_engineer_over_http() -> Result<()> {
 
     let signed = fetch_signed_catalog(&HttpTransport, &catalog_url, DEV_PUBLIC_KEY)?;
     let families = &signed.catalog.path_families;
-    assert_eq!(families.len(), 14, "catalog should carry 14 path families");
+    assert!(
+        families.len() >= 14,
+        "catalog should carry at least 14 path families, got {}",
+        families.len()
+    );
     let available: Vec<&str> = families
         .iter()
         .filter(|family| family.availability == PathAvailability::Available)

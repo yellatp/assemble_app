@@ -165,6 +165,43 @@ pub enum MissionKind {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+pub enum SimulationType {
+    Build,
+    Debug,
+    Analyze,
+    Design,
+    Respond,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SectorScenario {
+    pub sector_id: String,
+    #[serde(default)]
+    pub brief: Option<String>,
+    #[serde(default)]
+    pub terminology: BTreeMap<String, String>,
+    #[serde(default)]
+    pub kpis: Vec<String>,
+    #[serde(default)]
+    pub constraints: Vec<String>,
+    #[serde(default)]
+    pub dataset: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LevelAdjustment {
+    #[serde(default)]
+    pub hints: Option<u32>,
+    #[serde(default)]
+    pub guidance: Option<String>,
+    #[serde(default)]
+    pub ambiguity: Option<String>,
+    #[serde(default)]
+    pub autonomy: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ExperienceBand {
     Foundation,
     Entry,
@@ -177,6 +214,12 @@ pub struct MissionDocument {
     pub id: String,
     pub version: String,
     pub kind: MissionKind,
+    #[serde(default)]
+    pub simulation_type: Option<SimulationType>,
+    #[serde(default)]
+    pub sector_scenarios: Vec<SectorScenario>,
+    #[serde(default)]
+    pub level_config: BTreeMap<String, LevelAdjustment>,
     pub experience_band: ExperienceBand,
     pub sequence: usize,
     pub requires_sectors: Vec<String>,

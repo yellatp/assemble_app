@@ -9,4 +9,5 @@ pub mod profile_targets;
 pub mod queue;
 pub mod roles;
 pub mod scoring;
+pub mod skills;
 pub mod storage;

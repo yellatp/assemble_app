@@ -43,6 +43,7 @@ import { DiagnosticsChecks } from "./screens/DiagnosticsChecks";
 import { AiSettings } from "./screens/AiSettings";
 import { DocsScreen } from "./screens/DocsScreen";
 import { MissionsScreen } from "./screens/MissionsScreen";
+import { PassportScreen } from "./screens/PassportScreen";
 import { ProgressScreen } from "./screens/ProgressScreen";
 import { applyThemeSetting, loadThemeSetting, saveThemeSetting, type ThemeSetting } from "./theme";
 
@@ -288,6 +289,8 @@ export default function App() {
         );
       case "progress":
         return <ProgressScreen />;
+      case "passport":
+        return <PassportScreen />;
       case "missions":
         return <MissionsScreen />;
       case "docs":

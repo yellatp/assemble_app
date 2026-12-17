@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import {
   getPassport,
   getRoleCatalog,
+  getSkillProgress,
   listTargets,
   type RoleCatalogView,
+  type SkillProgressView,
+  type SkillStatus,
   type TargetView,
 } from "../mission-api";
 import type { PassportView } from "@assemble/schemas";
@@ -13,6 +16,13 @@ type LoadedData = {
   targets: TargetView[];
   catalog: RoleCatalogView;
   passport: PassportView;
+  skillProgress: SkillProgressView[];
+};
+
+const SKILL_STATUS_LABELS: Record<SkillStatus, string> = {
+  not_started: "Not started",
+  practised: "Practised",
+  demonstrated: "Demonstrated",
 };
 
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; data: LoadedData };
@@ -30,9 +40,10 @@ export function ProgressScreen() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([listTargets(), getRoleCatalog(), getPassport()])
-      .then(([targets, catalog, passport]) => {
-        if (active) setState({ status: "ready", data: { targets, catalog, passport } });
+    Promise.all([listTargets(), getRoleCatalog(), getPassport(), getSkillProgress()])
+      .then(([targets, catalog, passport, skillProgress]) => {
+        if (active)
+          setState({ status: "ready", data: { targets, catalog, passport, skillProgress } });
       })
       .catch(() => {
         if (active) setState({ status: "error" });
@@ -65,7 +76,7 @@ export function ProgressScreen() {
     );
   }
 
-  const { targets, catalog, passport } = state.data;
+  const { targets, catalog, passport, skillProgress } = state.data;
   const current = targets.filter((target) => target.active && target.archivedAt === null);
   const archived = targets.filter((target) => target.archivedAt !== null);
   const completedMissions = passport.attempts.filter((entry) => entry.attempt.completed);
@@ -145,6 +156,34 @@ export function ProgressScreen() {
           ))}
         </ul>
       )}
+
+      <h3>Skills</h3>
+      {skillProgress.length === 0 ? (
+        <p className="empty-state">No skill map loaded.</p>
+      ) : (
+        skillProgress.map((progress) => (
+          <section key={progress.specializationId} className="skill-progress">
+            <h4>{progress.specializationId}</h4>
+            <ul className="skill-list">
+              {progress.skills.map((skill) => (
+                <li className={`skill-row ${skill.status}`} key={skill.id}>
+                  <span>{skill.label}</span>
+                  <span className="skill-status">{SKILL_STATUS_LABELS[skill.status]}</span>
+                </li>
+              ))}
+            </ul>
+            {progress.recommendedMissionTitle ? (
+              <p className="skill-recommendation">
+                Next: <strong>{progress.recommendedMissionTitle}</strong>
+              </p>
+            ) : null}
+          </section>
+        ))
+      )}
+
+      <p className="practice-disclaimer">
+        This is self-recorded practice, not verified certification.
+      </p>
     </section>
   );
 }

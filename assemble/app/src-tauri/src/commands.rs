@@ -38,6 +38,7 @@ use assemble_core::scoring::{
     CheckResult, DecidePayload, DefendPayload, InvestigatePayload, MissionScores, ReflectPayload,
     decision_points, judgment_score, mission_scores, thinking_score,
 };
+use assemble_core::skills::{self, AttemptSkill, SkillMap, SkillProgressView};
 use assemble_core::storage::{
     Attempt, AttemptProgress, InstalledPack, PathSelectionRecord, RestoreSummary, Storage,
     create_envelope, encode_backup, restore_backup as core_restore_backup,
@@ -180,6 +181,54 @@ pub fn get_role_catalog(
     state: tauri::State<'_, AppState>,
 ) -> std::result::Result<RoleCatalogView, String> {
     Ok(state.roles.view().clone())
+}
+
+#[tauri::command]
+pub fn get_skill_progress(
+    state: tauri::State<'_, AppState>,
+) -> std::result::Result<Vec<SkillProgressView>, String> {
+    let storage = state.storage.lock().map_err(storage_lock_error)?;
+    let profile_id = storage.ensure_profile("Local Learner").map_err(to_string)?;
+    let attempts = storage
+        .attempts_for_profile(&profile_id)
+        .map_err(to_string)?;
+    let registry = state.registry.lock().map_err(registry_lock_error)?;
+    let mut attempts_by_spec: BTreeMap<String, Vec<AttemptSkill>> = BTreeMap::new();
+    for attempt in &attempts {
+        let key = MissionKey::from_identity(
+            &attempt.mission_id,
+            &attempt.mission_version,
+            attempt.sector_id.as_deref(),
+        );
+        let Some(bundle) = registry.get(&key) else {
+            continue;
+        };
+        let passed = storage
+            .scores(&attempt.id)
+            .map_err(to_string)?
+            .map_or(false, |scores| scores.passed);
+        attempts_by_spec
+            .entry(attempt.specialization_id.clone().unwrap_or_default())
+            .or_default()
+            .push(AttemptSkill {
+                mission_id: attempt.mission_id.clone(),
+                mission_title: bundle.mission.title.clone(),
+                skills: bundle.mission.skills.clone(),
+                hints_used: attempt.hints_used,
+                passed,
+            });
+    }
+    drop(registry);
+    drop(storage);
+    let views = state
+        .skill_maps
+        .iter()
+        .map(|(spec, map)| {
+            let relevant = attempts_by_spec.get(spec).cloned().unwrap_or_default();
+            skills::compute_progress(map, &relevant)
+        })
+        .collect();
+    Ok(views)
 }
 
 #[tauri::command]
@@ -622,6 +671,7 @@ pub struct AppState {
     pub storage: Mutex<Storage>,
     pub delivery: DeliveryState,
     pub roles: RoleCatalog,
+    pub skill_maps: std::collections::BTreeMap<String, SkillMap>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -651,6 +701,8 @@ pub fn init_state(app: &AppHandle) -> std::result::Result<AppState, String> {
         .unwrap_or_else(fallback_starter_pack_path);
     log::info!("loading starter pack from {}", resource.display());
     let roles = load_role_catalog(resource.join("roles")).map_err(|error| error.to_string())?;
+    let skill_maps =
+        skills::load_skill_maps(&resource.join("roles")).map_err(|error| error.to_string())?;
     let bundle = load_starter_pack(&resource).map_err(|error| error.to_string())?;
     let mut registry = MissionRegistry::default();
     let starter_key = registry.insert_bundled(bundle);
@@ -676,6 +728,7 @@ pub fn init_state(app: &AppHandle) -> std::result::Result<AppState, String> {
             app_data_dir: data_dir,
         },
         roles,
+        skill_maps,
     })
 }
 

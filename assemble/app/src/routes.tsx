@@ -1,4 +1,5 @@
 import {
+  Award,
   BookOpen,
   House,
   ListChecks,
@@ -10,7 +11,15 @@ import {
 import type { ProfileView } from "./mission-api";
 
 export type RouteId =
-  "home" | "onboarding" | "targets" | "progress" | "missions" | "profile" | "settings" | "docs";
+  | "home"
+  | "onboarding"
+  | "targets"
+  | "progress"
+  | "missions"
+  | "passport"
+  | "profile"
+  | "settings"
+  | "docs";
 
 export type SettingsSection = "appearance" | "ai" | "diagnostics" | "about" | "help";
 
@@ -47,6 +56,14 @@ export const routes: AppRoute[] = [
     label: "Progress",
     icon: TrendingUp,
     section: "learn",
+    sidebar: true,
+  },
+  {
+    id: "passport",
+    path: "/passport",
+    label: "Passport",
+    icon: Award,
+    section: "application",
     sidebar: true,
   },
   {

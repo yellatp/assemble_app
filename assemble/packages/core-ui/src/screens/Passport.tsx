@@ -6,6 +6,7 @@ export type PassportAttemptView = {
     missionVersion: string;
     step: string;
     hintsUsed: number;
+    assisted: boolean;
     completed: boolean;
   };
   submissions: Array<{ step: string; payload: unknown; isScored: boolean }>;
@@ -77,6 +78,9 @@ export function PassportScreen({
               {passport.attempts.length} attempt(s), {passport.totalHintsUsed} hint(s),{" "}
               {passport.selfReviewedCheckpoints} self-reviewed checkpoint(s)
             </p>
+            <p className="practice-disclaimer">
+              Self-recorded practice, not verified certification.
+            </p>
           </header>
           <section>
             <h3>Installed packs</h3>
@@ -95,7 +99,8 @@ export function PassportScreen({
               </h3>
               <p>
                 Step {item.attempt.step} · {item.attempt.completed ? "complete" : "in progress"} ·{" "}
-                {item.attempt.hintsUsed} hint(s)
+                {item.attempt.hintsUsed} hint(s) ·{" "}
+                {item.attempt.assisted ? "mentor used" : "no mentor"}
               </p>
               <table>
                 <thead>

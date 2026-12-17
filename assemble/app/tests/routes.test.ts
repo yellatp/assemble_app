@@ -14,6 +14,7 @@ describe("routes", () => {
       "Dashboard",
       "Tasks",
       "Progress",
+      "Passport",
       "Profile",
       "Settings",
       "Docs",

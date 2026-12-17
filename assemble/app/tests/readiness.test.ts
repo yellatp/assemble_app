@@ -24,6 +24,7 @@ function passportWith(
         sectorId: null,
         step: "reflect",
         hintsUsed: 0,
+        assisted: false,
         startedAt: 0,
         updatedAt: 0,
         completed: summary.passed,

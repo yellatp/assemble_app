@@ -185,6 +185,7 @@ describe("PassportScreen", () => {
             missionVersion: "1.0.0",
             step: "reflect",
             hintsUsed: 1,
+            assisted: false,
             completed: true,
           },
           submissions: [{ step: "reflect", payload: { report: "done" }, isScored: true }],

@@ -538,8 +538,21 @@ export function saveProfile(input: ProfileInput): Promise<ProfileView> {
   });
 }
 
+export type SkillStatus = "not_started" | "practised" | "demonstrated";
+
+export type SkillProgressView = {
+  specializationId: string;
+  skills: Array<{ id: string; label: string; status: SkillStatus }>;
+  recommendedMissionId: string | null;
+  recommendedMissionTitle: string | null;
+};
+
 export function getRoleCatalog(): Promise<RoleCatalogView> {
   return invoke<RoleCatalogView>("get_role_catalog");
+}
+
+export function getSkillProgress(): Promise<SkillProgressView[]> {
+  return invoke<SkillProgressView[]>("get_skill_progress");
 }
 
 export function listTargets(): Promise<TargetView[]> {

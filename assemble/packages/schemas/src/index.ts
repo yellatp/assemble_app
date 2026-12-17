@@ -181,6 +181,7 @@ export type PassportView = {
       sectorId: string | null;
       step: string;
       hintsUsed: number;
+      assisted: boolean;
       startedAt: number;
       updatedAt: number;
       completed: boolean;

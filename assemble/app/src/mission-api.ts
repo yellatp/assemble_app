@@ -90,8 +90,16 @@ export type ChoiceView = {
 
 export type TestView = {
   id: string;
+  name?: string;
   source: string;
   critical: boolean;
+};
+
+export type DataFileView = {
+  id: string;
+  path: string;
+  kind: string;
+  content: string;
 };
 
 export type MissionView = {
@@ -119,6 +127,7 @@ export type MissionView = {
   build: {
     runtime: string;
     starter_files: BundleFile[];
+    data_files: DataFileView[];
     time_limit_seconds: number;
     tests: TestView[];
   };

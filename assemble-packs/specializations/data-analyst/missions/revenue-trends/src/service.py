@@ -1,6 +1,6 @@
-"""Analyze operational performance. You write the bodies."""
+"""Analyze claim processing times. You write the bodies."""
 
 
-def summarize(values):
-    """Return (count, mean, median) of the values."""
+def summarize():
+    """Return (count, mean, median) of processing_days from the claims dataset."""
     raise NotImplementedError

@@ -23,7 +23,8 @@ type MissionBuild = {
   runtime?: string;
   starter?: string;
   solution?: string;
-  tests?: Array<{ id?: string; file?: string; critical?: boolean }>;
+  data?: Array<{ id?: string; file?: string }>;
+  tests?: Array<{ id?: string; name?: string; file?: string; critical?: boolean }>;
 };
 type MissionInvestigate = {
   required_citations?: number;
@@ -355,6 +356,25 @@ function validateBuild(
   tests.forEach((t, i) => {
     if (t && typeof t.file === "string")
       checkRefFile(dir, t.file, file, `/build/tests/${i}/file`, diagnostics);
+  });
+  const data = Array.isArray(build.data) ? build.data : [];
+  data.forEach((entry, i) => {
+    if (entry && typeof entry.file === "string") {
+      checkRefFile(dir, entry.file, file, `/build/data/${i}/file`, diagnostics);
+      const resolved = resolveSafePath(dir, entry.file, file, `/build/data/${i}/file`);
+      if (
+        typeof resolved === "string" &&
+        !resolved.endsWith(".csv") &&
+        !resolved.endsWith(".sql")
+      ) {
+        diagnostics.push(
+          diagnostic("SCHEMA_INVALID", "Data file must be a .csv or .sql file", {
+            file,
+            path: `/build/data/${i}/file`,
+          }),
+        );
+      }
+    }
   });
 }
 

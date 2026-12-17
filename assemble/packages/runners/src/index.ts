@@ -2,11 +2,16 @@
 import {
   parsePythonProjectResult,
   type PythonProjectCheck,
+  type PythonProjectDataFile,
   type PythonProjectTest,
 } from "./python-project";
 
 export type { IsolationFlags } from "./isolation-check";
-export type { PythonProjectCheck, PythonProjectTest } from "./python-project";
+export type {
+  PythonProjectCheck,
+  PythonProjectDataFile,
+  PythonProjectTest,
+} from "./python-project";
 
 export type RunnerOptions = {
   assetBase?: string;
@@ -130,18 +135,67 @@ export function runPython(source: string, options: RunnerOptions = {}): Promise<
 export function runPythonProject(
   files: Record<string, string>,
   tests: PythonProjectTest[],
+  data: PythonProjectDataFile[] = [],
   options: RunnerOptions = {},
 ): Promise<PythonProjectCheck[]> {
-  return request<string>(
-    pythonWorker,
-    {
-      type: "run-project",
-      assetBase: options.assetBase ?? defaultAssetBase(),
-      files,
-      tests,
-    },
-    options.timeoutMs ?? 120_000,
-  ).then((raw) => parsePythonProjectResult(raw).results);
+  const worker = pythonWorker();
+  const assetBase = options.assetBase ?? defaultAssetBase();
+  const runBudget = options.timeoutMs ?? 120_000;
+  const startupBudget = 120_000;
+
+  return new Promise<PythonProjectCheck[]>((resolve, reject) => {
+    const warmupId = nextId++;
+    const runId = nextId++;
+    let settled = false;
+    let startupTimer: ReturnType<typeof setTimeout> | undefined;
+    let runTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const finish = (complete: () => void) => {
+      if (settled) return;
+      settled = true;
+      if (startupTimer) clearTimeout(startupTimer);
+      if (runTimer) clearTimeout(runTimer);
+      worker.terminate();
+      complete();
+    };
+    const fail = (reason: unknown) =>
+      finish(() => reject(reason instanceof Error ? reason : new Error(String(reason))));
+
+    startupTimer = setTimeout(
+      () => fail(new Error(`Python sandbox startup timed out after ${startupBudget} ms`)),
+      startupBudget,
+    );
+
+    worker.addEventListener("error", (event) => fail(new Error(event.message)), { once: true });
+    worker.addEventListener(
+      "message",
+      (event: MessageEvent<WorkerResponse<string> | WorkerErrorResponse>) => {
+        if (event.data.id === warmupId) {
+          clearTimeout(startupTimer);
+          startupTimer = undefined;
+          if (!event.data.ok) {
+            fail(new Error(event.data.error));
+            return;
+          }
+          // Pyodide startup is complete; the mission time limit now applies only
+          // to the execution phase.
+          runTimer = setTimeout(
+            () => fail(new Error(`Runner timed out after ${runBudget} ms`)),
+            runBudget,
+          );
+          worker.postMessage({ id: runId, type: "run-project", assetBase, files, tests, data });
+        } else if (event.data.id === runId) {
+          finish(() => {
+            if (event.data.ok)
+              resolve(parsePythonProjectResult(event.data.value as string).results);
+            else reject(new Error(event.data.error));
+          });
+        }
+      },
+    );
+
+    worker.postMessage({ id: warmupId, type: "warmup", assetBase });
+  });
 }
 
 export function runSql(

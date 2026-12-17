@@ -4,6 +4,7 @@ import { loadPyodide } from "pyodide";
 import {
   buildPythonProjectSource,
   parsePythonProjectResult,
+  type PythonProjectDataFile,
 } from "../../../packages/runners/src/python-project.ts";
 import { diagnostic, type PackDiagnostic } from "./diagnostics.ts";
 import { collectNamedFiles, readYamlFile, resolveSafePath } from "./fs-utils.ts";
@@ -14,7 +15,8 @@ type MissionDoc = {
     runtime?: string;
     starter?: string;
     solution?: string;
-    tests?: Array<{ id?: string; file?: string; critical?: boolean }>;
+    data?: Array<{ id?: string; file?: string }>;
+    tests?: Array<{ id?: string; name?: string; file?: string; critical?: boolean }>;
   };
 };
 
@@ -29,7 +31,7 @@ export async function verifyPath(target: string): Promise<PackDiagnostic[]> {
     if (!value || typeof value !== "object") continue;
     const mission = value as MissionDoc;
     const build = mission.build;
-    if (!build || build.runtime !== "python") continue;
+    if (!build || (build.runtime !== "python" && build.runtime !== "sql")) continue;
     diagnostics.push(...(await verifyPythonMission(build, file, dirname(file))));
   }
   return diagnostics;
@@ -74,12 +76,14 @@ async function verifyPythonMission(
 
   const starterFiles = readPythonDir(starterDir);
   const solutionFiles = readPythonDir(solutionDir);
+  const dataFiles = readDataFiles(dir, Array.isArray(build.data) ? build.data : []);
   const pyodide = await loadPyodide();
 
   const starterRaw = await pyodide.runPythonAsync(
     buildPythonProjectSource(
       starterFiles,
       testSources.map((t) => ({ id: t.id, source: t.source })),
+      dataFiles,
     ),
   );
   const starterResults = parsePythonProjectResult(String(starterRaw)).results;
@@ -99,6 +103,7 @@ async function verifyPythonMission(
     buildPythonProjectSource(
       solutionFiles,
       testSources.map((t) => ({ id: t.id, source: t.source })),
+      dataFiles,
     ),
   );
   const solutionResults = parsePythonProjectResult(String(solutionRaw)).results;
@@ -121,6 +126,23 @@ async function verifyPythonMission(
 function resolveSafe(dir: string, ref: string): string | null {
   const resolved = resolveSafePath(dir, ref, dir, "/");
   return typeof resolved === "string" ? resolved : null;
+}
+
+function readDataFiles(
+  dir: string,
+  specs: Array<{ id?: string; file?: string }>,
+): PythonProjectDataFile[] {
+  const out: PythonProjectDataFile[] = [];
+  for (const spec of specs) {
+    const id = String(spec.id ?? "");
+    const fileRef = typeof spec.file === "string" ? spec.file : "";
+    const resolved = fileRef ? resolveSafe(dir, fileRef) : null;
+    if (!resolved) continue;
+    const kind = resolved.endsWith(".csv") ? "csv" : resolved.endsWith(".sql") ? "sql" : null;
+    if (!kind) continue;
+    out.push({ id, kind, content: readFileSync(resolved, "utf8") });
+  }
+  return out;
 }
 
 function readPythonDir(dir: string): Record<string, string> {

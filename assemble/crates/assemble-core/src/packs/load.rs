@@ -88,8 +88,16 @@ pub enum RuntimeKind {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TestSpec {
     pub id: String,
+    #[serde(default)]
+    pub name: Option<String>,
     pub file: String,
     pub critical: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DataFileSpec {
+    pub id: String,
+    pub file: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -113,6 +121,8 @@ pub struct BuildSpec {
     #[serde(default)]
     pub solution: Option<String>,
     pub time_limit_seconds: u64,
+    #[serde(default)]
+    pub data: Vec<DataFileSpec>,
     pub tests: Vec<TestSpec>,
 }
 
@@ -565,6 +575,9 @@ fn build_bundle(
     for test in &mission.build.tests {
         insert_file(&mut files, mission_root, &test.file)?;
     }
+    for data in &mission.build.data {
+        insert_file(&mut files, mission_root, &data.file)?;
+    }
     collect_files(mission_root, &mission.build.starter, &mut files)?;
     if let Some(solution) = &mission.build.solution {
         collect_files_optional(mission_root, solution, &mut files)?;
@@ -642,7 +655,14 @@ fn render_mission(
     }
     for test in &mut mission.build.tests {
         render_string(&mut test.id, vocabulary)?;
+        if let Some(name) = &mut test.name {
+            render_string(name, vocabulary)?;
+        }
         render_string(&mut test.file, vocabulary)?;
+    }
+    for data in &mut mission.build.data {
+        render_string(&mut data.id, vocabulary)?;
+        render_string(&mut data.file, vocabulary)?;
     }
     render_strings(&mut mission.defend.questions, vocabulary)?;
     render_strings(&mut mission.defend.checklist, vocabulary)?;
@@ -895,6 +915,15 @@ fn validate_mission(mission: &MissionDocument) -> Result<()> {
     }
     if mission.build.tests.is_empty() {
         return Err(Error::Pack("mission needs tests".to_string()));
+    }
+    for data in &mission.build.data {
+        ensure_identifier(&data.id, "data id")?;
+        if !data.file.ends_with(".csv") && !data.file.ends_with(".sql") {
+            return Err(Error::Pack(format!(
+                "data file must be a .csv or .sql file: {}",
+                data.file
+            )));
+        }
     }
     Ok(())
 }

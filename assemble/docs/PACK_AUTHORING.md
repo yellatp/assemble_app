@@ -35,3 +35,29 @@ MVP types and IDs:
 - Never commit a private key or secret.
 
 Validation and verification arrive with `pack-cli` in Phase 5. Nothing is verified yet.
+
+## Data missions
+
+A mission can ship synthetic data files with its build. Declare them under `build.data`:
+
+```yaml
+build:
+  runtime: sql            # runs through Python's sqlite3 in the sandbox
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  data:
+    - {id: claims, file: data/claims.csv}
+    - {id: claims-seed, file: data/claims.sql}
+  tests:
+    - {id: claim-summary, name: "Claim summary matches the dataset", file: tests/test_summary.py, critical: true}
+```
+
+- `data[].file` must end in `.csv` or `.sql`.
+- CSV files are exposed to learner code as `assemble_data.rows(id)` (a list of dicts).
+- SQL seed files are loaded into `assemble_data.connection()` (an in-memory `sqlite3`
+  connection with `Row` rows). Host file access stays blocked.
+- Data files are also shown in the evidence pane; CSV files render as tables.
+- `runtime: sql` missions run through Python's `sqlite3` (no separate SQL engine yet).
+- `tests[].name` is the human-readable label shown to the learner; `id` stays the stable key.
+- Data must be synthetic and deterministic — no real customer, patient, or claim information.

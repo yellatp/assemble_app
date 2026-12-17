@@ -1,12 +1,18 @@
 """Reference solution (withheld from learners)."""
+import assemble_data
 
 
-def summarize(values):
+def summarize():
+    connection = assemble_data.connection()
+    count, mean = connection.execute(
+        "SELECT COUNT(*), AVG(processing_days) FROM claims"
+    ).fetchone()
+    values = [
+        row[0]
+        for row in connection.execute(
+            "SELECT processing_days FROM claims ORDER BY processing_days"
+        )
+    ]
     n = len(values)
-    if n == 0:
-        return 0, 0.0, 0.0
-    mean = sum(values) / n
-    ordered = sorted(values)
-    mid = n // 2
-    median = ordered[mid] if n % 2 == 1 else (ordered[mid - 1] + ordered[mid]) / 2
-    return n, mean, median
+    median = values[n // 2] if n % 2 == 1 else (values[n // 2 - 1] + values[n // 2]) / 2
+    return count, float(mean), median

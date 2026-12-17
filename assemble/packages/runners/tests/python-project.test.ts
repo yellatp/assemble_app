@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildPythonProjectSource,
   parsePythonProjectResult,
+  type PythonProjectDataFile,
   type PythonProjectTest,
 } from "../src/python-project";
 
@@ -45,5 +46,35 @@ describe("starter project checks", () => {
     const results = await runProject(read("solution/src/service.py"));
     expect(results).toHaveLength(3);
     expect(results.every((result) => result.passed)).toBe(true);
+  }, 120_000);
+});
+
+describe("data delivery", () => {
+  it("exposes assemble_data rows and sqlite3 connection", async () => {
+    const pyodide = await loadPyodide();
+    const data: PythonProjectDataFile[] = [
+      { id: "sample", kind: "csv", content: "a,b\n1,2\n3,4\n" },
+      {
+        id: "seed",
+        kind: "sql",
+        content: "CREATE TABLE metrics(value INTEGER);\nINSERT INTO metrics VALUES (40), (2);\n",
+      },
+    ];
+    const service = `import assemble_data
+
+def summarize():
+    rows = assemble_data.rows("sample")
+    assert rows == [{"a": "1", "b": "2"}, {"a": "3", "b": "4"}], rows
+    connection = assemble_data.connection()
+    return connection.execute("SELECT SUM(value) FROM metrics").fetchone()[0]
+`;
+    const test: PythonProjectTest = {
+      id: "data-test",
+      source: "def run():\n    assert service.summarize() == 42\n    return 'ok'\n",
+    };
+    const raw = await pyodide.runPythonAsync(buildPythonProjectSource({ service }, [test], data));
+    const results = parsePythonProjectResult(String(raw)).results;
+    expect(results).toHaveLength(1);
+    expect(results[0].passed).toBe(true);
   }, 120_000);
 });

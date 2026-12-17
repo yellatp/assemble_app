@@ -57,7 +57,7 @@ export type WorkspaceMission = {
   build: {
     runtime: string;
     time_limit_seconds: number;
-    tests: { id: string; critical: boolean }[];
+    tests: { id: string; name?: string; critical: boolean }[];
   };
   defend: { questions: string[]; checklist: string[] };
   reflect: { report_prompt: string; checklist: string[] };
@@ -101,6 +101,109 @@ function stepLabel(step: string): string {
   return step.length ? `${step[0].toUpperCase()}${step.slice(1)}` : step;
 }
 
+function isCsvPath(path: string): boolean {
+  return path.toLowerCase().endsWith(".csv");
+}
+
+function parseCsv(content: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < content.length; i++) {
+    const ch = content[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (content[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      field = "";
+      rows.push(row);
+      row = [];
+    } else if (ch !== "\r") {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows.filter((candidate) => candidate.some((cell) => cell.length > 0));
+}
+
+function CsvEvidence({
+  path,
+  content,
+  citations,
+  onToggleCitation,
+}: {
+  path: string;
+  content: string;
+  citations: string[];
+  onToggleCitation: (citation: string) => void;
+}) {
+  const rows = parseCsv(content);
+  if (rows.length === 0) return <p>(empty dataset)</p>;
+  const [header, ...body] = rows;
+  const visible = body.slice(0, 1000);
+  return (
+    <div className="evidence-table-wrap">
+      <table className="evidence-table">
+        <thead>
+          <tr>
+            <th aria-label="cite" />
+            {header.map((cell, index) => (
+              <th key={index}>{cell}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {visible.map((row, rowIndex) => {
+            const citation = `${path}:${rowIndex + 2}`;
+            const selected = citations.includes(citation);
+            return (
+              <tr key={rowIndex}>
+                <td>
+                  <button
+                    aria-label={`${selected ? "Remove" : "Add"} citation ${citation}`}
+                    aria-pressed={selected}
+                    className="citation-button"
+                    onClick={() => onToggleCitation(citation)}
+                    type="button"
+                  >
+                    {selected ? "✓" : "+"}
+                  </button>
+                </td>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex}>{cell}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {body.length > visible.length ? (
+        <p className="evidence-table-note">
+          Showing first {visible.length} of {body.length} rows.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function EvidencePane({
   evidence,
   requestable,
@@ -122,30 +225,39 @@ function EvidencePane({
       {evidence.map((file) => (
         <article className="evidence-file" key={file.path}>
           <h4>{file.path}</h4>
-          <ol className="evidence-lines">
-            {file.content.split("\n").map((line, index) => {
-              const citation = `${file.path}:${index + 1}`;
-              const selected = citations.includes(citation);
-              return (
-                <li
-                  className={selected ? "evidence-line selected" : "evidence-line"}
-                  key={citation}
-                >
-                  <button
-                    aria-label={`${selected ? "Remove" : "Add"} citation ${citation}`}
-                    aria-pressed={selected}
-                    className="citation-button"
-                    onClick={() => onToggleCitation(citation)}
-                    type="button"
+          {isCsvPath(file.path) ? (
+            <CsvEvidence
+              citations={citations}
+              content={file.content}
+              onToggleCitation={onToggleCitation}
+              path={file.path}
+            />
+          ) : (
+            <ol className="evidence-lines">
+              {file.content.split("\n").map((line, index) => {
+                const citation = `${file.path}:${index + 1}`;
+                const selected = citations.includes(citation);
+                return (
+                  <li
+                    className={selected ? "evidence-line selected" : "evidence-line"}
+                    key={citation}
                   >
-                    {selected ? "✓" : "+"}
-                  </button>
-                  <span className="evidence-line-number">{index + 1}</span>
-                  <span>{line || " "}</span>
-                </li>
-              );
-            })}
-          </ol>
+                    <button
+                      aria-label={`${selected ? "Remove" : "Add"} citation ${citation}`}
+                      aria-pressed={selected}
+                      className="citation-button"
+                      onClick={() => onToggleCitation(citation)}
+                      type="button"
+                    >
+                      {selected ? "✓" : "+"}
+                    </button>
+                    <span className="evidence-line-number">{index + 1}</span>
+                    <span>{line || " "}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </article>
       ))}
       <div className="evidence-requests">
@@ -540,14 +652,17 @@ export function WorkspaceScreen({
                 <section aria-label="Check results">
                   <h4>Check results</h4>
                   <ul className="check-list" id="mission-check-results">
-                    {checks.map((check) => (
-                      <li key={check.test_id}>
-                        <strong>
-                          {check.test_id}: {check.passed ? "passed" : "failed"}
-                        </strong>
-                        <pre>{check.output}</pre>
-                      </li>
-                    ))}
+                    {checks.map((check) => {
+                      const test = mission.build.tests.find((item) => item.id === check.test_id);
+                      return (
+                        <li key={check.test_id}>
+                          <strong>
+                            {test?.name ?? check.test_id}: {check.passed ? "passed" : "failed"}
+                          </strong>
+                          {!check.passed ? <pre>{check.output}</pre> : null}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               ) : null}

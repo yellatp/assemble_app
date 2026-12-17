@@ -12,7 +12,7 @@ title: "Operational performance trends"
 brief: brief.md
 reference_answer: reference.md
 hints: hints.md
-evidence: [src/service.py]
+evidence: [src/service.py, data/claims.csv]
 evidence_on_request: []
 sector_scenarios:
   - sector_id: banking
@@ -37,7 +37,7 @@ level_config:
 investigate:
   required_citations: 1
   max_citations: 1
-  accepted_citations: ["src/service.py:1"]
+  accepted_citations: ["data/claims.csv:501"]
   root_causes:
     - {id: outlier-skew, text: "A few extreme values are skewing the mean", correct: true}
     - {id: wrong-metric, text: "The median was computed instead of the mean", correct: false}
@@ -50,12 +50,15 @@ decide:
     - {id: mode, points: 20, text: "Report the most common value"}
     - {id: guess, points: 0, text: "Report the first value"}
 build:
-  runtime: python
+  runtime: sql
   starter: src/
   solution: solution/
   time_limit_seconds: 10
+  data:
+    - {id: claims, file: data/claims.csv}
+    - {id: claims-seed, file: data/claims.sql}
   tests:
-    - {id: summary-stats, file: tests/test_summary.py, critical: true}
+    - {id: claim-summary, name: "Claim summary matches the dataset", file: tests/test_summary.py, critical: true}
 defend:
   questions:
     - Why is the median more robust than the mean for skewed data?

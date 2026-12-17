@@ -1,10 +1,20 @@
 import { loadPyodide, type PyodideAPI } from "pyodide";
 import { blockWorkerNetwork, readIsolationFlags } from "../isolation-check";
-import { buildPythonProjectSource, type PythonProjectTest } from "../python-project";
+import {
+  buildPythonProjectSource,
+  type PythonProjectDataFile,
+  type PythonProjectTest,
+} from "../python-project";
 
 type ProbeRequest = {
   id: number;
   type: "probe";
+  assetBase: string;
+};
+
+type WarmupRequest = {
+  id: number;
+  type: "warmup";
   assetBase: string;
 };
 
@@ -21,6 +31,7 @@ type RunProjectRequest = {
   assetBase: string;
   files: Record<string, string>;
   tests: PythonProjectTest[];
+  data: PythonProjectDataFile[];
 };
 
 type ProbeResult = ReturnType<typeof readIsolationFlags> & {
@@ -126,19 +137,25 @@ async function run(source: string, assetBase: string): Promise<string> {
 async function runProject(
   files: Record<string, string>,
   tests: PythonProjectTest[],
+  data: PythonProjectDataFile[],
   assetBase: string,
 ): Promise<string> {
-  return run(buildPythonProjectSource(files, tests), assetBase);
+  return run(buildPythonProjectSource(files, tests, data), assetBase);
 }
 
-self.onmessage = async (event: MessageEvent<ProbeRequest | RunRequest | RunProjectRequest>) => {
+self.onmessage = async (
+  event: MessageEvent<ProbeRequest | WarmupRequest | RunRequest | RunProjectRequest>,
+) => {
   const { id, assetBase } = event.data;
   try {
     let value: string | ProbeResult;
     if (event.data.type === "probe") {
       value = await probe(assetBase);
+    } else if (event.data.type === "warmup") {
+      await getPyodide(assetBase);
+      value = "ready";
     } else if (event.data.type === "run-project") {
-      value = await runProject(event.data.files, event.data.tests, assetBase);
+      value = await runProject(event.data.files, event.data.tests, event.data.data, assetBase);
     } else {
       value = await run(event.data.source, assetBase);
     }

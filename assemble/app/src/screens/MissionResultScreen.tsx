@@ -40,11 +40,12 @@ export function MissionResultScreen({
         {failedChecks.length ? (
           <ul className="check-list" id="mission-failed-checks">
             {failedChecks.map((check) => {
-              const critical = tests.find((test) => test.id === check.test_id)?.critical === true;
+              const test = tests.find((item) => item.id === check.test_id);
+              const critical = test?.critical === true;
               return (
                 <li key={check.test_id}>
                   <strong>
-                    {check.test_id}
+                    {test?.name ?? check.test_id}
                     {critical ? " (critical)" : ""}: failed
                   </strong>
                   <pre>{check.output}</pre>

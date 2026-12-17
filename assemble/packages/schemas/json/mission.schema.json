@@ -161,6 +161,18 @@
         "starter": { "type": "string", "minLength": 1 },
         "solution": { "type": "string", "minLength": 1 },
         "time_limit_seconds": { "type": "integer", "minimum": 1 },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "file"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "file": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
         "tests": {
           "type": "array",
           "items": {
@@ -169,6 +181,7 @@
             "required": ["id", "file", "critical"],
             "properties": {
               "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
               "file": { "type": "string", "minLength": 1 },
               "critical": { "type": "boolean" }
             }

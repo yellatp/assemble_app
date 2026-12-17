@@ -320,6 +320,11 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
       const results = await runPythonProject(
         files,
         mission.build.tests.map((test) => ({ id: test.id, source: test.source })),
+        mission.build.data_files.map((file) => ({
+          id: file.id,
+          kind: file.kind === "sql" ? ("sql" as const) : ("csv" as const),
+          content: file.content,
+        })),
         { timeoutMs: mission.build.time_limit_seconds * 1000 },
       );
       const checks: CheckResult[] = results.map((result) => ({

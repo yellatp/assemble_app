@@ -49,8 +49,14 @@ export type RuntimeKind = "python" | "sql" | "document";
 
 export type TestSpec = {
   id: string;
+  name?: string;
   file: string;
   critical: boolean;
+};
+
+export type DataFileSpec = {
+  id: string;
+  file: string;
 };
 
 export type InvestigateSpec = {
@@ -70,6 +76,7 @@ export type BuildSpec = {
   starter: string;
   solution?: string;
   time_limit_seconds: number;
+  data?: DataFileSpec[];
   tests: TestSpec[];
 };
 

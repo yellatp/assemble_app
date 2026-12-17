@@ -1,5 +1,5 @@
 use assemble_core::packs::load::{
-    MissionBundle, MissionKey, MissionKind, load_content_packs, load_starter_pack,
+    MissionBundle, MissionKey, MissionKind, RuntimeKind, load_content_packs, load_starter_pack,
 };
 use assemble_core::packs::registry::{MissionOrigin, MissionRegistry};
 use assemble_core::packs::view::mission_view;
@@ -260,5 +260,35 @@ fn sector_scenarios_override_brief_per_sector() {
         .mission
         .brief,
         "brief.md"
+    );
+}
+
+#[test]
+fn data_files_are_bundled_and_typed() {
+    let packs_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../assemble-packs");
+    if !packs_root.is_dir() {
+        return; // content repo not present in this checkout
+    }
+    let bundles = load_content_packs(&packs_root).expect("real content packs must load");
+    let bundle = find_bundle(
+        &bundles,
+        "analytics.data-analyst.revenue-trends",
+        Some("insurance"),
+    );
+    assert_eq!(bundle.mission.build.runtime, RuntimeKind::Sql);
+    assert!(bundle.file("data/claims.csv").is_some());
+    assert!(bundle.file("data/claims.sql").is_some());
+    assert_eq!(bundle.mission.build.data.len(), 2);
+    assert_eq!(
+        bundle.mission.build.tests[0].name.as_deref(),
+        Some("Claim summary matches the dataset")
+    );
+    let view = mission_view(bundle);
+    assert_eq!(view.build.data_files.len(), 2);
+    assert_eq!(view.build.data_files[0].kind, "csv");
+    assert_eq!(view.build.data_files[1].kind, "sql");
+    assert_eq!(
+        view.build.tests[0].name,
+        "Claim summary matches the dataset"
     );
 }

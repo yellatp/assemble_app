@@ -1,6 +1,12 @@
-﻿export type PythonProjectTest = {
+export type PythonProjectTest = {
   id: string;
   source: string;
+};
+
+export type PythonProjectDataFile = {
+  id: string;
+  kind: "csv" | "sql";
+  content: string;
 };
 
 export type PythonProjectCheck = {
@@ -16,13 +22,44 @@ export type PythonProjectResult = {
 export function buildPythonProjectSource(
   files: Record<string, string>,
   tests: PythonProjectTest[],
+  data: PythonProjectDataFile[] = [],
 ): string {
-  const project = JSON.stringify(JSON.stringify({ files, tests }));
+  const dataMap: Record<string, { kind: string; content: string }> = {};
+  for (const entry of data) {
+    dataMap[entry.id] = { kind: entry.kind, content: entry.content };
+  }
+  const project = JSON.stringify(JSON.stringify({ files, tests, data: dataMap }));
   return `import json
 import sys
 import types
+import csv
+import io
+import sqlite3
 
 __assemble_project = json.loads(${project})
+__assemble_data_files = __assemble_project.get("data") or {}
+
+def __assemble_rows(__assemble_name):
+    __assemble_entry = __assemble_data_files.get(__assemble_name)
+    if __assemble_entry is None:
+        raise KeyError("unknown data file: " + repr(__assemble_name))
+    if __assemble_entry.get("kind") != "csv":
+        raise ValueError("data file is not CSV: " + repr(__assemble_name))
+    return list(csv.DictReader(io.StringIO(__assemble_entry.get("content", ""))))
+
+def __assemble_connection():
+    __assemble_conn = sqlite3.connect(":memory:")
+    __assemble_conn.row_factory = sqlite3.Row
+    for __assemble_name, __assemble_entry in __assemble_data_files.items():
+        if __assemble_entry.get("kind") == "sql":
+            __assemble_conn.executescript(__assemble_entry.get("content", ""))
+    return __assemble_conn
+
+__assemble_data_module = types.ModuleType("assemble_data")
+__assemble_data_module.rows = __assemble_rows
+__assemble_data_module.connection = __assemble_connection
+sys.modules["assemble_data"] = __assemble_data_module
+
 __assemble_modules = {}
 for __assemble_name, __assemble_source in __assemble_project["files"].items():
     __assemble_module = types.ModuleType(__assemble_name)

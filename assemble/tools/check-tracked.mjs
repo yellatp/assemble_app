@@ -71,6 +71,7 @@ function checkMission(dir, file) {
   for (const evidence of mission.evidence ?? []) checkFile(base, evidence);
   for (const request of mission.evidence_on_request ?? []) checkFile(base, request.file);
   for (const test of mission.build?.tests ?? []) checkFile(base, test.file);
+  for (const data of mission.build?.data ?? []) checkFile(base, data.file);
   for (const scenario of mission.sector_scenarios ?? []) checkFile(base, scenario.brief);
   checkDir(base, mission.build?.starter);
   checkDir(base, mission.build?.solution);

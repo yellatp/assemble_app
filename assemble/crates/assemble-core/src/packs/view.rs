@@ -47,14 +47,24 @@ pub struct DecideView {
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct TestView {
     pub id: String,
+    pub name: String,
     pub source: String,
     pub critical: bool,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct DataFileView {
+    pub id: String,
+    pub path: String,
+    pub kind: String,
+    pub content: String,
 }
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct BuildView {
     pub runtime: String,
     pub starter_files: Vec<crate::packs::load::BundleFile>,
+    pub data_files: Vec<DataFileView>,
     pub time_limit_seconds: u64,
     pub tests: Vec<TestView>,
 }
@@ -215,8 +225,22 @@ pub fn mission_view(bundle: &MissionBundle) -> MissionView {
                 .filter_map(|test| {
                     bundle.file(&test.file).map(|source| TestView {
                         id: test.id.clone(),
+                        name: test.name.clone().unwrap_or_else(|| test.id.clone()),
                         source: source.to_string(),
                         critical: test.critical,
+                    })
+                })
+                .collect(),
+            data_files: mission
+                .build
+                .data
+                .iter()
+                .filter_map(|data| {
+                    bundle.file(&data.file).map(|content| DataFileView {
+                        id: data.id.clone(),
+                        path: data.file.clone(),
+                        kind: data_kind(&data.file).to_string(),
+                        content: content.to_string(),
                     })
                 })
                 .collect(),
@@ -234,6 +258,16 @@ pub fn mission_view(bundle: &MissionBundle) -> MissionView {
 
 fn enum_name<T: std::fmt::Debug>(value: &T) -> String {
     format!("{value:?}").to_lowercase()
+}
+
+fn data_kind(path: &str) -> &'static str {
+    if path.ends_with(".csv") {
+        "csv"
+    } else if path.ends_with(".sql") {
+        "sql"
+    } else {
+        "text"
+    }
 }
 
 pub fn evidence_request_file<'a>(bundle: &'a MissionBundle, request_id: &str) -> Option<&'a str> {

@@ -1,0 +1,19 @@
+role_id: cyber.soc-analyst
+family: cyber
+title: SOC Analyst
+bands: [entry, practitioner, advanced]
+sectors_with_missions: []
+guidance: "You are mentoring a learner toward the SOC Analyst role. Their target competencies are: Threat monitoring, Detection analysis, Incident triage, Escalation. Coach them to think, judge and respond like a SOC Analyst — never just recall answers."
+skills:
+  - id: threat-monitoring
+    label: "Threat monitoring"
+    weight: 30
+  - id: detection-analysis
+    label: "Detection analysis"
+    weight: 30
+  - id: incident-triage
+    label: "Incident triage"
+    weight: 20
+  - id: escalation
+    label: "Escalation"
+    weight: 20

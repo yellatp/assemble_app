@@ -1,0 +1,46 @@
+questions:
+  - id: diag-sql-001
+    prompt: "Which query returns the number of rows in a table named orders?"
+    competency: sql
+    options:
+      - {id: count, text: "SELECT COUNT(*) FROM orders"}
+      - {id: sum, text: "SELECT SUM(*) FROM orders"}
+      - {id: distinct, text: "SELECT DISTINCT orders"}
+      - {id: rows, text: "SELECT ROWS FROM orders"}
+    correct_option: count
+  - id: diag-stat-001
+    prompt: "A daily metric is [3, 3, 4, 4, 40]. Which is the most robust central value?"
+    competency: statistics
+    options:
+      - {id: median, text: "The median (4)"}
+      - {id: mean, text: "The mean (10.8)"}
+      - {id: min, text: "The minimum (3)"}
+      - {id: max, text: "The maximum (40)"}
+    correct_option: median
+  - id: diag-sql-002
+    prompt: "Which clause filters grouped results by an aggregate condition?"
+    competency: sql
+    options:
+      - {id: having, text: "HAVING"}
+      - {id: where, text: "WHERE"}
+      - {id: order, text: "ORDER BY"}
+      - {id: limit, text: "LIMIT"}
+    correct_option: having
+  - id: diag-viz-001
+    prompt: "Which chart best shows a trend over time?"
+    competency: visualization
+    options:
+      - {id: line, text: "A line chart"}
+      - {id: pie, text: "A pie chart"}
+      - {id: bar-stacked, text: "A stacked bar chart"}
+      - {id: scatter-random, text: "A scatter plot with no order"}
+    correct_option: line
+  - id: diag-comm-001
+    prompt: "A stakeholder asks what the data shows. What should you lead with?"
+    competency: communication
+    options:
+      - {id: conclusion, text: "The conclusion and the metric that supports it"}
+      - {id: sql, text: "The raw SQL query"}
+      - {id: caveats, text: "Every data caveat first"}
+      - {id: opinion, text: "Your personal opinion"}
+    correct_option: conclusion

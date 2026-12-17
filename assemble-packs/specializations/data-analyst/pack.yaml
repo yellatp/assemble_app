@@ -1,0 +1,13 @@
+id: analytics.data-analyst
+display_name: Data Analyst
+specialization: analytics.data-analyst
+type: specialization
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+competencies:
+  - {id: sql, core: true}
+  - {id: statistics, core: true}
+  - {id: visualization, core: true}
+  - {id: communication, core: true}
+diagnostic: diagnostic.yaml

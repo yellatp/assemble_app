@@ -1,0 +1,6 @@
+claim_id,policyholder_id,days_to_process,approved
+C-1001,P-201,3,true
+C-1002,P-202,7,true
+C-1003,P-203,2,false
+C-1004,P-204,14,true
+C-1005,P-205,5,true

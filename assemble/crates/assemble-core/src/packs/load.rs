@@ -345,7 +345,7 @@ pub fn load_starter_pack(root: impl AsRef<Path>) -> Result<MissionBundle> {
 
     let mission_file = discover_mission_file(root)?;
     let mission = load_mission_document(&mission_file)?;
-    build_bundle(&mission_file, &mission, None, None)
+    build_bundle(&mission_file, &mission, None, None, None)
 }
 
 pub fn load_content_packs(root: impl AsRef<Path>) -> Result<Vec<MissionBundle>> {
@@ -392,11 +392,16 @@ pub fn load_content_packs(root: impl AsRef<Path>) -> Result<Vec<MissionBundle>> 
                 {
                     continue;
                 }
+                let scenario = mission
+                    .sector_scenarios
+                    .iter()
+                    .find(|scenario| scenario.sector_id == sector.id);
                 let bundle = build_bundle(
                     &mission_file,
                     &mission,
                     Some(sector.id.clone()),
                     Some(&sector.vocabulary),
+                    scenario,
                 )?;
                 let key = bundle.key();
                 if !seen.insert(key) {
@@ -419,7 +424,7 @@ pub fn load_content_packs(root: impl AsRef<Path>) -> Result<Vec<MissionBundle>> 
             }
             let sector_packs = bridge_sector_packs(&mission, &sectors)?;
             let vocabulary = merged_sector_vocabulary(&sector_packs);
-            let bundle = build_bundle(&mission_file, &mission, None, Some(&vocabulary))?;
+            let bundle = build_bundle(&mission_file, &mission, None, Some(&vocabulary), None)?;
             if bundle.pack.r#type != PackType::Bridge || bundle.pack.id != pack.id {
                 return Err(Error::Pack(format!(
                     "bridge mission {} does not belong to pack {}",
@@ -510,16 +515,39 @@ fn load_mission_document(path: &Path) -> Result<MissionDocument> {
     Ok(mission)
 }
 
+fn merged_vocabulary(
+    vocabulary: Option<&BTreeMap<String, String>>,
+    scenario: Option<&SectorScenario>,
+) -> Option<BTreeMap<String, String>> {
+    match (vocabulary, scenario) {
+        (Some(v), Some(s)) if !s.terminology.is_empty() => {
+            let mut merged = v.clone();
+            merged.extend(s.terminology.clone());
+            Some(merged)
+        }
+        (Some(v), _) => Some(v.clone()),
+        (None, Some(s)) if !s.terminology.is_empty() => Some(s.terminology.clone()),
+        _ => None,
+    }
+}
+
 fn build_bundle(
     mission_file: &Path,
     template: &MissionDocument,
     sector_id: Option<String>,
     vocabulary: Option<&BTreeMap<String, String>>,
+    scenario: Option<&SectorScenario>,
 ) -> Result<MissionBundle> {
-    let mission = match vocabulary {
+    let combined = merged_vocabulary(vocabulary, scenario);
+    let mut mission = match combined.as_ref() {
         Some(vocabulary) => render_mission(template, vocabulary)?,
         None => template.clone(),
     };
+    if let Some(scenario) = scenario {
+        if let Some(brief) = &scenario.brief {
+            mission.brief = brief.clone();
+        }
+    }
     validate_mission(&mission)?;
     let mission_root = mission_file
         .parent()
@@ -541,7 +569,7 @@ fn build_bundle(
     if let Some(solution) = &mission.build.solution {
         collect_files_optional(mission_root, solution, &mut files)?;
     }
-    if let Some(vocabulary) = vocabulary {
+    if let Some(vocabulary) = combined.as_ref() {
         for content in files.values_mut() {
             render_string(content, vocabulary)?;
             ensure_no_placeholders(content)?;

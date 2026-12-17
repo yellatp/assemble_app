@@ -1,0 +1,17 @@
+id: insurance
+display_name: Insurance
+neutral: false
+sector: insurance
+type: sector
+version: 1.0.0
+min_app_version: 0.1.0
+dependencies: {}
+provides: [non_repeatable_write, audit_trail, sensitive_records]
+vocabulary:
+  entity.write: claim
+  entity.write_plural: claims
+  entity.actor: policyholder
+datasets: [data/claims.csv]
+constraints:
+  - Every claim is traceable to a policyholder
+review: {status: draft, expert: null, date: null}

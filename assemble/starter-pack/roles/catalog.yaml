@@ -10,7 +10,7 @@ families:
     available: true
   - id: data-science
     title: Assemble Data Science
-    available: false
+    available: true
   - id: data-engineering
     title: Assemble Data Engineering
     available: true
@@ -121,7 +121,7 @@ specializations:
   - id: data-science.data-scientist
     family_id: data-science
     title: Data Scientist
-    available: false
+    available: true
     role_file: data-science-data-scientist.yaml
   - id: data-science.applied-scientist
     family_id: data-science
@@ -158,6 +158,11 @@ specializations:
     title: Security Engineer
     available: true
     role_file: cyber-security-engineer.yaml
+  - id: cyber.soc-analyst
+    family_id: cyber
+    title: SOC Analyst
+    available: true
+    role_file: cyber-soc-analyst.yaml
   - id: cyber.appsec-engineer
     family_id: cyber
     title: Application Security Engineer
@@ -196,7 +201,7 @@ specializations:
   - id: gtm.gtm-analyst
     family_id: gtm
     title: GTM Analyst
-    available: false
+    available: true
     role_file: gtm-gtm-analyst.yaml
   - id: gtm.gtm-strategist
     family_id: gtm

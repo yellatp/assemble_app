@@ -57,7 +57,7 @@ fn role_catalog_loads_only_available_path_metadata() {
     let catalog = roles();
     let view = catalog.view();
     assert_eq!(view.families.len(), 16);
-    assert_eq!(view.specializations.len(), 31);
+    assert_eq!(view.specializations.len(), 32);
     assert_eq!(view.sectors.len(), 33);
     let role = catalog.specialization("sde.backend").expect("backend role");
     assert!(role.view.available);
@@ -586,4 +586,32 @@ fn role_catalog_rejects_skill_weights_that_do_not_total_100() {
         "unexpected error: {error}"
     );
     fs::remove_dir_all(&root).expect("cleanup");
+}
+
+#[test]
+fn wipe_learner_data_clears_profile_targets_and_settings() {
+    let db = temp_db();
+    let storage = Storage::open(&db).expect("storage");
+    let profile = storage
+        .save_profile(&normalize_profile(profile_input()).expect("normalized"))
+        .expect("saved profile");
+    storage
+        .add_target_for_profile(&profile.id, &target_input())
+        .expect("target");
+    storage
+        .set_app_setting("ai.provider", "openai")
+        .expect("setting");
+
+    storage.wipe_learner_data().expect("wipe");
+
+    assert!(storage.get_profile().expect("profile").is_none());
+    assert!(storage.list_targets().expect("targets").is_empty());
+    assert!(
+        storage
+            .get_app_setting("ai.provider")
+            .expect("setting")
+            .is_none()
+    );
+    drop(storage);
+    fs::remove_file(&db).expect("cleanup");
 }

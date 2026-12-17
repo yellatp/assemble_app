@@ -1,0 +1,72 @@
+id: analytics.data-analyst.revenue-trends
+version: 1.0.0
+kind: standard
+simulation_type: analyze
+experience_band: entry
+sequence: 1
+requires_sectors: []
+specialization: analytics.data-analyst
+requires_capabilities: []
+competencies: [sql, statistics]
+title: "Operational performance trends"
+brief: brief.md
+reference_answer: reference.md
+hints: hints.md
+evidence: [src/service.py]
+evidence_on_request: []
+sector_scenarios:
+  - sector_id: banking
+    brief: brief.banking.md
+    terminology: {entity: "transaction", metric: "failure rate"}
+    kpis: ["transaction failure rate", "reconciliation breaks"]
+    constraints: ["double-entry reconciliation", "audit trail required"]
+  - sector_id: healthcare
+    brief: brief.healthcare.md
+    terminology: {entity: "appointment", metric: "no-show rate"}
+    kpis: ["no-show rate", "median wait time"]
+    constraints: ["synthetic patients only", "no PHI"]
+  - sector_id: insurance
+    brief: brief.insurance.md
+    terminology: {entity: "claim", metric: "processing time"}
+    kpis: ["claim approval rate", "median processing days"]
+    constraints: ["underwriting rules apply"]
+level_config:
+  entry: {hints: 3, guidance: high, ambiguity: low}
+  practitioner: {hints: 2, guidance: medium, ambiguity: medium}
+  advanced: {hints: 1, guidance: low, ambiguity: high}
+investigate:
+  required_citations: 1
+  max_citations: 1
+  accepted_citations: ["src/service.py:1"]
+  root_causes:
+    - {id: outlier-skew, text: "A few extreme values are skewing the mean", correct: true}
+    - {id: wrong-metric, text: "The median was computed instead of the mean", correct: false}
+    - {id: data-missing, text: "Records are missing from the dataset", correct: false}
+decide:
+  reason_required: true
+  options:
+    - {id: median, points: 100, text: "Report the median as the central tendency (robust to outliers)"}
+    - {id: mean, points: 60, text: "Report the mean (sensitive to outliers)"}
+    - {id: mode, points: 20, text: "Report the most common value"}
+    - {id: guess, points: 0, text: "Report the first value"}
+build:
+  runtime: python
+  starter: src/
+  solution: solution/
+  time_limit_seconds: 10
+  tests:
+    - {id: summary-stats, file: tests/test_summary.py, critical: true}
+defend:
+  questions:
+    - Why is the median more robust than the mean for skewed data?
+  checklist:
+    - Explains that the median ignores the magnitude of extreme values
+reflect:
+  report_prompt: In three sentences, explain what the metric reveals and one caveat of the chosen statistic.
+  checklist:
+    - States the chosen statistic
+    - States one caveat
+scoring:
+  thinking: {citations: 20, root_cause: 80}
+  judgment: {decision: 50, defense_checklist: 25, report_checklist: 25}
+  practical: {tests: 100}

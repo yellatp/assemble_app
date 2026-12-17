@@ -213,3 +213,52 @@ fn find_bundle_or_none<'a>(
         .iter()
         .find(|bundle| bundle.mission.id == mission_id && bundle.sector_id.as_deref() == sector_id)
 }
+
+#[test]
+fn sector_scenarios_override_brief_per_sector() {
+    let packs_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../assemble-packs");
+    if !packs_root.is_dir() {
+        return; // content repo not present in this checkout
+    }
+    let bundles = load_content_packs(&packs_root).expect("real content packs must load");
+    assert_eq!(
+        find_bundle(
+            &bundles,
+            "analytics.data-analyst.revenue-trends",
+            Some("banking")
+        )
+        .mission
+        .brief,
+        "brief.banking.md"
+    );
+    assert_eq!(
+        find_bundle(
+            &bundles,
+            "analytics.data-analyst.revenue-trends",
+            Some("healthcare")
+        )
+        .mission
+        .brief,
+        "brief.healthcare.md"
+    );
+    assert_eq!(
+        find_bundle(
+            &bundles,
+            "analytics.data-analyst.revenue-trends",
+            Some("insurance")
+        )
+        .mission
+        .brief,
+        "brief.insurance.md"
+    );
+    assert_eq!(
+        find_bundle(
+            &bundles,
+            "analytics.data-analyst.revenue-trends",
+            Some("general")
+        )
+        .mission
+        .brief,
+        "brief.md"
+    );
+}

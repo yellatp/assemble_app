@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadPyodide } from "pyodide";
 import { describe, expect, it } from "vitest";
 import {
+  MAX_CHECK_OUTPUT,
   buildPythonProjectSource,
   parsePythonProjectResult,
   type PythonProjectDataFile,
@@ -76,5 +77,18 @@ def summarize():
     const results = parsePythonProjectResult(String(raw)).results;
     expect(results).toHaveLength(1);
     expect(results[0].passed).toBe(true);
+  }, 120_000);
+
+  it("caps oversized failure output", async () => {
+    const pyodide = await loadPyodide();
+    const service = "def run():" + "\n    pass\n";
+    const test: PythonProjectTest = {
+      id: "boom",
+      source: "def run():\n    raise ValueError('x' * 10000)\n",
+    };
+    const raw = await pyodide.runPythonAsync(buildPythonProjectSource({ service }, [test]));
+    const results = parsePythonProjectResult(String(raw)).results;
+    expect(results[0].passed).toBe(false);
+    expect(results[0].output.length).toBeLessThanOrEqual(MAX_CHECK_OUTPUT);
   }, 120_000);
 });

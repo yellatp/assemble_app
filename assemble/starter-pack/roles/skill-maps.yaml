@@ -8,14 +8,17 @@ skill_maps:
         label: SQL
         sub_skills:
           - id: da.sql.select
+            follow_up: "Can you write a SELECT that filters two conditions with WHERE?"
             label: Select and filter rows
             objective: "Can select columns, order and filter rows with SELECT / WHERE / ORDER BY / LIMIT."
             prerequisites: []
           - id: da.sql.aggregate
+            follow_up: "Can you add GROUP BY and a HAVING filter to a COUNT query?"
             label: Aggregate with GROUP BY
             objective: "Can summarize with COUNT / AVG / SUM and GROUP BY / HAVING."
             prerequisites: [da.sql.select]
           - id: da.sql.join
+            follow_up: "Can you write the join that would duplicate rows, then the one that avoids it?"
             label: Join tables
             objective: "Can find the join that duplicates rows."
             prerequisites: [da.sql.select, da.sql.aggregate]
@@ -23,14 +26,17 @@ skill_maps:
         label: Visualization
         sub_skills:
           - id: da.viz.choose
+            follow_up: "For a distribution, which chart would you choose and why?"
             label: Choose a chart
             objective: "Can pick the chart type that matches the data's shape."
             prerequisites: []
           - id: da.viz.label
+            follow_up: "What three labels would you add to a chart before sharing it?"
             label: Label a chart
             objective: "Can label axes, units and a title so a chart stands alone."
             prerequisites: [da.viz.choose]
           - id: da.viz.highlight
+            follow_up: "How would you make the trend stand out without a misleading axis?"
             label: Highlight the message
             objective: "Can emphasize the trend or comparison the audience needs."
             prerequisites: [da.viz.label]
@@ -38,18 +44,22 @@ skill_maps:
         label: Statistics
         sub_skills:
           - id: da.stats.center
+            follow_up: "When would you report the median instead of the mean?"
             label: Center of a distribution
             objective: "Can report mean and median and say when each misleads."
             prerequisites: []
           - id: da.stats.spread
+            follow_up: "What does a small range versus a large variance tell you?"
             label: Spread of a distribution
             objective: "Can report variance and range and say why spread matters."
             prerequisites: [da.stats.center]
           - id: da.stats.outliers
+            follow_up: "How would you detect an outlier before it skews the mean?"
             label: Outliers
             objective: "Can spot outliers and explain their effect on the mean."
             prerequisites: [da.stats.center]
           - id: da.stats.compare
+            follow_up: "How would you compare two months without the mix confounding the result?"
             label: Compare groups
             objective: "Can compare two groups with a simple summary."
             prerequisites: [da.stats.center, da.stats.spread]
@@ -57,14 +67,17 @@ skill_maps:
         label: Communication
         sub_skills:
           - id: da.comm.lead
+            follow_up: "Rewrite your last finding as conclusion-first."
             label: Lead with the conclusion
             objective: "Can lead with the conclusion and the metric that supports it."
             prerequisites: []
           - id: da.comm.caveat
+            follow_up: "What caveat would change how your number should be read?"
             label: State the caveat
             objective: "Can state the caveat that changes how to read the number."
             prerequisites: [da.comm.lead]
           - id: da.comm.recommend
+            follow_up: "What decision would you recommend from your result?"
             label: Recommend an action
             objective: "Can turn a result into a stakeholder decision."
             prerequisites: [da.comm.lead, da.comm.caveat]
@@ -74,18 +87,22 @@ skill_maps:
         label: Statistical modeling
         sub_skills:
           - id: ds.stat.summarize
+            follow_up: "Compute count, mean and variance for a different sample."
             label: Summarize a distribution
             objective: "Can summarize a distribution with count, mean and variance."
             prerequisites: []
           - id: ds.stat.distributions
+            follow_up: "Describe the shape of a skewed distribution in one sentence."
             label: Describe distributions
             objective: "Can describe a distribution's shape and parameters."
             prerequisites: [ds.stat.summarize]
           - id: ds.stat.hypothesis
+            follow_up: "State a null hypothesis for an A/B test."
             label: Hypothesis testing
             objective: "Can state a null hypothesis and interpret a p-value."
             prerequisites: [ds.stat.distributions]
           - id: ds.stat.regression
+            follow_up: "Interpret the slope of a fitted line in business terms."
             label: Simple regression
             objective: "Can fit and interpret a simple regression."
             prerequisites: [ds.stat.summarize, ds.stat.distributions]
@@ -93,18 +110,22 @@ skill_maps:
         label: Machine learning
         sub_skills:
           - id: ds.ml.split
+            follow_up: "Why must the test set stay untouched until the end?"
             label: Split data
             objective: "Can split data into training and holdout sets."
             prerequisites: []
           - id: ds.ml.fit
+            follow_up: "Fit the simplest model you can and state its one assumption."
             label: Fit and predict
             objective: "Can fit a model and produce predictions."
             prerequisites: [ds.ml.split]
           - id: ds.ml.evaluate
+            follow_up: "Choose a metric for an imbalanced problem and justify it."
             label: Evaluate a model
             objective: "Can choose and compute an evaluation metric."
             prerequisites: [ds.ml.fit]
           - id: ds.ml.overfitting
+            follow_up: "How would you tell that a model overfits, and what would you change?"
             label: Detect overfitting
             objective: "Can detect and explain overfitting."
             prerequisites: [ds.ml.split, ds.ml.evaluate]
@@ -112,14 +133,17 @@ skill_maps:
         label: Experimentation
         sub_skills:
           - id: ds.exp.design
+            follow_up: "Design a two-group experiment with a control."
             label: Design an experiment
             objective: "Can design a comparison with a control and a treatment."
             prerequisites: []
           - id: ds.exp.metric
+            follow_up: "Pick the primary metric before running — and the one you would reject."
             label: Choose the primary metric
             objective: "Can choose a primary metric before the experiment runs."
             prerequisites: [ds.exp.design]
           - id: ds.exp.interpret
+            follow_up: "State the uncertainty in a result in one sentence."
             label: Interpret a result
             objective: "Can read a result and state its uncertainty."
             prerequisites: [ds.exp.design, ds.exp.metric]
@@ -127,14 +151,17 @@ skill_maps:
         label: Communication
         sub_skills:
           - id: ds.comm.story
+            follow_up: "Explain a result as conclusion plus evidence in two sentences."
             label: Tell the result
             objective: "Can explain a result as conclusion + evidence."
             prerequisites: []
           - id: ds.comm.uncertainty
+            follow_up: "Name the one uncertainty that matters most to your audience."
             label: State the uncertainty
             objective: "Can state the uncertainty that matters."
             prerequisites: [ds.comm.story]
           - id: ds.comm.recommend
+            follow_up: "Turn a result into a recommendation."
             label: Recommend an action
             objective: "Can turn a result into a recommendation."
             prerequisites: [ds.comm.story, ds.comm.uncertainty]
@@ -144,18 +171,22 @@ skill_maps:
         label: Model building
         sub_skills:
           - id: mle.model.constant
+            follow_up: "Fit a constant model to a new list by hand."
             label: Fit a constant model
             objective: "Can fit a single-value model (the mean) to data."
             prerequisites: []
           - id: mle.model.loss
+            follow_up: "Which loss would you pick for outliers and why?"
             label: Choose a loss function
             objective: "Can choose a loss function and state what it penalizes."
             prerequisites: [mle.model.constant]
           - id: mle.model.linear
+            follow_up: "Interpret slope and intercept for a new dataset."
             label: Fit a linear model
             objective: "Can fit a line by least squares and interpret slope and intercept."
             prerequisites: [mle.model.constant, mle.model.loss]
           - id: mle.model.gradient-descent
+            follow_up: "What happens if you double the learning rate?"
             label: Fit with gradient descent
             objective: "Can fit parameters by gradient descent with a learning rate."
             prerequisites: [mle.model.linear, mle.model.loss]
@@ -163,14 +194,17 @@ skill_maps:
         label: Evaluation
         sub_skills:
           - id: mle.eval.metric
+            follow_up: "Compute MSE for a new set of predictions."
             label: Compute an error metric
             objective: "Can compute an error metric (MSE/MAE) and say what it measures."
             prerequisites: []
           - id: mle.eval.baseline
+            follow_up: "What baseline would you compare a churn model against?"
             label: Compare to a baseline
             objective: "Can compare a model to a simple baseline."
             prerequisites: [mle.eval.metric]
           - id: mle.eval.holdout
+            follow_up: "Why evaluate on data the model never saw?"
             label: Evaluate on holdout data
             objective: "Can evaluate on data the model never saw."
             prerequisites: [mle.eval.baseline]
@@ -178,14 +212,17 @@ skill_maps:
         label: Data
         sub_skills:
           - id: mle.data.split
+            follow_up: "Split a dataset 70/30 without leaking the target."
             label: Split data
             objective: "Can split data into training and evaluation sets."
             prerequisites: []
           - id: mle.data.scale
+            follow_up: "Why scale features, and when is it unnecessary?"
             label: Scale features
             objective: "Can normalize features to a common scale."
             prerequisites: [mle.data.split]
           - id: mle.data.leakage
+            follow_up: "Name one way the target can leak into the features."
             label: Detect leakage
             objective: "Can detect evaluation data leaking into training."
             prerequisites: [mle.data.split]
@@ -193,14 +230,17 @@ skill_maps:
         label: Deployment
         sub_skills:
           - id: mle.deploy.serialize
+            follow_up: "Save and reload a model so it gives identical predictions."
             label: Save a model
             objective: "Can save and reload a trained model."
             prerequisites: []
           - id: mle.deploy.predict
+            follow_up: "What should predict validate before scoring?"
             label: Expose a predict function
             objective: "Can expose a model behind a predict function."
             prerequisites: [mle.deploy.serialize]
           - id: mle.deploy.version
+            follow_up: "What would you tag alongside a model version?"
             label: Version a model
             objective: "Can tag a model version and its training data."
             prerequisites: [mle.deploy.serialize, mle.deploy.predict]

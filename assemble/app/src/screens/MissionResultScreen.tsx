@@ -5,6 +5,7 @@ type MissionResultScreenProps = {
   checks: CheckResult[];
   tests: TestView[];
   onReviewWork: () => void;
+  onRetry: () => void;
 };
 
 export function MissionResultScreen({
@@ -12,6 +13,7 @@ export function MissionResultScreen({
   checks,
   tests,
   onReviewWork,
+  onRetry,
 }: MissionResultScreenProps) {
   const failedChecks = checks.filter((check) => !check.passed);
 
@@ -57,9 +59,14 @@ export function MissionResultScreen({
           <p>No failed checks.</p>
         )}
       </section>
-      <button id="mission-review-work" onClick={onReviewWork} type="button">
-        Review work
-      </button>
+      <div className="screen-actions">
+        <button id="mission-review-work" onClick={onReviewWork} type="button">
+          Review work
+        </button>
+        <button id="mission-retry" onClick={onRetry} type="button">
+          Retry mission
+        </button>
+      </div>
     </section>
   );
 }

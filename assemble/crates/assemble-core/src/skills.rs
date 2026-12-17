@@ -14,6 +14,8 @@ struct SubSkillDocument {
     label: String,
     #[serde(default)]
     prerequisites: Vec<String>,
+    #[serde(default)]
+    follow_up: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -42,6 +44,7 @@ pub struct SubSkill {
     pub id: String,
     pub label: String,
     pub prerequisites: Vec<String>,
+    pub follow_up: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -64,6 +67,7 @@ pub struct SubSkillStatusView {
     pub id: String,
     pub label: String,
     pub status: SkillStatus,
+    pub follow_up: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -88,6 +92,7 @@ pub fn load_skill_maps(dir: &Path) -> Result<BTreeMap<String, SkillMap>> {
                     id: sub.id,
                     label: sub.label,
                     prerequisites: sub.prerequisites,
+                    follow_up: sub.follow_up,
                 });
             }
         }
@@ -170,6 +175,7 @@ pub fn compute_progress(skill_map: &SkillMap, attempts: &[AttemptSkill]) -> Skil
                     .get(&skill.id)
                     .cloned()
                     .unwrap_or(SkillStatus::NotStarted),
+                follow_up: skill.follow_up.clone(),
             })
             .collect(),
         recommended_mission_id: mission.map(|attempt| attempt.mission_id.clone()),
@@ -199,11 +205,13 @@ mod tests {
                     id: "da.sql.select".to_string(),
                     label: "Select".to_string(),
                     prerequisites: vec![],
+                    follow_up: None,
                 },
                 SubSkill {
                     id: "da.sql.aggregate".to_string(),
                     label: "Aggregate".to_string(),
                     prerequisites: vec!["da.sql.select".to_string()],
+                    follow_up: None,
                 },
                 SubSkill {
                     id: "da.sql.join".to_string(),
@@ -212,6 +220,7 @@ mod tests {
                         "da.sql.select".to_string(),
                         "da.sql.aggregate".to_string(),
                     ],
+                    follow_up: None,
                 },
             ],
         }
@@ -265,5 +274,55 @@ mod tests {
         );
         // join is now learnable (select + aggregate demonstrated) and m3 teaches it.
         assert_eq!(view.recommended_mission_id.as_deref(), Some("m3"));
+    }
+
+    #[test]
+    fn skips_a_skill_whose_prerequisite_is_taught_in_a_later_mission() {
+        let view = compute_progress(
+            &map(),
+            &[
+                attempt("m1", &["da.sql.select"], 0, true),
+                // m2 teaches join but aggregate is not demonstrated yet.
+                attempt("m2", &["da.sql.aggregate", "da.sql.join"], 0, false),
+            ],
+        );
+        // aggregate is the weakest learnable skill, not join (whose prereq aggregate
+        // is not yet demonstrated).
+        assert_eq!(view.recommended_mission_id.as_deref(), None);
+        let aggregate = view
+            .skills
+            .iter()
+            .find(|skill| skill.id == "da.sql.aggregate")
+            .unwrap();
+        assert_eq!(aggregate.status, SkillStatus::Practised);
+    }
+
+    #[test]
+    fn does_not_recommend_a_mission_teaching_a_skill_before_its_prerequisite() {
+        let view = compute_progress(
+            &map(),
+            &[
+                attempt("m1", &["da.sql.select"], 0, true),
+                // join taught while aggregate is not demonstrated.
+                attempt("m2", &["da.sql.join"], 0, false),
+            ],
+        );
+        assert_eq!(view.recommended_mission_id.as_deref(), None);
+    }
+
+    #[test]
+    fn carries_follow_up_prompt_to_the_view() {
+        let mut map = map();
+        map.sub_skills[0].follow_up = Some("Can you filter with two conditions?".to_string());
+        let view = compute_progress(&map, &[attempt("m1", &["da.sql.select"], 0, true)]);
+        let select = view
+            .skills
+            .iter()
+            .find(|skill| skill.id == "da.sql.select")
+            .unwrap();
+        assert_eq!(
+            select.follow_up.as_deref(),
+            Some("Can you filter with two conditions?")
+        );
     }
 }

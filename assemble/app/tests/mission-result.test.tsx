@@ -25,6 +25,7 @@ describe("MissionResultScreen", () => {
         ],
         tests,
         onReviewWork: () => undefined,
+        onRetry: () => undefined,
       }),
     );
 
@@ -47,6 +48,7 @@ describe("MissionResultScreen", () => {
         checks: [{ test_id: "retry-single-write", passed: false, output: "duplicate write" }],
         tests,
         onReviewWork: () => undefined,
+        onRetry: () => undefined,
       }),
     );
 

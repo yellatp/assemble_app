@@ -542,7 +542,12 @@ export type SkillStatus = "not_started" | "practised" | "demonstrated";
 
 export type SkillProgressView = {
   specializationId: string;
-  skills: Array<{ id: string; label: string; status: SkillStatus }>;
+  skills: Array<{
+    id: string;
+    label: string;
+    status: SkillStatus;
+    followUp: string | null;
+  }>;
   recommendedMissionId: string | null;
   recommendedMissionTitle: string | null;
 };

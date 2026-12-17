@@ -124,12 +124,14 @@ function isolationWorker(): Worker {
   return new Worker(new URL("./workers/isolation.worker.ts", import.meta.url), { type: "module" });
 }
 
+const MAX_RAW_OUTPUT = 64_000;
+
 export function runPython(source: string, options: RunnerOptions = {}): Promise<string> {
   return request<string>(
     pythonWorker,
     { type: "run", assetBase: options.assetBase ?? defaultAssetBase(), source },
     options.timeoutMs ?? 120_000,
-  );
+  ).then((raw) => (raw.length > MAX_RAW_OUTPUT ? raw.slice(0, MAX_RAW_OUTPUT) : raw));
 }
 
 export function runPythonProject(

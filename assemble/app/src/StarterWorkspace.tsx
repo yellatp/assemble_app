@@ -151,6 +151,7 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
     preview: { role: string; content: string }[];
   }>({ tried: "", response: "", busy: false, preview: [] });
   const [resultVisible, setResultVisible] = useState(false);
+  const [reloadToken, setReloadToken] = useState(0);
   const hydrated = useRef(false);
   const saveSequence = useRef(0);
 
@@ -238,7 +239,7 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
     return () => {
       mounted = false;
     };
-  }, [missionKey]);
+  }, [missionKey, reloadToken]);
 
   const persistDraft = useCallback(
     async (step = activeStep) => {
@@ -290,6 +291,11 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
     } catch (reason) {
       setStatus(`Could not start mission: ${String(reason)}`);
     }
+  };
+
+  const onRetry = () => {
+    setResultVisible(false);
+    setReloadToken((value) => value + 1);
   };
 
   const onRequestEvidence = async (id: string) => {
@@ -413,6 +419,7 @@ export function MissionWorkspace({ missionKey }: MissionWorkspaceProps) {
     return (
       <MissionResultScreen
         checks={progress.checks}
+        onRetry={onRetry}
         onReviewWork={() => {
           setResultVisible(false);
           setActiveStep("build");

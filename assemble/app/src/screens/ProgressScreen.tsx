@@ -169,6 +169,9 @@ export function ProgressScreen() {
                 <li className={`skill-row ${skill.status}`} key={skill.id}>
                   <span>{skill.label}</span>
                   <span className="skill-status">{SKILL_STATUS_LABELS[skill.status]}</span>
+                  {skill.status === "demonstrated" && skill.followUp ? (
+                    <span className="skill-follow-up">{skill.followUp}</span>
+                  ) : null}
                 </li>
               ))}
             </ul>

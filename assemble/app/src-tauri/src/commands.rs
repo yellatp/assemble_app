@@ -189,6 +189,12 @@ pub fn get_skill_progress(
 ) -> std::result::Result<Vec<SkillProgressView>, String> {
     let storage = state.storage.lock().map_err(storage_lock_error)?;
     let profile_id = storage.ensure_profile("Local Learner").map_err(to_string)?;
+    let active_spec = storage
+        .list_targets()
+        .map_err(to_string)?
+        .into_iter()
+        .find(|target| target.active && target.archived_at.is_none())
+        .map(|target| target.specialization_id);
     let attempts = storage
         .attempts_for_profile(&profile_id)
         .map_err(to_string)?;
@@ -223,6 +229,11 @@ pub fn get_skill_progress(
     let views = state
         .skill_maps
         .iter()
+        .filter(|(spec, _)| {
+            active_spec
+                .as_deref()
+                .map_or(true, |active| active == *spec)
+        })
         .map(|(spec, map)| {
             let relevant = attempts_by_spec.get(spec).cloned().unwrap_or_default();
             skills::compute_progress(map, &relevant)

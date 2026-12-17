@@ -15,6 +15,10 @@ export type PythonProjectCheck = {
   output: string;
 };
 
+// Bound the failure message a learner can surface through a test, so a run that
+// raises an enormous exception cannot produce an enormous result blob.
+export const MAX_CHECK_OUTPUT = 2000;
+
 export type PythonProjectResult = {
   results: PythonProjectCheck[];
 };
@@ -77,7 +81,7 @@ for __assemble_test in __assemble_project["tests"]:
         __assemble_scope["run"]()
         __assemble_results.append({"id": __assemble_test_id, "passed": True, "output": "passed"})
     except BaseException as __assemble_error:
-        __assemble_results.append({"id": __assemble_test_id, "passed": False, "output": str(__assemble_error)})
+        __assemble_results.append({"id": __assemble_test_id, "passed": False, "output": str(__assemble_error)[:2000]})
 
 json.dumps({"results": __assemble_results})`;
 }

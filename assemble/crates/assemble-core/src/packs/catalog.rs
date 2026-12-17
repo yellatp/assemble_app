@@ -4,7 +4,11 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-pub const CATALOG_VERSION: u64 = 1;
+/// The catalog version is a monotonic delivery counter: each publish increments it
+/// and the app rejects a catalog older than the last one it accepted. It is not a
+/// format/schema version (that is enforced by `serde(deny_unknown_fields)` + the
+/// JSON schema), so any value >= 1 is valid here.
+pub const MIN_CATALOG_VERSION: u64 = 1;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -80,9 +84,9 @@ pub struct SignedCatalog {
 impl Catalog {
     pub fn parse(bytes: &[u8]) -> Result<Self> {
         let catalog: Self = serde_json::from_slice(bytes)?;
-        if catalog.catalog_version != CATALOG_VERSION {
+        if catalog.catalog_version < MIN_CATALOG_VERSION {
             return Err(Error::Pack(format!(
-                "unsupported catalog version: {}",
+                "catalog version must be at least {MIN_CATALOG_VERSION}, got {}",
                 catalog.catalog_version
             )));
         }

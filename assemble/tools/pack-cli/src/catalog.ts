@@ -267,7 +267,7 @@ export function buildCatalog(source: string, baseUrl: string): CatalogBuild {
 
   packs.sort(comparePacks);
   const path_families = readPathFamilies(root);
-  const catalog: Catalog = { catalog_version: 1, packs, path_families };
+  const catalog: Catalog = { catalog_version: readCatalogVersion(root), packs, path_families };
   const bytes = serializeCatalog(catalog);
   const errors = schemaErrors(validators.catalog, catalog, "catalog.json");
   if (errors.length > 0) throw new PackCliError(errors);
@@ -376,6 +376,24 @@ function relativePath(root: string, full: string): string {
     throw new PackCliError([diagnostic("UNSAFE_PATH", `Unsafe pack file path: ${rel || full}`)]);
   }
   return rel.split(sep).join("/");
+}
+
+function readCatalogVersion(root: string): number {
+  const file = join(root, "paths.yaml");
+  if (!existsSync(file)) return 1;
+  const { value, diagnostics } = readYamlFile(file);
+  if (diagnostics.length > 0) throw new PackCliError(diagnostics);
+  if (!value || typeof value !== "object" || Array.isArray(value)) return 1;
+  const raw = (value as Record<string, unknown>).catalog_version;
+  if (raw === undefined) return 1;
+  if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 1) {
+    throw new PackCliError([
+      diagnostic("CATALOG_INVALID", "paths.yaml catalog_version must be an integer >= 1", {
+        file,
+      }),
+    ]);
+  }
+  return raw;
 }
 
 function readPathFamilies(root: string): CatalogPathFamily[] {

@@ -267,7 +267,7 @@ export type CatalogPathFamily = {
 };
 
 export type Catalog = {
-  catalog_version: 1;
+  catalog_version: number;
   packs: CatalogPack[];
   path_families?: CatalogPathFamily[];
 };

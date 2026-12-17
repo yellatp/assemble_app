@@ -295,6 +295,7 @@ Packs live in a separate public `assemble-packs` repository. The newest release 
 
 - The catalog is signed with an Ed25519 key. The public key ships inside the app; the private key stays in CI secrets.
 - The app rejects a bad signature or a catalog version older than the one it already has.
+- `catalog_version` is a monotonic delivery counter (set in `assemble-packs/paths.yaml`, incremented per publish), not a SemVer. App, pack and catalog versioning rules live in `docs/VERSIONING.md`.
 - Unpacking rejects paths that escape the pack folder and archives over the size limit.
 - Offline import takes a bundle containing the catalog, signature and packs, with the same checks.
 - Unsigned local packs load only in developer builds.

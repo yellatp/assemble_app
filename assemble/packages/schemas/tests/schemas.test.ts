@@ -85,13 +85,13 @@ describe("schema documents", () => {
     const catalog = readSchema(SCHEMA_FILES.catalog) as {
       required: string[];
       properties: {
-        catalog_version: { const: number };
+        catalog_version: { minimum: number };
         packs: { items: { required: string[]; properties: Record<string, unknown> } };
       };
     };
     const pack = catalog.properties.packs.items;
     expect(catalog.required).toEqual(["catalog_version", "packs"]);
-    expect(catalog.properties.catalog_version.const).toBe(1);
+    expect(catalog.properties.catalog_version.minimum).toBe(1);
     expect(pack.required).toEqual([
       "id",
       "type",

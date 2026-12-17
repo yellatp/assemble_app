@@ -5,6 +5,9 @@ Content packs live in `assemble-packs/`. Phase 0 created no packs; Phase 5 autho
 ## Required fields
 
 Every pack has a `pack.yaml` with `id`, `type`, `version`, `min_app_version` and `dependencies`.
+`version` and `min_app_version` are SemVer (`X.Y.Z`); `version` changes whenever content changes and
+is never reused for different bytes. The catalog delivery counter lives in `assemble-packs/paths.yaml`
+(`catalog_version`). Full rules: `docs/VERSIONING.md`.
 
 MVP types and IDs:
 

@@ -34,3 +34,5 @@ jobs:
         run: node assemble/tools/check-links.mjs
       - name: Check text contrast
         run: node assemble/tools/check-contrast.mjs
+      - name: Check app version agreement
+        run: node assemble/tools/check-app-version.mjs

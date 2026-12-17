@@ -390,6 +390,28 @@ describe("pack-cli validate", () => {
 });
 
 describe("pack-cli catalog", () => {
+  it("reads the catalog version from paths.yaml", () => {
+    const root = makeTemp();
+    try {
+      writeYaml(join(root, "pack.yaml"), {
+        id: "fixture.pack",
+        type: "specialization",
+        version: "1.0.0",
+        min_app_version: "0.1.0",
+        dependencies: {},
+        specialization: "sde.backend",
+        competencies: [{ id: "data-integrity" }],
+        diagnostic: "diagnostic.yaml",
+      });
+      writeMissionFixture(root);
+      writeYaml(join(root, "paths.yaml"), { catalog_version: 3, path_families: [] });
+      const { catalog } = buildCatalog(root, "http://127.0.0.1:8765");
+      expect(catalog.catalog_version).toBe(3);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("omits solutions from published archives", () => {
     const root = makeTemp();
     try {

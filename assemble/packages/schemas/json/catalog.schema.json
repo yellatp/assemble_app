@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["catalog_version", "packs"],
   "properties": {
-    "catalog_version": { "type": "integer", "const": 1 },
+    "catalog_version": { "type": "integer", "minimum": 1 },
     "packs": {
       "type": "array",
       "items": {

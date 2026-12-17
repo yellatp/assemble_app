@@ -478,6 +478,51 @@ fn older_catalog_is_rejected() {
 }
 
 #[test]
+fn catalog_version_advances_and_rejects_older() {
+    let root = temp_root("catalog-version-advance");
+    let first = make_fixture(
+        &root,
+        1,
+        vec![simple_pack(
+            "root.pack",
+            "1.0.0",
+            PackType::Specialization,
+            &[],
+        )],
+    );
+    install_fixture(&first, &root, &["root.pack"], &[]).expect("version 1 installs");
+    assert_eq!(storage(&root).catalog_version().expect("stored"), Some(1));
+
+    let second = make_fixture(
+        &root,
+        2,
+        vec![simple_pack(
+            "root.pack",
+            "1.0.0",
+            PackType::Specialization,
+            &[],
+        )],
+    );
+    install_fixture(&second, &root, &["root.pack"], &[]).expect("version 2 installs");
+    assert_eq!(storage(&root).catalog_version().expect("stored"), Some(2));
+
+    let older = make_fixture(
+        &root,
+        1,
+        vec![simple_pack(
+            "root.pack",
+            "1.0.0",
+            PackType::Specialization,
+            &[],
+        )],
+    );
+    let error =
+        install_fixture(&older, &root, &["root.pack"], &[]).expect_err("version 1 is older");
+    assert!(error.to_string().contains("older than installed catalog"));
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
 fn update_defers_while_an_attempt_uses_the_old_version() {
     let root = temp_root("update-open-attempt");
     let first = make_fixture(&root, 1, vec![sector_spec(), mission_spec("1.2.0", &[])]);

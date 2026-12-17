@@ -276,6 +276,117 @@ describe("pack-cli validate", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("rejects wrong root causes without a why_wrong explanation", () => {
+    const root = makeTemp();
+    try {
+      writeMissionFixture(root, {
+        specialization: "analytics.data-analyst",
+        requires_capabilities: [],
+        skills: ["da.sql.select", "da.stats.center"],
+        investigate: {
+          required_citations: 1,
+          max_citations: 1,
+          accepted_citations: ["logs/api.log:1"],
+          root_causes: [
+            { id: "a", text: "A", correct: true },
+            { id: "b", text: "B", correct: false },
+          ],
+        },
+        decide: {
+          reason_required: true,
+          options: [
+            { id: "best", points: 100, text: "Best" },
+            { id: "worse", points: 0, text: "Worse", why_wrong: "worse ignores the data" },
+          ],
+        },
+      });
+      writeFileSync(
+        join(root, "missions", "m1", "hints.md"),
+        "# Hints\n\n## Hint 1\nA\n\n## Hint 2\nB\n\n## Hint 3\nC\n",
+        "utf8",
+      );
+      const diags = validatePath(root);
+      expect(
+        diags.some((d) => d.code === "SCHEMA_INVALID" && d.message.includes("why_wrong")),
+      ).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects citations that point at an unwritten stub", () => {
+    const root = makeTemp();
+    try {
+      writeMissionFixture(root, {
+        specialization: "analytics.data-analyst",
+        requires_capabilities: [],
+        skills: ["da.sql.select", "da.stats.center"],
+        evidence: ["src/service.py"],
+        investigate: {
+          required_citations: 1,
+          max_citations: 1,
+          accepted_citations: ["src/service.py:1"],
+          root_causes: [
+            { id: "a", text: "A", correct: true },
+            { id: "b", text: "B", correct: false, why_wrong: "B is not A" },
+          ],
+        },
+        decide: {
+          reason_required: true,
+          options: [
+            { id: "best", points: 100, text: "Best" },
+            { id: "worse", points: 0, text: "Worse", why_wrong: "worse ignores the data" },
+          ],
+        },
+      });
+      writeFileSync(
+        join(root, "missions", "m1", "src", "service.py"),
+        "raise NotImplementedError\n",
+        "utf8",
+      );
+      const diags = validatePath(root);
+      expect(diags.some((d) => d.message.includes("unwritten stub"))).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects hints that do not have three levels", () => {
+    const root = makeTemp();
+    try {
+      writeMissionFixture(root, {
+        specialization: "analytics.data-analyst",
+        requires_capabilities: [],
+        skills: ["da.sql.select", "da.stats.center"],
+        investigate: {
+          required_citations: 1,
+          max_citations: 1,
+          accepted_citations: ["logs/api.log:1"],
+          root_causes: [
+            { id: "a", text: "A", correct: true },
+            { id: "b", text: "B", correct: false, why_wrong: "B is not A" },
+          ],
+        },
+        decide: {
+          reason_required: true,
+          options: [
+            { id: "best", points: 100, text: "Best" },
+            { id: "worse", points: 0, text: "Worse", why_wrong: "worse ignores the data" },
+          ],
+        },
+      });
+      writeFileSync(
+        join(root, "missions", "m1", "hints.md"),
+        "# Hints\n\n## Hint 1\nonly one\n",
+        "utf8",
+      );
+      const diags = validatePath(root);
+      expect(diags.some((d) => d.message.includes("three levels"))).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("pack-cli catalog", () => {

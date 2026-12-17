@@ -13,23 +13,23 @@ title: "Fitting a line"
 brief: brief.md
 reference_answer: reference.md
 hints: hints.md
-evidence: [src/service.py]
+evidence: [src/service.py, evidence/observations.md]
 evidence_on_request: []
 investigate:
   required_citations: 1
   max_citations: 1
-  accepted_citations: ["src/service.py:1"]
+  accepted_citations: ["evidence/observations.md:3"]
   root_causes:
     - {id: linear-relationship, text: "The model is linear; the least-squares line is the best straight-line fit", correct: true}
-    - {id: data-shuffled, text: "The data is shuffled and must be sorted first", correct: false}
-    - {id: missing-feature, text: "A feature column is missing", correct: false}
+    - {id: data-shuffled, text: "The data is shuffled and must be sorted first", correct: false, why_wrong: "Ordering does not change the least-squares fit; the line is the same for shuffled points."}
+    - {id: missing-feature, text: "A feature column is missing", correct: false, why_wrong: "A single x feature is all that is needed for a straight line; nothing is missing."}
 decide:
   reason_required: true
   options:
     - {id: least-squares, points: 100, text: "Fit by minimizing squared vertical errors (least squares)"}
-    - {id: absolute-line, points: 90, text: "Fit by minimizing absolute vertical errors (L1 regression)"}
-    - {id: constant-only, points: 30, text: "Fit a constant instead of a line"}
-    - {id: guess, points: 0, text: "Guess the slope and intercept"}
+    - {id: absolute-line, points: 90, text: "Fit by minimizing absolute vertical errors (L1 regression)", why_wrong: "L1 regression fits a different line and is less standard for this data; least squares is the requested fit."}
+    - {id: constant-only, points: 30, text: "Fit a constant instead of a line", why_wrong: "A constant ignores the x feature and cannot represent a trend."}
+    - {id: guess, points: 0, text: "Guess the slope and intercept", why_wrong: "Guessing the slope and intercept has no basis in the data."}
 build:
   runtime: python
   starter: src/

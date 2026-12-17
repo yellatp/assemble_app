@@ -202,6 +202,7 @@ function validateMission(
   diagnostics: PackDiagnostic[],
 ) {
   validateSkills(doc, file, skillMaps, diagnostics);
+  validateMissionQuality(doc, file, dir, skillMaps, diagnostics);
   const requiredCaps = Array.isArray(doc.requires_capabilities) ? doc.requires_capabilities : [];
   for (let i = 0; i < requiredCaps.length; i++) {
     const cap = requiredCaps[i];
@@ -726,6 +727,161 @@ function validateSkillOrdering(
         }
       }
       for (const skill of mission.skills) covered.add(skill);
+    }
+  }
+}
+
+function validateMissionQuality(
+  doc: MissionDoc,
+  file: string,
+  dir: string,
+  skillMaps: SkillMaps,
+  diagnostics: PackDiagnostic[],
+) {
+  const spec = typeof doc.specialization === "string" ? doc.specialization : "";
+  if (!skillMaps.has(spec)) return;
+  validateWhyWrong(doc, file, diagnostics);
+  validateHints(doc, dir, file, diagnostics);
+  validateTestBehaviour(doc, dir, file, diagnostics);
+  validateCitationEvidence(doc, dir, file, diagnostics);
+}
+
+function validateWhyWrong(doc: MissionDoc, file: string, diagnostics: PackDiagnostic[]) {
+  const investigate = doc.investigate as
+    | {
+        root_causes?: Array<{ id?: string; correct?: boolean; why_wrong?: string }>;
+      }
+    | undefined;
+  const causes = Array.isArray(investigate?.root_causes) ? investigate.root_causes : [];
+  causes.forEach((cause, index) => {
+    if (
+      cause &&
+      cause.correct === false &&
+      (typeof cause.why_wrong !== "string" || cause.why_wrong.trim() === "")
+    ) {
+      diagnostics.push(
+        diagnostic(
+          "SCHEMA_INVALID",
+          `root cause ${cause.id ?? index} is wrong but has no why_wrong explanation`,
+          {
+            file,
+            path: `/investigate/root_causes/${index}/why_wrong`,
+          },
+        ),
+      );
+    }
+  });
+  const decide = doc.decide as
+    { options?: Array<{ id?: string; points?: number; why_wrong?: string }> } | undefined;
+  const options = Array.isArray(decide?.options) ? decide.options : [];
+  const maxPoints = Math.max(
+    ...options.map((option) => (typeof option?.points === "number" ? option.points : 0)),
+  );
+  options.forEach((option, index) => {
+    const points = typeof option?.points === "number" ? option.points : 0;
+    if (
+      points < maxPoints &&
+      (typeof option.why_wrong !== "string" || option.why_wrong.trim() === "")
+    ) {
+      diagnostics.push(
+        diagnostic(
+          "SCHEMA_INVALID",
+          `decision option ${option.id ?? index} is not best but has no why_wrong explanation`,
+          {
+            file,
+            path: `/decide/options/${index}/why_wrong`,
+          },
+        ),
+      );
+    }
+  });
+}
+
+function validateHints(doc: MissionDoc, dir: string, file: string, diagnostics: PackDiagnostic[]) {
+  const hintsRef = typeof doc.hints === "string" ? doc.hints : "";
+  if (!hintsRef) return;
+  const resolved = resolveSafePath(dir, hintsRef, file, "/hints");
+  if (typeof resolved !== "string" || !existsSync(resolved)) return;
+  const text = readFileSync(resolved, "utf8");
+  const sections = (text.match(/^## Hint \d+\s*$/gm) ?? []).length;
+  if (sections !== 3) {
+    diagnostics.push(
+      diagnostic(
+        "SCHEMA_INVALID",
+        `hints.md must have exactly three levels (## Hint 1/2/3), found ${sections}`,
+        {
+          file,
+          path: "/hints",
+        },
+      ),
+    );
+  }
+}
+
+function validateTestBehaviour(
+  doc: MissionDoc,
+  dir: string,
+  file: string,
+  diagnostics: PackDiagnostic[],
+) {
+  const build = doc.build as MissionBuild | undefined;
+  const tests = Array.isArray(build?.tests) ? build.tests : [];
+  let assertCount = 0;
+  for (const test of tests) {
+    const testRef = typeof test.file === "string" ? test.file : "";
+    if (!testRef) continue;
+    const resolved = resolveSafePath(dir, testRef, file, "/build/tests");
+    if (typeof resolved !== "string" || !existsSync(resolved)) continue;
+    const source = readFileSync(resolved, "utf8");
+    if (/\._[a-zA-Z]/.test(source)) {
+      diagnostics.push(
+        diagnostic("SCHEMA_INVALID", `test ${testRef} accesses a private attribute`, {
+          file,
+          path: "/build/tests",
+        }),
+      );
+    }
+    assertCount += (source.match(/\bassert\b/g) ?? []).length;
+  }
+  if (tests.length > 0 && assertCount < 2) {
+    diagnostics.push(
+      diagnostic(
+        "SCHEMA_INVALID",
+        `mission tests must include at least two assertions (edge cases), found ${assertCount}`,
+        {
+          file,
+          path: "/build/tests",
+        },
+      ),
+    );
+  }
+}
+
+function validateCitationEvidence(
+  doc: MissionDoc,
+  dir: string,
+  file: string,
+  diagnostics: PackDiagnostic[],
+) {
+  const investigate = doc.investigate as { accepted_citations?: unknown } | undefined;
+  const accepted = Array.isArray(investigate?.accepted_citations)
+    ? investigate.accepted_citations
+    : [];
+  for (const citation of accepted) {
+    if (typeof citation !== "string") continue;
+    const lastColon = citation.lastIndexOf(":");
+    if (lastColon < 0) continue;
+    const refPath = citation.slice(0, lastColon);
+    const resolved = resolveSafePath(dir, refPath, file, "/investigate/accepted_citations");
+    if (typeof resolved !== "string" || !existsSync(resolved)) continue;
+    const content = readFileSync(resolved, "utf8");
+    if (content.includes("raise NotImplementedError")) {
+      diagnostics.push(
+        diagnostic("SCHEMA_INVALID", `accepted citation ${citation} points at an unwritten stub`, {
+          file,
+          path: "/investigate/accepted_citations",
+        }),
+      );
     }
   }
 }

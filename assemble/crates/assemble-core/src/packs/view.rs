@@ -297,6 +297,31 @@ pub fn hints_text(bundle: &MissionBundle) -> Option<&str> {
         .filter(|text| !text.trim().is_empty())
 }
 
+pub fn hints_levels(bundle: &MissionBundle) -> Vec<String> {
+    let Some(text) = bundle.file(&bundle.mission.hints) else {
+        return Vec::new();
+    };
+    let mut levels = Vec::new();
+    let mut current = String::new();
+    let mut in_hint = false;
+    for line in text.lines() {
+        if line.trim_start().starts_with("## Hint ") {
+            if in_hint && !current.trim().is_empty() {
+                levels.push(current.trim().to_string());
+            }
+            current = String::new();
+            in_hint = true;
+        } else if in_hint {
+            current.push_str(line);
+            current.push('\n');
+        }
+    }
+    if in_hint && !current.trim().is_empty() {
+        levels.push(current.trim().to_string());
+    }
+    levels
+}
+
 pub fn reveal_for_step(bundle: &MissionBundle, step: &str) -> Value {
     let mission: &MissionDocument = &bundle.mission;
     match step {

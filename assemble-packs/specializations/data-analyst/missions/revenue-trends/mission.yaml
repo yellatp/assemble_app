@@ -41,15 +41,15 @@ investigate:
   accepted_citations: ["data/claims.csv:501"]
   root_causes:
     - {id: outlier-skew, text: "A few extreme values are skewing the mean", correct: true}
-    - {id: wrong-metric, text: "The median was computed instead of the mean", correct: false}
-    - {id: data-missing, text: "Records are missing from the dataset", correct: false}
+    - {id: wrong-metric, text: "The median was computed instead of the mean", correct: false, why_wrong: "The brief asks for the median; reporting the mean is the alternative choice, not the mistake."}
+    - {id: data-missing, text: "Records are missing from the dataset", correct: false, why_wrong: "The dataset contains all 500 rows, so nothing is missing."}
 decide:
   reason_required: true
   options:
     - {id: median, points: 100, text: "Report the median as the central tendency (robust to outliers)"}
-    - {id: mean, points: 60, text: "Report the mean (sensitive to outliers)"}
-    - {id: mode, points: 20, text: "Report the most common value"}
-    - {id: guess, points: 0, text: "Report the first value"}
+    - {id: mean, points: 60, text: "Report the mean (sensitive to outliers)", why_wrong: "The mean is pulled up by the few extreme claims, so it misrepresents a typical claim."}
+    - {id: mode, points: 20, text: "Report the most common value", why_wrong: "The mode ignores the spread and the outliers entirely."}
+    - {id: guess, points: 0, text: "Report the first value", why_wrong: "A single arbitrary value has no basis in the data."}
 build:
   runtime: sql
   starter: src/

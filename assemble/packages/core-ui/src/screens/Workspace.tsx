@@ -510,9 +510,12 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
         <ul>
           {causes.map((value, index) => {
             const cause = asObject(value);
+            const correct = cause?.correct === true;
+            const whyWrong = typeof cause?.why_wrong === "string" ? cause.why_wrong : "";
             return (
               <li key={String(cause?.id ?? index)}>
-                {String(cause?.text ?? "")}: {cause?.correct === true ? "correct" : "not correct"}
+                {String(cause?.text ?? "")}: {correct ? "correct" : "not correct"}
+                {!correct && whyWrong ? <p className="reveal-why-wrong">{whyWrong}</p> : null}
               </li>
             );
           })}
@@ -523,15 +526,21 @@ function RevealOutput({ activeStep, reveals }: Pick<WorkspaceProps, "activeStep"
 
   if (activeStep === "decide") {
     const options = Array.isArray(reveal.options) ? reveal.options : [];
+    const maxPoints = Math.max(...options.map((value) => Number(asObject(value)?.points ?? 0)));
     return (
       <section className="reveal-panel" aria-label="Decision answer review">
         <h4>Decision review</h4>
         <ul>
           {options.map((value, index) => {
             const option = asObject(value);
+            const points = Number(option?.points ?? 0);
+            const whyWrong = typeof option?.why_wrong === "string" ? option.why_wrong : "";
             return (
               <li key={String(option?.id ?? index)}>
-                {String(option?.text ?? "")}: {String(option?.points ?? 0)} points
+                {String(option?.text ?? "")}: {points} points
+                {points < maxPoints && whyWrong ? (
+                  <p className="reveal-why-wrong">{whyWrong}</p>
+                ) : null}
               </li>
             );
           })}

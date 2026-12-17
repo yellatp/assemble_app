@@ -125,7 +125,8 @@
             "properties": {
               "id": { "type": "string", "minLength": 1 },
               "text": { "type": "string", "minLength": 1 },
-              "correct": { "type": "boolean" }
+              "correct": { "type": "boolean" },
+              "why_wrong": { "type": "string", "minLength": 1 }
             }
           }
         }
@@ -147,7 +148,8 @@
             "properties": {
               "id": { "type": "string", "minLength": 1 },
               "points": { "type": "integer", "minimum": 0, "maximum": 100 },
-              "text": { "type": "string", "minLength": 1 }
+              "text": { "type": "string", "minLength": 1 },
+              "why_wrong": { "type": "string", "minLength": 1 }
             }
           }
         }

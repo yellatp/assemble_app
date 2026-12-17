@@ -20,7 +20,7 @@ use assemble_core::packs::registry::MissionRegistry;
 use assemble_core::packs::verify::compare_versions;
 use assemble_core::packs::view::{
     EvidenceFileView, MISSION_STEPS, MissionSummary, MissionView, evidence_request_view,
-    hints_text, mission_view, reveal_for_step,
+    hints_levels, mission_view, reveal_for_step,
 };
 use assemble_core::passport;
 use assemble_core::profile_targets::{
@@ -1167,10 +1167,13 @@ pub fn request_hint(
     attempt_id: String,
 ) -> std::result::Result<String, String> {
     let bundle = bundle_for_attempt(&state, &attempt_id)?;
-    let hint = hints_text(&bundle)
-        .map(str::to_string)
-        .ok_or_else(|| "hints file is missing or empty".to_string())?;
     let storage = state.storage.lock().map_err(storage_lock_error)?;
+    let attempt = storage.attempt(&attempt_id).map_err(to_string)?;
+    let index = usize::try_from(attempt.hints_used).unwrap_or(0);
+    let hint = hints_levels(&bundle)
+        .get(index)
+        .cloned()
+        .ok_or_else(|| "No more hints are available for this mission.".to_string())?;
     storage.mark_hint(&attempt_id).map_err(to_string)?;
     Ok(hint)
 }

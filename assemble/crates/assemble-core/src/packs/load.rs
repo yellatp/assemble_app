@@ -68,6 +68,8 @@ pub struct RootCause {
     pub id: String,
     pub text: String,
     pub correct: bool,
+    #[serde(default)]
+    pub why_wrong: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -75,6 +77,8 @@ pub struct DecisionOption {
     pub id: String,
     pub points: u8,
     pub text: String,
+    #[serde(default)]
+    pub why_wrong: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -646,10 +650,16 @@ fn render_mission(
     for cause in &mut mission.investigate.root_causes {
         render_string(&mut cause.id, vocabulary)?;
         render_string(&mut cause.text, vocabulary)?;
+        if let Some(why_wrong) = &mut cause.why_wrong {
+            render_string(why_wrong, vocabulary)?;
+        }
     }
     for option in &mut mission.decide.options {
         render_string(&mut option.id, vocabulary)?;
         render_string(&mut option.text, vocabulary)?;
+        if let Some(why_wrong) = &mut option.why_wrong {
+            render_string(why_wrong, vocabulary)?;
+        }
     }
     render_string(&mut mission.build.starter, vocabulary)?;
     if let Some(solution) = &mut mission.build.solution {

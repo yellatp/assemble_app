@@ -36,6 +36,11 @@ MVP types and IDs:
 
 Validation and verification arrive with `pack-cli` in Phase 5. Nothing is verified yet.
 
+Every mission must also satisfy the quality standard in `docs/MISSION_QUALITY.md` — evidence
+that leads to the root cause, plausible wrong answers with `why_wrong`, behavioural tests with
+edge cases, three hint levels, a failing starter + passing solution, and briefs that name the
+business question, audience and constraints.
+
 ## Data missions
 
 A mission can ship synthetic data files with its build. Declare them under `build.data`:

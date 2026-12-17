@@ -11,16 +11,12 @@ import {
 describe("routes", () => {
   it("exposes the learner navigation in order", () => {
     expect(routes.filter((route) => route.sidebar).map((route) => route.label)).toEqual([
-      "Home",
+      "Dashboard",
+      "Tasks",
       "Progress",
-      "Missions",
-      "Download path",
-      "Interview Studio",
-      "History",
-      "Evidence",
       "Profile",
       "Settings",
-      "Help",
+      "Docs",
     ]);
   });
 
@@ -59,6 +55,7 @@ describe("routes", () => {
       "ai",
       "diagnostics",
       "about",
+      "help",
     ]);
   });
 

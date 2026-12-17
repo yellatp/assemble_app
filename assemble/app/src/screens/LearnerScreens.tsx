@@ -40,14 +40,14 @@ export type {
 
 export type HomeScreenProps = {
   onChooseTarget: () => void;
-  onOpenMissions: () => void;
-  onViewEvidence: () => void;
+  onOpenTasks: () => void;
+  onViewProgress: () => void;
 };
 
-export function HomeScreen({ onChooseTarget, onOpenMissions, onViewEvidence }: HomeScreenProps) {
+export function HomeScreen({ onChooseTarget, onOpenTasks, onViewProgress }: HomeScreenProps) {
   return (
     <section className="screen home-screen">
-      <h1 className="home-title">Your workshop</h1>
+      <h1 className="home-title">Dashboard</h1>
       <p className="promise">{PROMISE}</p>
       <div className="home-cards">
         <article className="home-card">
@@ -58,17 +58,17 @@ export function HomeScreen({ onChooseTarget, onOpenMissions, onViewEvidence }: H
           </button>
         </article>
         <article className="home-card">
-          <h2>Work missions</h2>
-          <p>Build on real synthetic systems and improve with each attempt.</p>
-          <button onClick={onOpenMissions} type="button">
-            Open missions
+          <h2>Work tasks</h2>
+          <p>Build on real systems and improve with each attempt.</p>
+          <button onClick={onOpenTasks} type="button">
+            Open tasks
           </button>
         </article>
         <article className="home-card">
-          <h2>Build evidence</h2>
-          <p>Turn finished work into a record you can take with you.</p>
-          <button onClick={onViewEvidence} type="button">
-            View evidence
+          <h2>Track progress</h2>
+          <p>See your goals, finished work and analytics in one place.</p>
+          <button onClick={onViewProgress} type="button">
+            View progress
           </button>
         </article>
       </div>
@@ -112,6 +112,26 @@ export function AboutSettings() {
         <dd>0.1.0</dd>
         <dt>Open-source licenses</dt>
         <dd>License notices ship with the application source.</dd>
+      </dl>
+    </section>
+  );
+}
+
+export function HelpSettings() {
+  return (
+    <section className="screen settings-panel">
+      <h1>Help</h1>
+      <p>
+        Setup and guide material lives in the Docs page (sidebar → Docs). Everything else is on this
+        computer: your profile, targets, tasks and evidence never leave your machine.
+      </p>
+      <dl className="about-facts">
+        <dt>Choose a target</dt>
+        <dd>Dashboard → Choose a target, then its tasks download automatically.</dd>
+        <dt>Work</dt>
+        <dd>Tasks lists your installed missions and the starter tutorial.</dd>
+        <dt>Track</dt>
+        <dd>Progress shows your current goals, finished goals and analytics.</dd>
       </dl>
     </section>
   );

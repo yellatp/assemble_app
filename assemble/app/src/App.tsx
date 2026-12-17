@@ -7,6 +7,7 @@ import {
   archiveTarget,
   getProfile,
   getRoleCatalog,
+  installTarget,
   listTargets,
   reorderTargets,
   saveProfile,
@@ -30,6 +31,7 @@ import {
   AboutSettings,
   AppearanceSettings,
   EmptyScreen,
+  HelpSettings,
   HomeScreen,
   OnboardingScreen,
   ProfileScreen,
@@ -39,8 +41,9 @@ import {
 } from "./screens/LearnerScreens";
 import { DiagnosticsChecks } from "./screens/DiagnosticsChecks";
 import { AiSettings } from "./screens/AiSettings";
+import { DocsScreen } from "./screens/DocsScreen";
 import { MissionsScreen } from "./screens/MissionsScreen";
-import { PathSetupScreen } from "./screens/PathSetupScreen";
+import { ProgressScreen } from "./screens/ProgressScreen";
 import { applyThemeSetting, loadThemeSetting, saveThemeSetting, type ThemeSetting } from "./theme";
 
 const ACTION_ERROR = "We couldn't save that change. Please try again.";
@@ -155,14 +158,30 @@ export default function App() {
     [saveWithRefresh],
   );
 
+  const installTargetFor = useCallback((input: TargetInput) => {
+    void installTarget({
+      specializationId: input.specializationId,
+      primarySector: input.primarySector,
+      secondarySector: input.secondarySector,
+    }).catch(() => undefined);
+  }, []);
+
   const handleAddTarget = useCallback(
-    (input: TargetInput) => saveWithRefresh(() => addTarget(input)),
-    [saveWithRefresh],
+    (input: TargetInput) =>
+      saveWithRefresh(async () => {
+        await addTarget(input);
+        installTargetFor(input);
+      }),
+    [installTargetFor, saveWithRefresh],
   );
 
   const handleUpdateTarget = useCallback(
-    (id: string, input: TargetInput) => saveWithRefresh(() => updateTarget(id, input)),
-    [saveWithRefresh],
+    (id: string, input: TargetInput) =>
+      saveWithRefresh(async () => {
+        await updateTarget(id, input);
+        installTargetFor(input);
+      }),
+    [installTargetFor, saveWithRefresh],
   );
 
   const handleArchiveTarget = useCallback(
@@ -204,6 +223,8 @@ export default function App() {
         <AiSettings />
       ) : section === "diagnostics" ? (
         <DiagnosticsChecks />
+      ) : section === "help" ? (
+        <HelpSettings />
       ) : (
         <AboutSettings />
       )}
@@ -241,8 +262,8 @@ export default function App() {
                 targets.some((target) => target.archivedAt === null) ? "/targets" : "/onboarding",
               )
             }
-            onOpenMissions={() => navigate("/missions")}
-            onViewEvidence={() => navigate("/evidence")}
+            onOpenTasks={() => navigate("/missions")}
+            onViewProgress={() => navigate("/progress")}
           />
         );
       case "onboarding":
@@ -272,37 +293,11 @@ export default function App() {
           />
         );
       case "progress":
-        return (
-          <EmptyScreen
-            heading="No progress yet"
-            text="Complete a mission or an interview answer to see your readiness."
-          />
-        );
+        return <ProgressScreen />;
       case "missions":
-        return <MissionsScreen onOpenPath={() => navigate("/path")} />;
-      case "path":
-        return <PathSetupScreen onOpenMissions={() => navigate("/missions")} />;
-      case "interview":
-        return (
-          <EmptyScreen
-            heading="No questions yet"
-            text="Interview questions for your target will appear here."
-          />
-        );
-      case "history":
-        return (
-          <EmptyScreen
-            heading="Nothing here yet"
-            text="Your attempts and answers will be listed here."
-          />
-        );
-      case "evidence":
-        return (
-          <EmptyScreen
-            heading="No evidence yet"
-            text="Finished missions become evidence you can export."
-          />
-        );
+        return <MissionsScreen />;
+      case "docs":
+        return <DocsScreen />;
       case "profile":
         return (
           <ProfileScreen
@@ -320,8 +315,6 @@ export default function App() {
         );
       case "settings":
         return renderSettings(activeSettings);
-      case "help":
-        return <EmptyScreen heading="Help" text="Help will appear here." />;
     }
   };
 
@@ -336,7 +329,7 @@ export default function App() {
           </div>
         </div>
         {(["learn", "application", "support"] as const).map((section) => (
-          <div className="side-section" key={section}>
+          <div className="side-section" data-section={section} key={section}>
             <p className="side-section-title">{section}</p>
             {routes
               .filter((item) => item.sidebar && item.section === section)
@@ -349,6 +342,7 @@ export default function App() {
                   title={item.label}
                   type="button"
                 >
+                  <item.icon aria-hidden="true" size={16} />
                   <span className="side-label">{item.label}</span>
                 </button>
               ))}

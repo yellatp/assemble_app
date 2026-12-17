@@ -6,8 +6,8 @@ function renderHome() {
   return renderToStaticMarkup(
     HomeScreen({
       onChooseTarget: vi.fn(),
-      onOpenMissions: vi.fn(),
-      onViewEvidence: vi.fn(),
+      onOpenTasks: vi.fn(),
+      onViewProgress: vi.fn(),
     }),
   );
 }
@@ -16,18 +16,18 @@ describe("HomeScreen", () => {
   it("shows only the learner identity and three cards in order", () => {
     const html = renderHome();
     const ordered = [
-      "Your workshop",
+      "Dashboard",
       "Graduate with more than knowledge.",
       "<h2>Choose a target</h2>",
-      "<h2>Work missions</h2>",
-      "<h2>Build evidence</h2>",
+      "<h2>Work tasks</h2>",
+      "<h2>Track progress</h2>",
     ];
     const indexes = ordered.map((value) => html.indexOf(value));
     expect(indexes.every((index) => index >= 0)).toBe(true);
     expect(indexes).toEqual([...indexes].sort((a, b) => a - b));
     expect(html).toContain("Set the role, level and sector you are working toward.");
-    expect(html).toContain("Build on real synthetic systems and improve with each attempt.");
-    expect(html).toContain("Turn finished work into a record you can take with you.");
+    expect(html).toContain("Build on real systems and improve with each attempt.");
+    expect(html).toContain("See your goals, finished work and analytics in one place.");
   });
 
   it("does not render developer status text", () => {

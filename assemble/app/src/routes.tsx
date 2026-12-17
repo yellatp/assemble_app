@@ -1,11 +1,7 @@
 import {
-  BadgeCheck,
-  CircleQuestionMark,
-  Clock,
-  Download,
+  BookOpen,
   House,
   ListChecks,
-  Mic,
   Settings,
   TrendingUp,
   UserRound,
@@ -14,20 +10,9 @@ import {
 import type { ProfileView } from "./mission-api";
 
 export type RouteId =
-  | "home"
-  | "onboarding"
-  | "targets"
-  | "progress"
-  | "missions"
-  | "path"
-  | "interview"
-  | "history"
-  | "evidence"
-  | "profile"
-  | "settings"
-  | "help";
+  "home" | "onboarding" | "targets" | "progress" | "missions" | "profile" | "settings" | "docs";
 
-export type SettingsSection = "appearance" | "diagnostics" | "ai" | "about";
+export type SettingsSection = "appearance" | "ai" | "diagnostics" | "about" | "help";
 
 export type AppRoute = {
   id: RouteId;
@@ -40,74 +25,27 @@ export type AppRoute = {
 
 export const settingsSections: { id: SettingsSection; label: string; path: string }[] = [
   { id: "appearance", label: "Appearance", path: "/settings/appearance" },
-  { id: "ai", label: "AI", path: "/settings/ai" },
+  { id: "ai", label: "AI Assistant", path: "/settings/ai" },
   { id: "diagnostics", label: "Diagnostics", path: "/settings/diagnostics" },
   { id: "about", label: "About", path: "/settings/about" },
+  { id: "help", label: "Help", path: "/settings/help" },
 ];
 
 export const routes: AppRoute[] = [
-  { id: "home", path: "/home", label: "Home", icon: House, section: "learn", sidebar: true },
+  { id: "home", path: "/home", label: "Dashboard", icon: House, section: "learn", sidebar: true },
   {
-    id: "onboarding",
-    path: "/onboarding",
-    label: "Get started",
-    icon: UserRound,
-    section: "learn",
-    sidebar: false,
-  },
-  {
-    id: "targets",
-    path: "/targets",
-    label: "Targets",
+    id: "missions",
+    path: "/missions",
+    label: "Tasks",
     icon: ListChecks,
     section: "learn",
-    sidebar: false,
+    sidebar: true,
   },
   {
     id: "progress",
     path: "/progress",
     label: "Progress",
     icon: TrendingUp,
-    section: "learn",
-    sidebar: true,
-  },
-  {
-    id: "missions",
-    path: "/missions",
-    label: "Missions",
-    icon: ListChecks,
-    section: "learn",
-    sidebar: true,
-  },
-  {
-    id: "path",
-    path: "/path",
-    label: "Download path",
-    icon: Download,
-    section: "learn",
-    sidebar: true,
-  },
-  {
-    id: "interview",
-    path: "/interview",
-    label: "Interview Studio",
-    icon: Mic,
-    section: "learn",
-    sidebar: true,
-  },
-  {
-    id: "history",
-    path: "/history",
-    label: "History",
-    icon: Clock,
-    section: "learn",
-    sidebar: true,
-  },
-  {
-    id: "evidence",
-    path: "/evidence",
-    label: "Evidence",
-    icon: BadgeCheck,
     section: "learn",
     sidebar: true,
   },
@@ -128,12 +66,28 @@ export const routes: AppRoute[] = [
     sidebar: true,
   },
   {
-    id: "help",
-    path: "/help",
-    label: "Help",
-    icon: CircleQuestionMark,
+    id: "docs",
+    path: "/docs",
+    label: "Docs",
+    icon: BookOpen,
     section: "support",
     sidebar: true,
+  },
+  {
+    id: "onboarding",
+    path: "/onboarding",
+    label: "Get started",
+    icon: UserRound,
+    section: "learn",
+    sidebar: false,
+  },
+  {
+    id: "targets",
+    path: "/targets",
+    label: "Targets",
+    icon: ListChecks,
+    section: "learn",
+    sidebar: false,
   },
 ];
 

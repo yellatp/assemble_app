@@ -450,6 +450,20 @@ export function installSelectedPath(): Promise<InstallReport> {
   return invoke<InstallReport>("install_selected_path");
 }
 
+export function installTarget(input: {
+  specializationId: string;
+  primarySector: string | null;
+  secondarySector: string | null;
+}): Promise<InstallReport> {
+  return invoke<InstallReport>("install_target", {
+    input: {
+      specializationId: input.specializationId,
+      primarySector: input.primarySector,
+      secondarySector: input.secondarySector,
+    },
+  });
+}
+
 export function getDiagnostic(): Promise<DiagnosticView> {
   return invoke<DiagnosticView>("get_diagnostic");
 }

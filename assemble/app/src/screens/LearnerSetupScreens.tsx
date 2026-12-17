@@ -258,14 +258,14 @@ export function validateTargetDraft(draft: TargetDraft, catalog: RoleCatalogView
     if (!specialization.bands.includes(draft.experienceBand)) {
       errors.push("Choose your experience level.");
     }
-    const allowed = specialization.sectorsWithMissions.filter((id) =>
-      catalog.sectors.some((sector) => sector.id === id && sector.available),
-    );
+    const availableSectorIds = catalog.sectors
+      .filter((sector) => sector.available)
+      .map((sector) => sector.id);
     if (
-      (draft.primarySector !== null && !allowed.includes(draft.primarySector)) ||
-      (draft.secondarySector !== null && !allowed.includes(draft.secondarySector))
+      (draft.primarySector !== null && !availableSectorIds.includes(draft.primarySector)) ||
+      (draft.secondarySector !== null && !availableSectorIds.includes(draft.secondarySector))
     ) {
-      errors.push("Choose sectors that match this role.");
+      errors.push("Choose an available sector.");
     }
     if (
       draft.primarySector !== null &&
@@ -306,9 +306,6 @@ export type TargetFieldsProps = {
 export function TargetFields({ catalog, value, onChange, errors, idPrefix }: TargetFieldsProps) {
   const specialization = catalog.specializations.find((item) => item.id === value.specializationId);
   const sectors = catalog.sectors.filter((sector) => sector.available);
-  const chosen = [value.primarySector, value.secondarySector].filter(
-    (id): id is string => id !== null,
-  );
   const specializations = catalog.specializations.filter(
     (item) => item.available && item.familyId === value.familyId,
   );
@@ -369,44 +366,52 @@ export function TargetFields({ catalog, value, onChange, errors, idPrefix }: Tar
           ))}
         </select>
       </label>
-      <fieldset className="band-options">
-        <legend>Level</legend>
-        {(specialization?.bands ?? []).map((band) => (
-          <label className="band-option" key={band}>
-            <input
-              checked={value.experienceBand === band}
-              name={`${idPrefix}-band`}
-              onChange={() => onChange({ ...value, experienceBand: band })}
-              type="radio"
-              value={band}
-            />
-            {bandLabel(band)}
-          </label>
-        ))}
-      </fieldset>
-      <fieldset className="setup-sectors">
-        <legend>Sectors — {chosen.length} of 2 selected</legend>
-        {sectors.length === 0 ? (
-          <p className="empty-state">This role works with general scenarios.</p>
-        ) : (
-          sectors.map((sector) => {
-            const selected = chosen.includes(sector.id);
-            return (
-              <label key={sector.id}>
-                <input
-                  checked={selected}
-                  disabled={!selected && chosen.length >= 2}
-                  onChange={() => onChange(withToggledSector(value, sector.id))}
-                  type="checkbox"
-                />
+      <label htmlFor={`${idPrefix}-band`}>
+        Level
+        <select
+          id={`${idPrefix}-band`}
+          onChange={(event) => onChange({ ...value, experienceBand: event.target.value })}
+          value={value.experienceBand}
+        >
+          {(specialization?.bands ?? []).map((band) => (
+            <option key={band} value={band}>
+              {bandLabel(band)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label htmlFor={`${idPrefix}-primary-sector`}>
+        Primary sector
+        <select
+          id={`${idPrefix}-primary-sector`}
+          onChange={(event) => onChange({ ...value, primarySector: event.target.value || null })}
+          value={value.primarySector ?? ""}
+        >
+          <option value="">None</option>
+          {sectors.map((sector) => (
+            <option key={sector.id} value={sector.id}>
+              {sector.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label htmlFor={`${idPrefix}-secondary-sector`}>
+        Secondary sector
+        <select
+          id={`${idPrefix}-secondary-sector`}
+          onChange={(event) => onChange({ ...value, secondarySector: event.target.value || null })}
+          value={value.secondarySector ?? ""}
+        >
+          <option value="">None</option>
+          {sectors
+            .filter((sector) => sector.id !== value.primarySector)
+            .map((sector) => (
+              <option key={sector.id} value={sector.id}>
                 {sector.title}
-                {value.primarySector === sector.id && " (primary)"}
-                {value.secondarySector === sector.id && " (secondary)"}
-              </label>
-            );
-          })
-        )}
-      </fieldset>
+              </option>
+            ))}
+        </select>
+      </label>
       <label htmlFor={`${idPrefix}-date`}>
         Target date, optional
         <input
@@ -719,6 +724,9 @@ export function TargetManager({
             <li className={target.active ? "active" : undefined} key={target.id}>
               <span className="target-manager-label">{formatTargetLabel(target, catalog)}</span>
               {target.active && <span className="target-manager-badge">Active</span>}
+              <span className="target-manager-meta">
+                Created {target.createdAt ? new Date(target.createdAt).toLocaleDateString() : "—"}
+              </span>
               <div className="screen-actions">
                 <button disabled={index === 0} onClick={() => void move(index, -1)} type="button">
                   Move up

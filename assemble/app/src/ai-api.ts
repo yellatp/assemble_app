@@ -19,6 +19,7 @@ export type AiConfig = {
   provider: string;
   model: string;
   baseUrl: string;
+  assistantName: string;
 };
 
 export function askAiHint(input: HintInput): Promise<HintResult> {

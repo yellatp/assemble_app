@@ -326,6 +326,7 @@ pub struct AiConfigInput {
     pub provider: String,
     pub model: String,
     pub base_url: String,
+    pub assistant_name: String,
 }
 
 #[derive(Debug, serde::Deserialize)]
@@ -341,11 +342,14 @@ pub struct AiConfigView {
     pub provider: String,
     pub model: String,
     pub base_url: String,
+    pub assistant_name: String,
 }
 
 const AI_PROVIDER_KEY: &str = "ai.provider";
 const AI_MODEL_KEY: &str = "ai.model";
 const AI_BASE_URL_KEY: &str = "ai.base_url";
+const AI_ASSISTANT_NAME_KEY: &str = "ai.assistant_name";
+const DEFAULT_ASSISTANT_NAME: &str = "Dobby";
 
 fn load_ai_config(storage: &Storage) -> std::result::Result<AiConfig, String> {
     let provider = storage
@@ -432,7 +436,22 @@ pub fn save_ai_config(
     storage
         .set_app_setting(AI_BASE_URL_KEY, input.base_url.trim())
         .map_err(to_string)?;
+    storage
+        .set_app_setting(
+            AI_ASSISTANT_NAME_KEY,
+            &assistant_name_or_default(&input.assistant_name),
+        )
+        .map_err(to_string)?;
     Ok(())
+}
+
+fn assistant_name_or_default(value: &str) -> String {
+    let trimmed = value.trim();
+    if trimmed.is_empty() {
+        DEFAULT_ASSISTANT_NAME.to_string()
+    } else {
+        trimmed.to_string()
+    }
 }
 
 #[tauri::command]
@@ -453,6 +472,10 @@ pub fn get_ai_config(
             .get_app_setting(AI_BASE_URL_KEY)
             .map_err(to_string)?
             .unwrap_or_default(),
+        assistant_name: storage
+            .get_app_setting(AI_ASSISTANT_NAME_KEY)
+            .map_err(to_string)?
+            .unwrap_or_else(|| DEFAULT_ASSISTANT_NAME.to_string()),
     })
 }
 
@@ -663,6 +686,58 @@ pub fn install_selected_path(
     .into_iter()
     .flatten()
     .collect::<Vec<_>>();
+    let result = {
+        let storage = state.storage.lock().map_err(storage_lock_error)?;
+        install_signed(
+            &storage,
+            &state.delivery.app_data_dir,
+            &signed,
+            &config.catalog_public_key,
+            &HttpTransport,
+            Selection {
+                pack_ids: &pack_ids,
+                sectors: &sectors,
+            },
+            APP_VERSION,
+        )
+        .map_err(to_string)?
+    };
+    reload_installed_registry(&state)?;
+    Ok(DeliveryView::from(result))
+}
+
+#[derive(Debug, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TargetInstallInput {
+    pub specialization_id: String,
+    pub primary_sector: Option<String>,
+    pub secondary_sector: Option<String>,
+}
+
+#[tauri::command]
+pub fn install_target(
+    state: tauri::State<'_, AppState>,
+    input: TargetInstallInput,
+) -> std::result::Result<DeliveryView, String> {
+    let config = &state.delivery.config;
+    validate_remote_config(config)?;
+    let signed = fetch_signed_catalog(
+        &HttpTransport,
+        &config.catalog_url,
+        &config.catalog_public_key,
+    )
+    .map_err(to_string)?;
+    let mut pack_ids = vec![input.specialization_id.clone()];
+    let sectors = [input.primary_sector, input.secondary_sector]
+        .into_iter()
+        .flatten()
+        .filter(|id| signed.catalog.find(id).is_some())
+        .collect::<Vec<_>>();
+    if sectors.is_empty() {
+        if let Some(neutral) = signed.catalog.packs.iter().find(|pack| pack.neutral) {
+            pack_ids.push(neutral.id.clone());
+        }
+    }
     let result = {
         let storage = state.storage.lock().map_err(storage_lock_error)?;
         install_signed(

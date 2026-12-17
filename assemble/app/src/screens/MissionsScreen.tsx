@@ -16,11 +16,7 @@ type LoadState = {
   starterTitle: string;
 };
 
-export type MissionsScreenProps = {
-  onOpenPath: () => void;
-};
-
-export function MissionsScreen({ onOpenPath }: MissionsScreenProps) {
+export function MissionsScreen() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [state, setState] = useState<LoadState>({
     status: "loading",
@@ -51,10 +47,10 @@ export function MissionsScreen({ onOpenPath }: MissionsScreenProps) {
 
   if (selectedKey) {
     return (
-      <div className="screen" aria-label="Mission workspace">
+      <div className="screen" aria-label="Task workspace">
         <div className="screen-actions">
           <button onClick={() => setSelectedKey(null)} type="button">
-            ← Back to missions
+            ← Back to tasks
           </button>
         </div>
         <MissionWorkspace missionKey={selectedKey} />
@@ -64,20 +60,18 @@ export function MissionsScreen({ onOpenPath }: MissionsScreenProps) {
 
   if (state.status === "loading") {
     return (
-      <section className="screen" aria-label="Missions">
-        <h2>Missions</h2>
-        <p role="status">Loading your missions…</p>
+      <section className="screen" aria-label="Tasks">
+        <h1>Tasks</h1>
+        <p role="status">Loading your tasks…</p>
       </section>
     );
   }
 
   if (state.status === "error") {
     return (
-      <section className="screen" aria-label="Missions">
-        <h2>Missions</h2>
-        <p role="alert">
-          We couldn't load your missions. Your saved work is still on this computer.
-        </p>
+      <section className="screen" aria-label="Tasks">
+        <h1>Tasks</h1>
+        <p role="alert">We couldn't load your tasks. Your saved work is still on this computer.</p>
         <div className="screen-actions">
           <button
             onClick={() => setState((previous) => ({ ...previous, status: "loading" }))}
@@ -90,22 +84,13 @@ export function MissionsScreen({ onOpenPath }: MissionsScreenProps) {
     );
   }
 
-  const hasInstalled = state.installed.length > 0;
-
   return (
-    <section className="screen" aria-label="Missions">
-      <h2>Missions</h2>
-      {!hasInstalled ? (
+    <section className="screen" aria-label="Tasks">
+      <h1>Tasks</h1>
+      {state.installed.length === 0 ? (
         <p className="empty-state">
-          Your chosen path isn't downloaded yet. Download it to unlock your role's missions.
+          No role tasks are installed yet. Set a target to download its tasks automatically.
         </p>
-      ) : null}
-      {!hasInstalled ? (
-        <div className="screen-actions">
-          <button onClick={onOpenPath} type="button">
-            Download your path
-          </button>
-        </div>
       ) : null}
       <ul className="mission-board-list">
         {state.starterKey ? (

@@ -104,7 +104,7 @@
 
 ## Built in Phase N1/N2
 
-- Learner shell in `app/src/App.tsx` and `app/src/screens/LearnerScreens.tsx`: Home with Rivet, tagline, promise and the Initiate/Gradient/Propagate cards; sidebar and top bar; settings sections; persisted theme; empty states.
+- Learner shell in `app/src/App.tsx` and `app/src/screens/LearnerScreens.tsx`: Dashboard with the tagline and Choose-a-target / Work-tasks / Track-progress cards; sidebar and top bar; settings sections; persisted theme.
 - On-demand technical checks only under Settings > Diagnostics (`app/src/screens/DiagnosticsChecks.tsx`); runner asset resolution fixed for nested routes.
 - Local fonts (`@fontsource/*`) and `lucide-react` icons bundled; no remote origins.
 

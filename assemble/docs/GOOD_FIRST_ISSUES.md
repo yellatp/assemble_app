@@ -47,3 +47,13 @@ status table) and prune removed routes.
 - Files: `assemble/README.md`.
 - Done when: the "Current state" section matches the shipped app, and `tools/check-links.mjs`
   still passes.
+
+## 6. Cap Python output and memory
+
+The Python runner returns output uncapped and Pyodide has no explicit memory limit. A learner
+could print a very large string or allocate until the process is killed. Bound the returned
+output and add a memory guard.
+
+- Files: `packages/runners/src/index.ts`, `packages/runners/src/workers/python.worker.ts`.
+- Done when: a run that returns an oversized string is truncated to a documented limit, and the
+  boundary test in `packages/runners/tests/` asserts it.

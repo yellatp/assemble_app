@@ -12,9 +12,9 @@ This file is the working blueprint for content and task architecture. It does no
 
 | System | Location | What it does |
 | --- | --- | --- |
-| Role catalog | `starter-pack/roles/catalog.yaml` + `roles/*.yaml` | 16 families, 31 roles; each role has bands, skill weights (sum 100), `sectors_with_missions`, and AI `guidance` |
-| Sectors | `starter-pack/roles/sectors.yaml` | 33 sectors, each with id, title, available, and AI `guidance` |
-| Missions | `assemble-packs/specializations/<role>/missions/*/mission.yaml` | Static, authored missions with `kind` (`standard`/`bridge`/`starter`/`transfer`/`capstone`), 5-step structure, scoring weights |
+| Role catalog | `starter-pack/roles/catalog.yaml` + `roles/*.yaml` | 16 families, 32 roles (3 available: Data Analyst, Data Scientist, ML Engineer); each role has bands, skill weights (sum 100), `sectors_with_missions`, and AI `guidance` |
+| Sectors | `starter-pack/roles/sectors.yaml` + `domain-groups.yaml` | 33 sector ids grouped into 6 domain groups; each has id, title, available, and AI `guidance` |
+| Missions | `assemble-packs/specializations/<role>/missions/*/mission.yaml` | Static, authored missions with `kind` (`standard`/`bridge`/`starter`/`transfer`/`capstone`), 7-step structure, scoring weights |
 | Mission schema | `packages/schemas/json/mission.schema.json` | JSON-schema contract; `additionalProperties: false` |
 | Mission loader | `crates/assemble-core/src/packs/load.rs` | `MissionDocument`, `MissionKind`, `MissionBundle`, `MissionKey`; pairs missions to sectors via capabilities |
 | Queue planning | `crates/assemble-core/src/queue.rs` | `build_setup`, `validate_selection`, `selection_pack_ids`, `plan_queue` |

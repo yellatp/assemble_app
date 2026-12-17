@@ -1,37 +1,42 @@
 # Roadmap
 
-Phase order from `SPEC.md`. Phases 0 through 9 are complete in the workspace; none of the work is committed because no commit was requested.
+This reflects the current app, not the original phase plan (which is preserved in the git
+history and `docs/fixes/`). See the root `README.md` "Feature status" table for the working /
+partial / planned split.
 
-| Phase | Result | Status |
-| --- | --- | --- |
-| 0 Project setup | Folder tree, two Git repositories, rules file, tool check | Complete |
-| 1 Blueprint review | Answered questions and an approved plan | Complete |
-| 2 App skeleton | An empty app window opens | Complete |
-| 3 Sandboxed runners | Isolation tests pass | Complete |
-| 4 Starter mission | One mission playable offline | Complete |
-| 5 Content packs | First sector mission in three versions | Complete |
-| 6 Pack delivery | A path downloads and verifies | Complete |
-| 7 Path setup and queue | Learner chooses a path and sectors | Complete |
-| 8 Passport, backup, mentor | Evidence exports, backup/restore, diagnostics and local mentor | Complete |
-| 9 Content and release | Two more missions, bridge mission, signed updater, draft-release workflow, credentials and acceptance results | Complete locally; remote release not verified |
+## Working
 
-The MVP *content* is still SDE Backend (Entry, Banking/Healthcare). As of N8 the role/sector catalog is expanded to **14 path families, 25 roles and 33 sectors** with per-role/per-sector AI guidance, so any role and sector is selectable — content packs for the non-backend roles are still to be authored (next phases).
+- Tauri 2 + React 19 + Rust desktop app (Windows installers; macOS/Linux on the roadmap).
+- Role onboarding for Data Analyst, Data Scientist and ML Engineer (entry level), with offline
+  bundled packs.
+- The seven-step mission flow with synthetic datasets and planted flaws.
+- Sandboxed Python/SQL runners (Pyodide + SQLite WASM) with no network/host-file/Tauri access.
+- Signed pack delivery (Ed25519 + SHA-256) and offline bundled install.
+- Understanding-based scoring (thinking/judgment/practical), sub-skill progress and next-mission
+  recommendation, and a Passport with export.
+- Bring-your-own-key AI mentor (hints + rubric feedback) with a send preview and answer-free
+  document context.
+- Document intelligence layer.
 
-## Post-MVP phases
+## Partial
 
-| Phase | Result | Status |
-| --- | --- | --- |
-| N0–N3 | Part A alignment, learner shell, local profile/targets | Complete |
-| N4 | Removed the local Ollama mentor | Complete |
-| N5 | Document-intelligence layer (D1–D4): SQLite catalog, document map, ASCII diagrams, remote AI + keychain BYOK | Complete |
-| N6 | Blueprint Workbench UI system (paper, ink, hard edges, dot-matrix logo) | Complete |
-| N7 | Bounded blueprint sheet layout, full BYOK providers, AI settings page | Complete |
-| N8 | Role catalog expansion (14 families / 25 roles / 33 sectors) + per-role/sector AI guidance | Complete |
-| N9 | Phase 2 content — ML Engineer pack (`ai.ml-engineer`) with diagnostic + 2 missions (`fitting-a-constant`, `fitting-a-line`) | Complete |
-| N10 | Phase 3 delivery — `paths.yaml` to 14 families (`sde` + `ai` available); publish/sign + git-fetch pending | In progress |
+- **AI mentor** — works with a user-supplied key; live provider calls are not yet verified
+  against real endpoints.
+- **Public GitHub releases** — the draft-release workflow exists but needs the owner's signing
+  keys and release URL.
 
-## Future directions (planned, not started)
+## Planned (not started)
 
-1. **Voice-first AI** — speak to the assistant; use local speech-to-text to transcribe, then feed the AI so it explains the concepts behind the current implementation/problem. Reuses the existing AI guidance system (role/sector prompts) and the SPEC's local-STT requirement.
-2. **AI-powered editing** — integrate an open-source AI coding assistant (e.g. Cline or similar) for code/text editing in the mission workspace, replacing the current plain editor with an AI-assisted one.
-3. **Role content packs** (Phase 2) and **git/remote fetch delivery** (Phase 3) for all 25 roles and 33 sectors.
+1. **Mock interviews** — practise answering role/sector questions.
+2. **Voice-first AI** — local speech-to-text feeding the assistant.
+3. **AI-assisted editing** — an open-source AI coding assistant in the mission workspace.
+4. **More roles and content packs** — beyond the three offered roles and 17 missions.
+5. **Runtime hardening** — a memory limit and an output-size cap for the Python sandbox.
+6. **Retry and follow-up UX** — a one-click retry and per-skill transfer follow-ups
+   (tracked in `docs/GOOD_FIRST_ISSUES.md`).
+
+## Known limitations
+
+- The Python sandbox has no explicit memory limit and returns output uncapped (see planned #5).
+- Live AI calls and GitHub Actions releases remain "not verified" until a key and signing
+  credentials are provided.

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { ThemeSetting } from "../theme";
+import { checkForAppUpdate, type AppUpdateStatus } from "../update-api";
 import { PROMISE } from "./LearnerSetupScreens";
 
 export {
@@ -102,6 +104,15 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
 }
 
 export function AboutSettings() {
+  const [update, setUpdate] = useState<AppUpdateStatus | "idle">("idle");
+  const [checking, setChecking] = useState(false);
+
+  const handleCheck = async () => {
+    setChecking(true);
+    setUpdate(await checkForAppUpdate());
+    setChecking(false);
+  };
+
   return (
     <section className="screen settings-panel">
       <h1>About</h1>
@@ -110,6 +121,19 @@ export function AboutSettings() {
         <dd>Assemble</dd>
         <dt>Version</dt>
         <dd>0.1.0</dd>
+        <dt>Updates</dt>
+        <dd>
+          <button disabled={checking} onClick={handleCheck} type="button">
+            {checking ? "Checking…" : "Check for updates"}
+          </button>
+          {update === "idle" ? null : update.state === "available" ? (
+            <p role="status">Update {update.version} is available.</p>
+          ) : update.state === "up-to-date" ? (
+            <p role="status">You're on the latest version.</p>
+          ) : (
+            <p role="status">Couldn't check for updates right now.</p>
+          )}
+        </dd>
         <dt>Open-source licenses</dt>
         <dd>License notices ship with the application source.</dd>
       </dl>

@@ -27,6 +27,10 @@ are read from environment variables. In GitHub Actions they come exclusively fro
 Secrets; `.github/workflows/release.yml` runs the `release-approval` environment and passes
 `--config src-tauri/tauri.release.conf.json` to `tauri build`.
 
+The committed updater endpoint is `https://github.com/yellatp/assemble_app/releases/latest/download/latest.json`,
+and the runtime check is wired in the About screen (`Check for updates`) through `app/src/update-api.ts`
+(which degrades gracefully when the endpoint is unreachable).
+
 Local official-style build (with your own key, not the project key):
 
 ```sh

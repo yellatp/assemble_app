@@ -36,7 +36,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU3RjZGMDVCNjExNkE1NDQKUldSRXBSWmhXL0QyNXpzd29xeXJGVStIK1h3ZHo1OFNwRVYzQWwrQjA3V20zN0dKUVBKNk9jUzYK",
       "endpoints": [
-        "https://github.com/OWNER/assemble/releases/latest/download/latest.json"
+        "https://github.com/yellatp/assemble_app/releases/latest/download/latest.json"
       ]
     }
   },

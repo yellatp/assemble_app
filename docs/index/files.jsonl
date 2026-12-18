@@ -1,635 +1,642 @@
-{"_header":{"commit":"e0a962f105d030763e428c03124c375aafc5fb9a","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
-{"path":".github/CODEOWNERS","language":"other","size":11,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/ISSUE_TEMPLATE/bug_report.yml","language":"YAML","size":1373,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/ISSUE_TEMPLATE/build_failure.yml","language":"YAML","size":1223,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/ISSUE_TEMPLATE/config.yml","language":"YAML","size":28,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/ISSUE_TEMPLATE/feature_request.yml","language":"YAML","size":1020,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/PULL_REQUEST_TEMPLATE.md","language":"Markdown","size":830,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/dependabot.yml","language":"YAML","size":442,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/workflows/ci.yml","language":"YAML","size":1832,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/workflows/publish.yml","language":"YAML","size":890,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/workflows/release.yml","language":"YAML","size":1907,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/workflows/security.yml","language":"YAML","size":1039,"subsystem":"ci","status":"VERIFIED"}
-{"path":".github/workflows/validate.yml","language":"YAML","size":1254,"subsystem":"ci","status":"VERIFIED"}
-{"path":".gitignore","language":"other","size":1406,"subsystem":"root","status":"VERIFIED"}
-{"path":"AGENTS.md","language":"Markdown","size":4042,"subsystem":"root","status":"VERIFIED"}
-{"path":"CLAUDE.md","language":"Markdown","size":11,"subsystem":"root","status":"VERIFIED"}
-{"path":"CONTRIBUTING.md","language":"Markdown","size":4443,"subsystem":"root","status":"VERIFIED"}
-{"path":"README.md","language":"Markdown","size":6656,"subsystem":"root","status":"VERIFIED"}
-{"path":"SECURITY.md","language":"Markdown","size":977,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble-packs/.editorconfig","language":"other","size":188,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/.gitattributes","language":"other","size":163,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/.gitignore","language":"other","size":371,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/AGENTS.md","language":"Markdown","size":1370,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/CHANGELOG.md","language":"Markdown","size":1655,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/LICENSE","language":"other","size":20132,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/README.md","language":"Markdown","size":2375,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/README.md","language":"Markdown","size":98,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/README.md","language":"Markdown","size":106,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/README.md","language":"Markdown","size":112,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/README.md","language":"Markdown","size":285,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/brief.md","language":"Markdown","size":928,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/db/plan.sql","language":"SQL","size":449,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/hints.md","language":"Markdown","size":434,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/mission.yaml","language":"YAML","size":2533,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/reference.md","language":"Markdown","size":925,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/solution/src/service.py","language":"Python","size":996,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/src/service.py","language":"Python","size":760,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/tests/test_recorded_consent_required.py","language":"Python","size":404,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/tests/test_retry_single_plan.py","language":"Python","size":424,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/tests/test_valid_plan.py","language":"Python","size":401,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/bridges/banking-healthcare/pack.yaml","language":"YAML","size":178,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/domains/README.md","language":"Markdown","size":99,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/domains/sde/README.md","language":"Markdown","size":163,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/domains/sde/pack.yaml","language":"YAML","size":161,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/foundations/README.md","language":"Markdown","size":120,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/foundations/software/README.md","language":"Markdown","size":185,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/foundations/software/pack.yaml","language":"YAML","size":131,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/paths.yaml","language":"YAML","size":2622,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/README.md","language":"Markdown","size":137,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/banking/README.md","language":"Markdown","size":225,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/banking/data/README.md","language":"Markdown","size":135,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/banking/data/accounts.csv","language":"CSV","size":285,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/banking/data/transfers.csv","language":"CSV","size":322,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/banking/pack.yaml","language":"YAML","size":466,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/general/README.md","language":"Markdown","size":216,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/general/data/README.md","language":"Markdown","size":103,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/general/data/records.csv","language":"CSV","size":418,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/general/pack.yaml","language":"YAML","size":405,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/healthcare/README.md","language":"Markdown","size":242,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/healthcare/data/README.md","language":"Markdown","size":147,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/healthcare/data/claim_submissions.csv","language":"CSV","size":322,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/healthcare/data/patients.csv","language":"CSV","size":292,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/healthcare/pack.yaml","language":"YAML","size":511,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/insurance/README.md","language":"Markdown","size":108,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/insurance/data/README.md","language":"Markdown","size":115,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/insurance/data/claims.csv","language":"CSV","size":152,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/sectors/insurance/pack.yaml","language":"YAML","size":435,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/README.md","language":"Markdown","size":161,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/README.md","language":"Markdown","size":746,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/diagnostic.yaml","language":"YAML","size":1803,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/brief.md","language":"Markdown","size":421,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/data/README.md","language":"Markdown","size":586,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/data/campaign.sql","language":"SQL","size":1730,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/data/generate.mjs","language":"JavaScript","size":1921,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/evidence/campaign_counts.csv","language":"CSV","size":53,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/hints.md","language":"Markdown","size":304,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/mission.yaml","language":"YAML","size":2965,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/reference.md","language":"Markdown","size":247,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/solution/service.py","language":"Python","size":457,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/src/service.py","language":"Python","size":183,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/tests/test_campaign.py","language":"Python","size":349,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/brief.md","language":"Markdown","size":603,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/data/README.md","language":"Markdown","size":613,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/data/generate.mjs","language":"JavaScript","size":1427,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/data/subscriptions.sql","language":"SQL","size":13461,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/evidence/chart_spec.md","language":"Markdown","size":135,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/hints.md","language":"Markdown","size":335,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/mission.yaml","language":"YAML","size":2958,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/reference.md","language":"Markdown","size":243,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/solution/service.py","language":"Python","size":346,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/src/service.py","language":"Python","size":189,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/tests/test_churn.py","language":"Python","size":311,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/brief.md","language":"Markdown","size":581,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/data/README.md","language":"Markdown","size":709,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/data/generate.mjs","language":"JavaScript","size":1853,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/data/sessions.sql","language":"SQL","size":6739,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/evidence/conversion_query.sql","language":"SQL","size":88,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/evidence/null_sample.csv","language":"CSV","size":121,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/hints.md","language":"Markdown","size":322,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/mission.yaml","language":"YAML","size":2812,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/reference.md","language":"Markdown","size":243,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/solution/service.py","language":"Python","size":326,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/src/service.py","language":"Python","size":206,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/tests/test_conversion.py","language":"Python","size":320,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/brief.md","language":"Markdown","size":616,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/README.md","language":"Markdown","size":813,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/attributions.sql","language":"SQL","size":10202,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/generate.mjs","language":"JavaScript","size":2589,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/orders.sql","language":"SQL","size":4833,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/evidence/joined_sample.csv","language":"CSV","size":264,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/evidence/revenue_query.sql","language":"SQL","size":170,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/hints.md","language":"Markdown","size":329,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/mission.yaml","language":"YAML","size":2914,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/reference.md","language":"Markdown","size":251,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/solution/service.py","language":"Python","size":281,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/src/service.py","language":"Python","size":203,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/tests/test_revenue.py","language":"Python","size":231,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/brief.md","language":"Markdown","size":569,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/data/README.md","language":"Markdown","size":732,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/data/generate.mjs","language":"JavaScript","size":2519,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/data/orders.sql","language":"SQL","size":16831,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/evidence/orders_sample.csv","language":"CSV","size":286,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/hints.md","language":"Markdown","size":318,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/mission.yaml","language":"YAML","size":3050,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/reference.md","language":"Markdown","size":309,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/solution/service.py","language":"Python","size":683,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/src/service.py","language":"Python","size":219,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/tests/test_months.py","language":"Python","size":717,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-analyst/pack.yaml","language":"YAML","size":342,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/README.md","language":"Markdown","size":799,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/diagnostic.yaml","language":"YAML","size":1936,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/brief.md","language":"Markdown","size":551,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/data/README.md","language":"Markdown","size":611,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/data/experiment.csv","language":"CSV","size":7771,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/data/generate.mjs","language":"JavaScript","size":1240,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/evidence/peek_log.md","language":"Markdown","size":222,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/hints.md","language":"Markdown","size":284,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/mission.yaml","language":"YAML","size":2845,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/reference.md","language":"Markdown","size":257,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/solution/service.py","language":"Python","size":424,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/src/service.py","language":"Python","size":191,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/tests/test_experiment.py","language":"Python","size":340,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/brief.md","language":"Markdown","size":498,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/data/README.md","language":"Markdown","size":633,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/data/generate.mjs","language":"JavaScript","size":967,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/data/loans.csv","language":"CSV","size":8038,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/evidence/model_report.md","language":"Markdown","size":131,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/hints.md","language":"Markdown","size":276,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/mission.yaml","language":"YAML","size":2803,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/reference.md","language":"Markdown","size":236,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/solution/service.py","language":"Python","size":830,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/src/service.py","language":"Python","size":219,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/tests/test_baseline.py","language":"Python","size":300,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/brief.md","language":"Markdown","size":476,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/data/README.md","language":"Markdown","size":584,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/data/generate.mjs","language":"JavaScript","size":1099,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/data/pilot.csv","language":"CSV","size":1627,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/evidence/pilot_summary.md","language":"Markdown","size":151,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/hints.md","language":"Markdown","size":264,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/mission.yaml","language":"YAML","size":2843,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/reference.md","language":"Markdown","size":233,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/solution/service.py","language":"Python","size":569,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/src/service.py","language":"Python","size":195,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/tests/test_design.py","language":"Python","size":317,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/brief.md","language":"Markdown","size":508,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/data/README.md","language":"Markdown","size":698,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/data/admissions.csv","language":"CSV","size":10240,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/data/generate.mjs","language":"JavaScript","size":1801,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/evidence/aggregate_report.md","language":"Markdown","size":126,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/hints.md","language":"Markdown","size":264,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/mission.yaml","language":"YAML","size":2966,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/reference.md","language":"Markdown","size":262,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/solution/service.py","language":"Python","size":662,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/src/service.py","language":"Python","size":216,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/tests/test_admissions.py","language":"Python","size":809,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/brief.md","language":"Markdown","size":542,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/data/README.md","language":"Markdown","size":678,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/data/generate.mjs","language":"JavaScript","size":1157,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/data/leads.csv","language":"CSV","size":6046,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/evidence/model_report.md","language":"Markdown","size":167,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/hints.md","language":"Markdown","size":275,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/mission.yaml","language":"YAML","size":2824,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/reference.md","language":"Markdown","size":265,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/solution/service.py","language":"Python","size":497,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/src/service.py","language":"Python","size":213,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/tests/test_leakage.py","language":"Python","size":296,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/data-scientist/pack.yaml","language":"YAML","size":379,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/README.md","language":"Markdown","size":1002,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/diagnostic.yaml","language":"YAML","size":2223,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/brief.md","language":"Markdown","size":547,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/data/README.md","language":"Markdown","size":562,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/data/generate.mjs","language":"JavaScript","size":987,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/data/monitoring.csv","language":"CSV","size":390,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/evidence/monitoring_report.md","language":"Markdown","size":151,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/hints.md","language":"Markdown","size":215,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/mission.yaml","language":"YAML","size":2769,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/reference.md","language":"Markdown","size":304,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/solution/service.py","language":"Python","size":294,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/src/service.py","language":"Python","size":192,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/tests/test_drift.py","language":"Python","size":326,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/brief.md","language":"Markdown","size":864,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/evidence/loss_table.csv","language":"CSV","size":49,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/evidence/prices.csv","language":"CSV","size":17,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/hints.md","language":"Markdown","size":496,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/mission.yaml","language":"YAML","size":2981,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/reference.md","language":"Markdown","size":408,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/solution/service.py","language":"Python","size":424,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/src/service.py","language":"Python","size":413,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/tests/test_absolute.py","language":"Python","size":163,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/tests/test_gradient.py","language":"Python","size":247,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/tests/test_squared.py","language":"Python","size":209,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/brief.md","language":"Markdown","size":788,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/evidence/data.csv","language":"CSV","size":25,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/hints.md","language":"Markdown","size":397,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/mission.yaml","language":"YAML","size":2775,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/reference.md","language":"Markdown","size":383,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/solution/service.py","language":"Python","size":463,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/src/service.py","language":"Python","size":297,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/tests/test_line.py","language":"Python","size":297,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/tests/test_predict.py","language":"Python","size":177,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/brief.md","language":"Markdown","size":1065,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/evidence/training_log.csv","language":"CSV","size":84,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/hints.md","language":"Markdown","size":481,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/mission.yaml","language":"YAML","size":3093,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/reference.md","language":"Markdown","size":470,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/solution/service.py","language":"Python","size":735,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/src/service.py","language":"Python","size":534,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/tests/test_fit.py","language":"Python","size":331,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/tests/test_gradient.py","language":"Python","size":353,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/tests/test_predict.py","language":"Python","size":177,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/brief.md","language":"Markdown","size":502,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/data/README.md","language":"Markdown","size":479,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/data/generate.mjs","language":"JavaScript","size":696,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/data/serving.csv","language":"CSV","size":150,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/evidence/pipeline.md","language":"Markdown","size":235,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/hints.md","language":"Markdown","size":214,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/mission.yaml","language":"YAML","size":2688,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/reference.md","language":"Markdown","size":295,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/solution/service.py","language":"Python","size":257,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/src/service.py","language":"Python","size":189,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/tests/test_predict.py","language":"Python","size":332,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/brief.md","language":"Markdown","size":459,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/data/README.md","language":"Markdown","size":572,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/data/generate.mjs","language":"JavaScript","size":967,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/data/transactions.csv","language":"CSV","size":8444,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/evidence/model_report.md","language":"Markdown","size":192,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/hints.md","language":"Markdown","size":291,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/mission.yaml","language":"YAML","size":2785,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/reference.md","language":"Markdown","size":341,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/solution/service.py","language":"Python","size":743,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/src/service.py","language":"Python","size":228,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/tests/test_evaluate.py","language":"Python","size":470,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/brief.md","language":"Markdown","size":466,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/evidence/input_spec.md","language":"Markdown","size":112,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/hints.md","language":"Markdown","size":206,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/mission.yaml","language":"YAML","size":2624,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/reference.md","language":"Markdown","size":255,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/solution/service.py","language":"Python","size":807,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/src/service.py","language":"Python","size":176,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/tests/test_validate.py","language":"Python","size":587,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/ml-engineer/pack.yaml","language":"YAML","size":324,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/README.md","language":"Markdown","size":171,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/diagnostic.yaml","language":"YAML","size":3174,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/README.md","language":"Markdown","size":166,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/README.md","language":"Markdown","size":273,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/brief.md","language":"Markdown","size":828,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/db/permissions.sql","language":"SQL","size":371,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/hints.md","language":"Markdown","size":434,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/mission.yaml","language":"YAML","size":2357,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/reference.md","language":"Markdown","size":852,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/solution/src/service.py","language":"Python","size":762,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/src/service.py","language":"Python","size":654,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/tests/test_caller_role_ignored.py","language":"Python","size":273,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/tests/test_foreign_record_denied.py","language":"Python","size":276,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/tests/test_owner_record_allowed.py","language":"Python","size":383,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/README.md","language":"Markdown","size":241,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/brief.md","language":"Markdown","size":794,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/db/query.sql","language":"SQL","size":242,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/hints.md","language":"Markdown","size":410,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/mission.yaml","language":"YAML","size":2292,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/reference.md","language":"Markdown","size":842,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/solution/src/service.py","language":"Python","size":614,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/src/service.py","language":"Python","size":599,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/tests/test_indexed_lookup.py","language":"Python","size":666,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/tests/test_missing_key.py","language":"Python","size":221,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/tests/test_updated_index.py","language":"Python","size":394,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/README.md","language":"Markdown","size":325,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/brief.md","language":"Markdown","size":841,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/db/README.md","language":"Markdown","size":96,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/db/seed.sql","language":"SQL","size":464,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/hints.md","language":"Markdown","size":462,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/logs/README.md","language":"Markdown","size":156,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/mission.yaml","language":"YAML","size":2384,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/reference.md","language":"Markdown","size":1176,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/solution/README.md","language":"Markdown","size":145,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/solution/src/service.py","language":"Python","size":1136,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/src/README.md","language":"Markdown","size":181,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/src/service.py","language":"Python","size":597,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/README.md","language":"Markdown","size":177,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/test_interleaved.py","language":"Python","size":690,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/test_key_reuse.py","language":"Python","size":459,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/test_retry.py","language":"Python","size":522,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble-packs/specializations/sde-backend/pack.yaml","language":"YAML","size":389,"subsystem":"content packs","status":"VERIFIED"}
-{"path":"assemble/.editorconfig","language":"other","size":212,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/.gitattributes","language":"other","size":186,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/.gitignore","language":"other","size":590,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/.nvmrc","language":"other","size":3,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/.prettierignore","language":"other","size":48,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/.prettierrc","language":"other","size":90,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/AGENTS.md","language":"Markdown","size":1584,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/CHANGELOG.md","language":"Markdown","size":16455,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/CLAUDE.md","language":"Markdown","size":11,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/CODE_OF_CONDUCT.md","language":"Markdown","size":5408,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/CONTRIBUTING.md","language":"Markdown","size":1691,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/Cargo.toml","language":"TOML","size":170,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/GOVERNANCE.md","language":"Markdown","size":684,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/LICENSE","language":"other","size":1078,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/README.md","language":"Markdown","size":3566,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/SECURITY.md","language":"Markdown","size":919,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/SUPPORT.md","language":"Markdown","size":522,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/app/README.md","language":"Markdown","size":1192,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/app.config.yaml","language":"YAML","size":292,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/index.html","language":"other","size":295,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/package.json","language":"JSON","size":1196,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/Cargo.toml","language":"TOML","size":698,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/README.md","language":"Markdown","size":571,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/build.rs","language":"Rust","size":39,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/capabilities/default.json","language":"JSON","size":255,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml","language":"XML","size":261,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/icons/android/values/ic_launcher_background.xml","language":"XML","size":118,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/src/commands.rs","language":"Rust","size":63459,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/src/lib.rs","language":"Rust","size":3511,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/src/main.rs","language":"Rust","size":106,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/tauri.conf.json","language":"JSON","size":2018,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src-tauri/tauri.release.conf.json","language":"JSON","size":107,"subsystem":"app (tauri)","status":"VERIFIED"}
-{"path":"assemble/app/src/App.tsx","language":"TypeScript","size":12476,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/README.md","language":"Markdown","size":1223,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/RunnerSpike.tsx","language":"TypeScript","size":2649,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/StarterProof.tsx","language":"TypeScript","size":2317,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/StarterWorkspace.tsx","language":"TypeScript","size":17456,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/ai-api.ts","language":"TypeScript","size":1138,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/components/ChatbotMark.tsx","language":"TypeScript","size":4038,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/components/LogoMark.tsx","language":"TypeScript","size":1943,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/components/QuoteFooter.tsx","language":"TypeScript","size":980,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/components/ReadinessPanel.tsx","language":"TypeScript","size":1357,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/components/captions.ts","language":"TypeScript","size":7021,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/config.ts","language":"TypeScript","size":230,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/document-api.ts","language":"TypeScript","size":1816,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/logging.ts","language":"TypeScript","size":578,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/main.tsx","language":"TypeScript","size":615,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/mission-api.ts","language":"TypeScript","size":14644,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/python-files.ts","language":"TypeScript","size":617,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/readiness.ts","language":"TypeScript","size":1041,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/routes.tsx","language":"TypeScript","size":3506,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/AiSettings.tsx","language":"TypeScript","size":6249,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/DiagnosticsChecks.tsx","language":"TypeScript","size":4585,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/DocsScreen.tsx","language":"TypeScript","size":1934,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/LearnerScreens.tsx","language":"TypeScript","size":4775,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/LearnerSetupScreens.tsx","language":"TypeScript","size":31539,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/MissionResultScreen.tsx","language":"TypeScript","size":2284,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/MissionsScreen.tsx","language":"TypeScript","size":3603,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/PassportScreen.tsx","language":"TypeScript","size":3666,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/screens/ProgressScreen.tsx","language":"TypeScript","size":6665,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/styles.css","language":"CSS","size":30844,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/theme.ts","language":"TypeScript","size":941,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/tokens.css","language":"CSS","size":935,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/src/update-api.ts","language":"TypeScript","size":794,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/config.test.ts","language":"TypeScript","size":745,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/diagnostics.test.ts","language":"TypeScript","size":532,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/home.test.ts","language":"TypeScript","size":1637,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/learner-setup.test.tsx","language":"TypeScript","size":8052,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/logging.test.ts","language":"TypeScript","size":1024,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/mission-api.test.ts","language":"TypeScript","size":14509,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/mission-result.test.tsx","language":"TypeScript","size":1923,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/python-files.test.ts","language":"TypeScript","size":499,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/readiness.test.ts","language":"TypeScript","size":1912,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tests/routes.test.ts","language":"TypeScript","size":2540,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/tsconfig.json","language":"JSON","size":537,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/app/vite.config.ts","language":"TypeScript","size":1971,"subsystem":"app","status":"VERIFIED"}
-{"path":"assemble/crates/README.md","language":"Markdown","size":156,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/Cargo.toml","language":"TOML","size":651,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/README.md","language":"Markdown","size":749,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/0001_init.sql","language":"SQL","size":2090,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/0002_pack_delivery.sql","language":"SQL","size":342,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/0003_path_selection.sql","language":"SQL","size":531,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/0004_profile_targets.sql","language":"SQL","size":4637,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/0005_attempt_n4.sql","language":"SQL","size":376,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/0006_documents.sql","language":"SQL","size":1730,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/migrations/README.md","language":"Markdown","size":247,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/README.md","language":"Markdown","size":152,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/ai.rs","language":"Rust","size":20713,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/config.rs","language":"Rust","size":1066,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/diagnostics.rs","language":"Rust","size":4169,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/docs.rs","language":"Rust","size":34998,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/error.rs","language":"Rust","size":668,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/lib.rs","language":"Rust","size":216,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/README.md","language":"Markdown","size":480,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/catalog.rs","language":"Rust","size":4795,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/install.rs","language":"Rust","size":26412,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/load.rs","language":"Rust","size":33583,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/mod.rs","language":"Rust","size":406,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/registry.rs","language":"Rust","size":3330,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/verify.rs","language":"Rust","size":7988,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/packs/view.rs","language":"Rust","size":10202,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/passport.rs","language":"Rust","size":6352,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/profile_targets.rs","language":"Rust","size":5370,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/queue.rs","language":"Rust","size":19473,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/roles.rs","language":"Rust","size":14866,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/scoring.rs","language":"Rust","size":12491,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/skills.rs","language":"Rust","size":10433,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/storage/README.md","language":"Markdown","size":295,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/storage/backup.rs","language":"Rust","size":5572,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/src/storage/mod.rs","language":"Rust","size":60073,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/README.md","language":"Markdown","size":577,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/ai.rs","language":"Rust","size":3566,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/config.rs","language":"Rust","size":1691,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/content_packs.rs","language":"Rust","size":11525,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/delivery_http.rs","language":"Rust","size":8535,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/docs.rs","language":"Rust","size":7151,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/brief.md","language":"Markdown","size":127,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/hints.md","language":"Markdown","size":96,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/mission.yaml","language":"YAML","size":1225,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/reference.md","language":"Markdown","size":71,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/solution/src/service.py","language":"Python","size":126,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/src/service.py","language":"Python","size":45,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/tests/test_bridge.py","language":"Python","size":117,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/pack.yaml","language":"YAML","size":160,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/sector-alpha/pack.yaml","language":"YAML","size":334,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/sector-beta/pack.yaml","language":"YAML","size":313,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/brief.md","language":"Markdown","size":131,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/hints.md","language":"Markdown","size":56,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/mission.yaml","language":"YAML","size":1525,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/reference.md","language":"Markdown","size":40,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/solution/src/service.py","language":"Python","size":28,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/src/service.py","language":"Python","size":28,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/tests/test_retry.py","language":"Python","size":34,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/brief.md","language":"Markdown","size":46,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/hints.md","language":"Markdown","size":21,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/mission.yaml","language":"YAML","size":1269,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/reference.md","language":"Markdown","size":23,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/src/service.py","language":"Python","size":27,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/tests/test_access.py","language":"Python","size":35,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/pack.yaml","language":"YAML","size":176,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/sector-alpha/pack.yaml","language":"YAML","size":206,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/brief.md","language":"Markdown","size":34,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/hints.md","language":"Markdown","size":14,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/mission.yaml","language":"YAML","size":1017,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/reference.md","language":"Markdown","size":18,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/src/service.py","language":"Python","size":20,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/tests/test_retry.py","language":"Python","size":34,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/pack.yaml","language":"YAML","size":93,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/sector-alpha/pack.yaml","language":"YAML","size":206,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/brief.md","language":"Markdown","size":29,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/hints.md","language":"Markdown","size":14,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/mission.yaml","language":"YAML","size":986,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/reference.md","language":"Markdown","size":18,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/src/service.py","language":"Python","size":20,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/tests/test_retry.py","language":"Python","size":34,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/pack.yaml","language":"YAML","size":93,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/pack_delivery.rs","language":"Rust","size":31935,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/phase8.rs","language":"Rust","size":6530,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/phase_n4.rs","language":"Rust","size":22401,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/profile_targets.rs","language":"Rust","size":21756,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/queue.rs","language":"Rust","size":15940,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/recovery.rs","language":"Rust","size":17131,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/rubric_samples.rs","language":"Rust","size":2572,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/security_boundaries.rs","language":"Rust","size":4395,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/crates/assemble-core/tests/starter_pack.rs","language":"Rust","size":5529,"subsystem":"assemble-core","status":"VERIFIED"}
-{"path":"assemble/docs/ARCHITECTURE.md","language":"Markdown","size":15439,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/AUTHORING_GUIDE.md","language":"Markdown","size":2114,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/CURRICULUM.md","language":"Markdown","size":12841,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/DOCUMENT_LAYER.md","language":"Markdown","size":6174,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/GOOD_FIRST_ISSUES.md","language":"Markdown","size":1590,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/MISSION_QUALITY.md","language":"Markdown","size":3158,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/PACK_AUTHORING.md","language":"Markdown","size":4984,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/ROADMAP.md","language":"Markdown","size":2020,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/SECURITY_MODEL.md","language":"Markdown","size":3072,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/SETUP.md","language":"Markdown","size":7341,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/SIGNING.md","language":"Markdown","size":4650,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/SPEC.md","language":"Markdown","size":65158,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/TESTING.md","language":"Markdown","size":2467,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/VERSIONING.md","language":"Markdown","size":4773,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0000-template.md","language":"Markdown","size":489,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0001-pack-cli-language.md","language":"Markdown","size":1394,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0002-phase4-starter-mission.md","language":"Markdown","size":2309,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0003-phase5-mission-registry.md","language":"Markdown","size":4400,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0004-phase6-signed-pack-delivery.md","language":"Markdown","size":4906,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0005-phase7-path-setup-diagnostic-and-queue.md","language":"Markdown","size":6219,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0006-document-intelligence-layer.md","language":"Markdown","size":3363,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/0007-sector-role-level-adaptive-missions.md","language":"Markdown","size":6721,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/docs/adr/README.md","language":"Markdown","size":689,"subsystem":"docs (app)","status":"VERIFIED"}
-{"path":"assemble/eslint.config.js","language":"JavaScript","size":954,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/package.json","language":"JSON","size":1399,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/README.md","language":"Markdown","size":580,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/package.json","language":"JSON","size":472,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/README.md","language":"Markdown","size":377,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/components/README.md","language":"Markdown","size":150,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/index.ts","language":"TypeScript","size":971,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/Diagnostic.tsx","language":"TypeScript","size":2171,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/Downloads.tsx","language":"TypeScript","size":2943,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/MissionBoard.tsx","language":"TypeScript","size":1696,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/Passport.tsx","language":"TypeScript","size":4525,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/README.md","language":"Markdown","size":726,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/ScreenFrame.tsx","language":"TypeScript","size":413,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/Setup.tsx","language":"TypeScript","size":9418,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/src/screens/Workspace.tsx","language":"TypeScript","size":25179,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/tests/a11y.test.tsx","language":"TypeScript","size":6348,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/tests/screens.test.tsx","language":"TypeScript","size":14864,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/core-ui/tsconfig.json","language":"JSON","size":514,"subsystem":"core-ui","status":"VERIFIED"}
-{"path":"assemble/packages/runners/README.md","language":"Markdown","size":663,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/package.json","language":"JSON","size":431,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/README.md","language":"Markdown","size":229,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/index.ts","language":"TypeScript","size":9980,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/isolation-check.ts","language":"TypeScript","size":1145,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/python-project.ts","language":"TypeScript","size":3892,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/workers/isolation.worker.ts","language":"TypeScript","size":672,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/workers/python.worker.ts","language":"TypeScript","size":4488,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/src/workers/sqlite.worker.ts","language":"TypeScript","size":2233,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/tests/README.md","language":"Markdown","size":159,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/tests/asset-base.test.ts","language":"TypeScript","size":444,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/tests/isolation.test.ts","language":"TypeScript","size":2264,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/tests/python-project.test.ts","language":"TypeScript","size":3523,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/runners/tsconfig.json","language":"JSON","size":473,"subsystem":"runners","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/README.md","language":"Markdown","size":150,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/json/README.md","language":"Markdown","size":141,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/json/app-config.schema.json","language":"JSON","size":1123,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/json/catalog.schema.json","language":"JSON","size":3826,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/json/diagnostic.schema.json","language":"JSON","size":1216,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/json/mission.schema.json","language":"JSON","size":8501,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/json/pack.schema.json","language":"JSON","size":2382,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/package.json","language":"JSON","size":333,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/src/README.md","language":"Markdown","size":156,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/src/index.ts","language":"TypeScript","size":5779,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/tests/schemas.test.ts","language":"TypeScript","size":3910,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/packages/schemas/tsconfig.json","language":"JSON","size":460,"subsystem":"schemas","status":"VERIFIED"}
-{"path":"assemble/rust-toolchain.toml","language":"TOML","size":98,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/scripts/check-tools.ps1","language":"PowerShell","size":4636,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/scripts/check-tools.sh","language":"Shell","size":2319,"subsystem":"root","status":"VERIFIED"}
-{"path":"assemble/starter-pack/README.md","language":"Markdown","size":349,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/README.md","language":"Markdown","size":106,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/README.md","language":"Markdown","size":193,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/brief.md","language":"Markdown","size":805,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/db/seed.sql","language":"SQL","size":478,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/hints.md","language":"Markdown","size":435,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/mission.yaml","language":"YAML","size":2278,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/reference.md","language":"Markdown","size":1128,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/solution/src/service.py","language":"Python","size":1182,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/src/service.py","language":"Python","size":623,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/tests/test_interleaved.py","language":"Python","size":699,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/tests/test_key_reuse.py","language":"Python","size":466,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/missions/tutorial/tests/test_retry.py","language":"Python","size":539,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/pack.yaml","language":"YAML","size":81,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/ai-agent-engineer.yaml","language":"YAML","size":609,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/ai-ai-engineer.yaml","language":"YAML","size":588,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/ai-cv-engineer.yaml","language":"YAML","size":627,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/ai-llm-engineer.yaml","language":"YAML","size":592,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/ai-ml-engineer.yaml","language":"YAML","size":606,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/analytics-bi-analyst.yaml","language":"YAML","size":658,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/analytics-business-analyst.yaml","language":"YAML","size":625,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/analytics-data-analyst.yaml","language":"YAML","size":585,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/catalog.yaml","language":"YAML","size":5603,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/cloud-devops-cloud-engineer.yaml","language":"YAML","size":631,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/cloud-devops-devops-engineer.yaml","language":"YAML","size":635,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/cloud-devops-sre.yaml","language":"YAML","size":653,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/cyber-appsec-engineer.yaml","language":"YAML","size":673,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/cyber-security-engineer.yaml","language":"YAML","size":639,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/cyber-soc-analyst.yaml","language":"YAML","size":662,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/data-engineering-analytics-engineer.yaml","language":"YAML","size":671,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/data-engineering-data-engineer.yaml","language":"YAML","size":651,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/data-science-applied-scientist.yaml","language":"YAML","size":710,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/data-science-data-scientist.yaml","language":"YAML","size":674,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/domain-groups.yaml","language":"YAML","size":1421,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/gtm-gtm-analyst.yaml","language":"YAML","size":619,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/gtm-gtm-engineer.yaml","language":"YAML","size":654,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/gtm-gtm-strategist.yaml","language":"YAML","size":634,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/qa-automation-engineer.yaml","language":"YAML","size":635,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/qa-qa-engineer.yaml","language":"YAML","size":588,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sales-client-manager.yaml","language":"YAML","size":669,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sales-client-support.yaml","language":"YAML","size":664,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sales-pre-sales.yaml","language":"YAML","size":675,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sde-api.yaml","language":"YAML","size":603,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sde-backend.yaml","language":"YAML","size":647,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sde-frontend.yaml","language":"YAML","size":623,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sde-fullstack.yaml","language":"YAML","size":630,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sde-mobile.yaml","language":"YAML","size":615,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sde-software.yaml","language":"YAML","size":623,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/sectors.yaml","language":"YAML","size":7862,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/starter-pack/roles/skill-maps.yaml","language":"YAML","size":12119,"subsystem":"starter-pack","status":"VERIFIED"}
-{"path":"assemble/tests/README.md","language":"Markdown","size":262,"subsystem":"e2e","status":"VERIFIED"}
-{"path":"assemble/tests/e2e/README.md","language":"Markdown","size":511,"subsystem":"e2e","status":"VERIFIED"}
-{"path":"assemble/tests/e2e/package.json","language":"JSON","size":276,"subsystem":"e2e","status":"VERIFIED"}
-{"path":"assemble/tests/e2e/smoke.test.ts","language":"TypeScript","size":982,"subsystem":"e2e","status":"VERIFIED"}
-{"path":"assemble/tests/e2e/tsconfig.json","language":"JSON","size":489,"subsystem":"e2e","status":"VERIFIED"}
-{"path":"assemble/tests/e2e/uia/n3-onboarding-proof.ps1","language":"PowerShell","size":9322,"subsystem":"e2e","status":"VERIFIED"}
-{"path":"assemble/tools/README.md","language":"Markdown","size":98,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/check-app-version.mjs","language":"JavaScript","size":1646,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/check-availability.mjs","language":"JavaScript","size":2394,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/check-code-index.mjs","language":"JavaScript","size":7413,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/check-contrast.mjs","language":"JavaScript","size":3050,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/check-links.mjs","language":"JavaScript","size":1512,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/check-tracked.mjs","language":"JavaScript","size":3320,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/gen-code-index.mjs","language":"JavaScript","size":15752,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/brief.md","language":"Markdown","size":117,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/data/README.md","language":"Markdown","size":100,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/data/generate.mjs","language":"JavaScript","size":777,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/evidence/sample.csv","language":"CSV","size":24,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/hints.md","language":"Markdown","size":71,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/mission.yaml","language":"YAML","size":1694,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/reference.md","language":"Markdown","size":91,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/solution/service.py","language":"Python","size":194,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/src/service.py","language":"Python","size":137,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/mission-template/tests/test_mission.py","language":"Python","size":198,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/README.md","language":"Markdown","size":138,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/package.json","language":"JSON","size":432,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/README.md","language":"Markdown","size":78,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/catalog.ts","language":"TypeScript","size":20461,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/diagnostics.ts","language":"TypeScript","size":1146,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/fs-utils.ts","language":"TypeScript","size":2978,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/main.ts","language":"TypeScript","size":4307,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/publish.ts","language":"TypeScript","size":1433,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/schema.ts","language":"TypeScript","size":1816,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/sign.ts","language":"TypeScript","size":1466,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/validate.ts","language":"TypeScript","size":30971,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/src/verify.ts","language":"TypeScript","size":5743,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/tests/README.md","language":"Markdown","size":79,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/tests/catalog.test.ts","language":"TypeScript","size":10047,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/tests/pack-cli.test.ts","language":"TypeScript","size":14369,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/pack-cli/tsconfig.json","language":"JSON","size":539,"subsystem":"pack-cli","status":"VERIFIED"}
-{"path":"assemble/tools/setup-signing.mjs","language":"JavaScript","size":2605,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tools/tauri-release.mjs","language":"JavaScript","size":1385,"subsystem":"tools","status":"VERIFIED"}
-{"path":"assemble/tsconfig.base.json","language":"JSON","size":412,"subsystem":"root","status":"VERIFIED"}
-{"path":"docs/STATUS.md","language":"Markdown","size":4543,"subsystem":"docs (workspace)","status":"VERIFIED"}
-{"path":"docs/agent-memory/BLUEPRINT.md","language":"Markdown","size":44831,"subsystem":"docs (workspace)","status":"VERIFIED"}
-{"path":"llms.txt","language":"other","size":1422,"subsystem":"root","status":"VERIFIED"}
-{"path":"roles-sectors.md","language":"Markdown","size":9491,"subsystem":"root","status":"VERIFIED"}
+{"_header":{"commit":"d64d3222c64a668b764d4875427e362420c56d8f","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
+{"path":".agents/skills/assemble-repo/SKILL.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":".github/CODEOWNERS","language":"other","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/ISSUE_TEMPLATE/bug_report.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/ISSUE_TEMPLATE/build_failure.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/ISSUE_TEMPLATE/config.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/ISSUE_TEMPLATE/feature_request.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/PULL_REQUEST_TEMPLATE.md","language":"Markdown","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/dependabot.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/workflows/ci.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/workflows/publish.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/workflows/release.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/workflows/security.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".github/workflows/validate.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
+{"path":".gitignore","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"AGENTS.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"CLAUDE.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"CONTRIBUTING.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"README.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"SECURITY.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble-packs/.editorconfig","language":"other","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/.gitattributes","language":"other","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/.gitignore","language":"other","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/AGENTS.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/CHANGELOG.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/LICENSE","language":"other","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/db/plan.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/solution/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/tests/test_recorded_consent_required.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/tests/test_retry_single_plan.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/tests/test_valid_plan.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/bridges/banking-healthcare/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/domains/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/domains/sde/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/domains/sde/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/foundations/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/foundations/software/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/foundations/software/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/paths.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/banking/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/banking/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/banking/data/accounts.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/banking/data/transfers.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/banking/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/general/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/general/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/general/data/records.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/general/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/healthcare/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/healthcare/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/healthcare/data/claim_submissions.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/healthcare/data/patients.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/healthcare/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/insurance/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/insurance/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/insurance/data/claims.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/sectors/insurance/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/diagnostic.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/data/campaign.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/evidence/campaign_counts.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/campaign-proof/tests/test_campaign.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/data/subscriptions.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/evidence/chart_spec.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/churn-metric/tests/test_churn.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/data/sessions.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/evidence/conversion_query.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/evidence/null_sample.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/conversion-denominator/tests/test_conversion.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/attributions.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/data/orders.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/evidence/joined_sample.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/evidence/revenue_query.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/tests/test_revenue.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/data/orders.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/evidence/orders_sample.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/missions/outliers-mix/tests/test_months.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-analyst/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/diagnostic.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/data/experiment.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/evidence/peek_log.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/ab-peeking/tests/test_experiment.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/data/loans.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/evidence/model_report.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/baseline-classifier/tests/test_baseline.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/data/pilot.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/evidence/pilot_summary.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/experiment-design/tests/test_design.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/data/admissions.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/evidence/aggregate_report.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/simpsons-paradox/tests/test_admissions.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/data/leads.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/evidence/model_report.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/missions/target-leakage/tests/test_leakage.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/data-scientist/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/diagnostic.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/data/monitoring.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/evidence/monitoring_report.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/drift-rollback/tests/test_drift.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/evidence/loss_table.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/evidence/prices.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/tests/test_absolute.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/tests/test_gradient.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/tests/test_squared.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/evidence/data.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/tests/test_line.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/fitting-a-line/tests/test_predict.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/evidence/training_log.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/tests/test_fit.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/tests/test_gradient.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/gradient-descent/tests/test_predict.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/data/serving.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/evidence/pipeline.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/tests/test_predict.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/data/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/data/generate.mjs","language":"JavaScript","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/data/transactions.csv","language":"CSV","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/evidence/model_report.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/rare-class-recall/tests/test_evaluate.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/evidence/input_spec.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/solution/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/missions/validate-input/tests/test_validate.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/ml-engineer/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/diagnostic.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/db/permissions.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/solution/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/tests/test_caller_role_ignored.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/tests/test_foreign_record_denied.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/tests/test_owner_record_allowed.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/db/query.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/solution/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/tests/test_indexed_lookup.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/tests/test_missing_key.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/fix-slow-search/tests/test_updated_index.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/brief.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/db/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/db/seed.sql","language":"SQL","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/hints.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/logs/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/mission.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/reference.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/solution/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/solution/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/src/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/src/service.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/README.md","language":"Markdown","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/test_interleaved.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/test_key_reuse.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/tests/test_retry.py","language":"Python","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble-packs/specializations/sde-backend/pack.yaml","language":"YAML","subsystem":"content packs","status":"VERIFIED"}
+{"path":"assemble/.editorconfig","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/.gitattributes","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/.gitignore","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/.nvmrc","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/.prettierignore","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/.prettierrc","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/AGENTS.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/CHANGELOG.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/CLAUDE.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/CODE_OF_CONDUCT.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/CONTRIBUTING.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/Cargo.toml","language":"TOML","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/GOVERNANCE.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/LICENSE","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/README.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/SECURITY.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/SUPPORT.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/app/README.md","language":"Markdown","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/app.config.yaml","language":"YAML","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/index.html","language":"other","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/package.json","language":"JSON","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/Cargo.toml","language":"TOML","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/README.md","language":"Markdown","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/build.rs","language":"Rust","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/capabilities/default.json","language":"JSON","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml","language":"XML","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/icons/android/values/ic_launcher_background.xml","language":"XML","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/src/commands.rs","language":"Rust","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/src/lib.rs","language":"Rust","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/src/main.rs","language":"Rust","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/tauri.conf.json","language":"JSON","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src-tauri/tauri.release.conf.json","language":"JSON","subsystem":"app (tauri)","status":"VERIFIED"}
+{"path":"assemble/app/src/App.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/README.md","language":"Markdown","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/RunnerSpike.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/StarterProof.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/StarterWorkspace.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/ai-api.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/components/ChatbotMark.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/components/LogoMark.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/components/QuoteFooter.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/components/ReadinessPanel.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/components/captions.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/config.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/document-api.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/logging.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/main.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/mission-api.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/python-files.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/readiness.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/routes.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/AiSettings.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/DiagnosticsChecks.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/DocsScreen.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/LearnerScreens.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/LearnerSetupScreens.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/MissionResultScreen.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/MissionsScreen.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/PassportScreen.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/screens/ProgressScreen.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/styles.css","language":"CSS","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/theme.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/tokens.css","language":"CSS","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/src/update-api.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/config.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/diagnostics.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/home.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/learner-setup.test.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/logging.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/mission-api.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/mission-result.test.tsx","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/python-files.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/readiness.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tests/routes.test.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/tsconfig.json","language":"JSON","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/app/vite.config.ts","language":"TypeScript","subsystem":"app","status":"VERIFIED"}
+{"path":"assemble/crates/README.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/Cargo.toml","language":"TOML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/README.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/0001_init.sql","language":"SQL","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/0002_pack_delivery.sql","language":"SQL","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/0003_path_selection.sql","language":"SQL","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/0004_profile_targets.sql","language":"SQL","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/0005_attempt_n4.sql","language":"SQL","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/0006_documents.sql","language":"SQL","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/migrations/README.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/README.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/ai.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/config.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/diagnostics.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/docs.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/error.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/lib.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/README.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/catalog.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/install.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/load.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/mod.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/registry.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/verify.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/packs/view.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/passport.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/profile_targets.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/queue.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/roles.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/scoring.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/skills.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/storage/README.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/storage/backup.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/src/storage/mod.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/README.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/ai.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/config.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/content_packs.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/delivery_http.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/docs.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/brief.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/hints.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/mission.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/reference.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/solution/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/tests/test_bridge.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/bridge/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/sector-alpha/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/sector-beta/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/brief.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/hints.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/mission.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/reference.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/solution/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/tests/test_retry.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/brief.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/hints.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/mission.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/reference.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/tests/test_access.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/content/specialization/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/sector-alpha/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/brief.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/hints.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/mission.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/reference.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/tests/test_retry.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/sector-alpha/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/brief.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/hints.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/mission.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/reference.md","language":"Markdown","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/src/service.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/tests/test_retry.py","language":"Python","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/pack.yaml","language":"YAML","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/pack_delivery.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/phase8.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/phase_n4.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/profile_targets.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/queue.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/recovery.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/rubric_samples.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/security_boundaries.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/crates/assemble-core/tests/starter_pack.rs","language":"Rust","subsystem":"assemble-core","status":"VERIFIED"}
+{"path":"assemble/docs/ARCHITECTURE.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/AUTHORING_GUIDE.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/CURRICULUM.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/DOCUMENT_LAYER.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/GOOD_FIRST_ISSUES.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/MISSION_QUALITY.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/PACK_AUTHORING.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/ROADMAP.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/SECURITY_MODEL.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/SETUP.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/SIGNING.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/SPEC.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/TESTING.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/VERSIONING.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0000-template.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0001-pack-cli-language.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0002-phase4-starter-mission.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0003-phase5-mission-registry.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0004-phase6-signed-pack-delivery.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0005-phase7-path-setup-diagnostic-and-queue.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0006-document-intelligence-layer.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/0007-sector-role-level-adaptive-missions.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/docs/adr/README.md","language":"Markdown","subsystem":"docs (app)","status":"VERIFIED"}
+{"path":"assemble/eslint.config.js","language":"JavaScript","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/package.json","language":"JSON","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/README.md","language":"Markdown","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/package.json","language":"JSON","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/README.md","language":"Markdown","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/components/README.md","language":"Markdown","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/index.ts","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/Diagnostic.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/Downloads.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/MissionBoard.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/Passport.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/README.md","language":"Markdown","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/ScreenFrame.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/Setup.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/src/screens/Workspace.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/tests/a11y.test.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/tests/screens.test.tsx","language":"TypeScript","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/core-ui/tsconfig.json","language":"JSON","subsystem":"core-ui","status":"VERIFIED"}
+{"path":"assemble/packages/runners/README.md","language":"Markdown","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/package.json","language":"JSON","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/README.md","language":"Markdown","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/index.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/isolation-check.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/python-project.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/workers/isolation.worker.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/workers/python.worker.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/src/workers/sqlite.worker.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/tests/README.md","language":"Markdown","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/tests/asset-base.test.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/tests/isolation.test.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/tests/python-project.test.ts","language":"TypeScript","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/runners/tsconfig.json","language":"JSON","subsystem":"runners","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/README.md","language":"Markdown","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/json/README.md","language":"Markdown","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/json/app-config.schema.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/json/catalog.schema.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/json/diagnostic.schema.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/json/mission.schema.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/json/pack.schema.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/package.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/src/README.md","language":"Markdown","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/src/index.ts","language":"TypeScript","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/tests/schemas.test.ts","language":"TypeScript","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/packages/schemas/tsconfig.json","language":"JSON","subsystem":"schemas","status":"VERIFIED"}
+{"path":"assemble/rust-toolchain.toml","language":"TOML","subsystem":"root","status":"VERIFIED"}
+{"path":"assemble/scripts/README.md","language":"Markdown","subsystem":"scripts","status":"VERIFIED"}
+{"path":"assemble/scripts/check-tools.ps1","language":"PowerShell","subsystem":"scripts","status":"VERIFIED"}
+{"path":"assemble/scripts/check-tools.sh","language":"Shell","subsystem":"scripts","status":"VERIFIED"}
+{"path":"assemble/starter-pack/README.md","language":"Markdown","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/README.md","language":"Markdown","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/README.md","language":"Markdown","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/brief.md","language":"Markdown","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/db/seed.sql","language":"SQL","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/hints.md","language":"Markdown","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/mission.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/reference.md","language":"Markdown","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/solution/src/service.py","language":"Python","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/src/service.py","language":"Python","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/tests/test_interleaved.py","language":"Python","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/tests/test_key_reuse.py","language":"Python","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/missions/tutorial/tests/test_retry.py","language":"Python","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/pack.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/ai-agent-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/ai-ai-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/ai-cv-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/ai-llm-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/ai-ml-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/analytics-bi-analyst.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/analytics-business-analyst.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/analytics-data-analyst.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/catalog.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/cloud-devops-cloud-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/cloud-devops-devops-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/cloud-devops-sre.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/cyber-appsec-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/cyber-security-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/cyber-soc-analyst.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/data-engineering-analytics-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/data-engineering-data-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/data-science-applied-scientist.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/data-science-data-scientist.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/domain-groups.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/gtm-gtm-analyst.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/gtm-gtm-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/gtm-gtm-strategist.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/qa-automation-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/qa-qa-engineer.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sales-client-manager.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sales-client-support.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sales-pre-sales.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sde-api.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sde-backend.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sde-frontend.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sde-fullstack.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sde-mobile.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sde-software.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/sectors.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/starter-pack/roles/skill-maps.yaml","language":"YAML","subsystem":"starter-pack","status":"VERIFIED"}
+{"path":"assemble/tests/README.md","language":"Markdown","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tests/e2e/README.md","language":"Markdown","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tests/e2e/package.json","language":"JSON","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tests/e2e/smoke.test.ts","language":"TypeScript","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tests/e2e/tsconfig.json","language":"JSON","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tests/e2e/uia/README.md","language":"Markdown","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tests/e2e/uia/n3-onboarding-proof.ps1","language":"PowerShell","subsystem":"e2e","status":"VERIFIED"}
+{"path":"assemble/tools/README.md","language":"Markdown","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/check-app-version.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/check-availability.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/check-code-index.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/check-contrast.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/check-links.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/check-tracked.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/code-index.config.json","language":"JSON","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/gen-code-index.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/brief.md","language":"Markdown","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/data/README.md","language":"Markdown","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/data/generate.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/evidence/sample.csv","language":"CSV","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/hints.md","language":"Markdown","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/mission.yaml","language":"YAML","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/reference.md","language":"Markdown","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/solution/service.py","language":"Python","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/src/service.py","language":"Python","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/mission-template/tests/test_mission.py","language":"Python","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/README.md","language":"Markdown","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/package.json","language":"JSON","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/README.md","language":"Markdown","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/catalog.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/diagnostics.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/fs-utils.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/main.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/publish.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/schema.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/sign.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/validate.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/src/verify.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/tests/README.md","language":"Markdown","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/tests/catalog.test.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/tests/pack-cli.test.ts","language":"TypeScript","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/pack-cli/tsconfig.json","language":"JSON","subsystem":"pack-cli","status":"VERIFIED"}
+{"path":"assemble/tools/setup-signing.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tools/tauri-release.mjs","language":"JavaScript","subsystem":"tools","status":"VERIFIED"}
+{"path":"assemble/tsconfig.base.json","language":"JSON","subsystem":"root","status":"VERIFIED"}
+{"path":"docs/STATUS.md","language":"Markdown","subsystem":"docs (workspace)","status":"VERIFIED"}
+{"path":"docs/agent-memory/BLUEPRINT.md","language":"Markdown","subsystem":"docs (workspace)","status":"VERIFIED"}
+{"path":"docs/agent-memory/EXTENSION_GUIDE.md","language":"Markdown","subsystem":"docs (workspace)","status":"VERIFIED"}
+{"path":"docs/agent-memory/EXTENSION_PLAN.md","language":"Markdown","subsystem":"docs (workspace)","status":"VERIFIED"}
+{"path":"docs/agent-memory/REPORT.md","language":"Markdown","subsystem":"docs (workspace)","status":"VERIFIED"}
+{"path":"llms.txt","language":"other","subsystem":"root","status":"VERIFIED"}
+{"path":"roles-sectors.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}

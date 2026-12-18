@@ -1,4 +1,4 @@
-{"_header":{"commit":"e0a962f105d030763e428c03124c375aafc5fb9a","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
+{"_header":{"commit":"d64d3222c64a668b764d4875427e362420c56d8f","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":64,"language":"Rust","kind":"struct","name":"CatalogView","status":"VERIFIED"}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":71,"language":"Rust","kind":"struct","name":"CatalogPackView","status":"VERIFIED"}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":84,"language":"Rust","kind":"struct","name":"InstalledPackView","status":"VERIFIED"}
@@ -74,6 +74,10 @@
 {"path":"assemble/app/src-tauri/src/commands.rs","line":1365,"language":"Rust","kind":"fn","name":"record_check_results","status":"VERIFIED"}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":1391,"language":"Rust","kind":"fn","name":"submit_step","status":"VERIFIED"}
 {"path":"assemble/app/src-tauri/src/lib.rs","line":23,"language":"Rust","kind":"fn","name":"run","status":"VERIFIED"}
+{"path":"assemble/app/src/App.tsx","line":62,"language":"TypeScript","kind":"function","name":"App","status":"VERIFIED"}
+{"path":"assemble/app/src/RunnerSpike.tsx","line":11,"language":"TypeScript","kind":"function","name":"RunnerSpike","status":"VERIFIED"}
+{"path":"assemble/app/src/StarterProof.tsx","line":11,"language":"TypeScript","kind":"function","name":"StarterProof","status":"VERIFIED"}
+{"path":"assemble/app/src/StarterWorkspace.tsx","line":135,"language":"TypeScript","kind":"function","name":"MissionWorkspace","status":"VERIFIED"}
 {"path":"assemble/app/src/ai-api.ts","line":3,"language":"TypeScript","kind":"type","name":"HintResult","status":"VERIFIED"}
 {"path":"assemble/app/src/ai-api.ts","line":9,"language":"TypeScript","kind":"type","name":"HintInput","status":"VERIFIED"}
 {"path":"assemble/app/src/ai-api.ts","line":20,"language":"TypeScript","kind":"type","name":"AiMessage","status":"VERIFIED"}
@@ -83,7 +87,10 @@
 {"path":"assemble/app/src/ai-api.ts","line":40,"language":"TypeScript","kind":"function","name":"getAiConfig","status":"VERIFIED"}
 {"path":"assemble/app/src/ai-api.ts","line":44,"language":"TypeScript","kind":"function","name":"saveAiConfig","status":"VERIFIED"}
 {"path":"assemble/app/src/ai-api.ts","line":48,"language":"TypeScript","kind":"function","name":"setAiApiKey","status":"VERIFIED"}
-{"path":"assemble/app/src/App.tsx","line":62,"language":"TypeScript","kind":"function","name":"App","status":"VERIFIED"}
+{"path":"assemble/app/src/components/ChatbotMark.tsx","line":44,"language":"TypeScript","kind":"function","name":"ChatbotMark","status":"VERIFIED"}
+{"path":"assemble/app/src/components/LogoMark.tsx","line":57,"language":"TypeScript","kind":"function","name":"LogoMark","status":"VERIFIED"}
+{"path":"assemble/app/src/components/QuoteFooter.tsx","line":4,"language":"TypeScript","kind":"function","name":"QuoteFooter","status":"VERIFIED"}
+{"path":"assemble/app/src/components/ReadinessPanel.tsx","line":31,"language":"TypeScript","kind":"function","name":"ReadinessPanel","status":"VERIFIED"}
 {"path":"assemble/app/src/components/captions.ts","line":1,"language":"TypeScript","kind":"type","name":"MascotMood","status":"VERIFIED"}
 {"path":"assemble/app/src/components/captions.ts","line":13,"language":"TypeScript","kind":"type","name":"CaptionEntry","status":"VERIFIED"}
 {"path":"assemble/app/src/components/captions.ts","line":18,"language":"TypeScript","kind":"const","name":"CAPTIONS","status":"VERIFIED"}
@@ -91,10 +98,6 @@
 {"path":"assemble/app/src/components/captions.ts","line":154,"language":"TypeScript","kind":"const","name":"STEP_MOOD","status":"VERIFIED"}
 {"path":"assemble/app/src/components/captions.ts","line":164,"language":"TypeScript","kind":"const","name":"LOADING_CAPTION","status":"VERIFIED"}
 {"path":"assemble/app/src/components/captions.ts","line":166,"language":"TypeScript","kind":"function","name":"captionFor","status":"VERIFIED"}
-{"path":"assemble/app/src/components/ChatbotMark.tsx","line":44,"language":"TypeScript","kind":"function","name":"ChatbotMark","status":"VERIFIED"}
-{"path":"assemble/app/src/components/LogoMark.tsx","line":57,"language":"TypeScript","kind":"function","name":"LogoMark","status":"VERIFIED"}
-{"path":"assemble/app/src/components/QuoteFooter.tsx","line":4,"language":"TypeScript","kind":"function","name":"QuoteFooter","status":"VERIFIED"}
-{"path":"assemble/app/src/components/ReadinessPanel.tsx","line":31,"language":"TypeScript","kind":"function","name":"ReadinessPanel","status":"VERIFIED"}
 {"path":"assemble/app/src/config.ts","line":6,"language":"TypeScript","kind":"function","name":"loadAppConfig","status":"VERIFIED"}
 {"path":"assemble/app/src/document-api.ts","line":3,"language":"TypeScript","kind":"type","name":"DocumentIndexStatus","status":"VERIFIED"}
 {"path":"assemble/app/src/document-api.ts","line":8,"language":"TypeScript","kind":"type","name":"ReindexSummary","status":"VERIFIED"}
@@ -221,7 +224,6 @@
 {"path":"assemble/app/src/routes.tsx","line":118,"language":"TypeScript","kind":"function","name":"normalizePath","status":"VERIFIED"}
 {"path":"assemble/app/src/routes.tsx","line":123,"language":"TypeScript","kind":"function","name":"resolveLaunchRoute","status":"VERIFIED"}
 {"path":"assemble/app/src/routes.tsx","line":128,"language":"TypeScript","kind":"function","name":"resolveRoute","status":"VERIFIED"}
-{"path":"assemble/app/src/RunnerSpike.tsx","line":11,"language":"TypeScript","kind":"function","name":"RunnerSpike","status":"VERIFIED"}
 {"path":"assemble/app/src/screens/AiSettings.tsx","line":66,"language":"TypeScript","kind":"function","name":"AiSettings","status":"VERIFIED"}
 {"path":"assemble/app/src/screens/DiagnosticsChecks.tsx","line":14,"language":"TypeScript","kind":"function","name":"DiagnosticsChecks","status":"VERIFIED"}
 {"path":"assemble/app/src/screens/DocsScreen.tsx","line":37,"language":"TypeScript","kind":"function","name":"DocsScreen","status":"VERIFIED"}
@@ -268,8 +270,6 @@
 {"path":"assemble/app/src/screens/MissionsScreen.tsx","line":19,"language":"TypeScript","kind":"function","name":"MissionsScreen","status":"VERIFIED"}
 {"path":"assemble/app/src/screens/PassportScreen.tsx","line":59,"language":"TypeScript","kind":"function","name":"PassportScreen","status":"VERIFIED"}
 {"path":"assemble/app/src/screens/ProgressScreen.tsx","line":37,"language":"TypeScript","kind":"function","name":"ProgressScreen","status":"VERIFIED"}
-{"path":"assemble/app/src/StarterProof.tsx","line":11,"language":"TypeScript","kind":"function","name":"StarterProof","status":"VERIFIED"}
-{"path":"assemble/app/src/StarterWorkspace.tsx","line":135,"language":"TypeScript","kind":"function","name":"MissionWorkspace","status":"VERIFIED"}
 {"path":"assemble/app/src/theme.ts","line":1,"language":"TypeScript","kind":"type","name":"ThemeSetting","status":"VERIFIED"}
 {"path":"assemble/app/src/theme.ts","line":5,"language":"TypeScript","kind":"function","name":"loadThemeSetting","status":"VERIFIED"}
 {"path":"assemble/app/src/theme.ts","line":15,"language":"TypeScript","kind":"function","name":"saveThemeSetting","status":"VERIFIED"}

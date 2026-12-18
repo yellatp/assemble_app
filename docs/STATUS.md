@@ -1,5 +1,7 @@
 # STATUS — Assemble current state (canonical)
 
+Last verified: 2026-12-17 · commit d64d322.
+
 This is the single, tracked, current-state doc. It replaces the former local handover files
 (`HANDOVER.md`, `PROGRESS.md`, `NEXT_STEPS.md`, `transfer.md`, `ISSUES.md`), which are now 3-line
 pointers back here. History stays in git and the ADRs (`assemble/docs/adr/`); local build/fix

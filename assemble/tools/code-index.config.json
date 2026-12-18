@@ -1,0 +1,55 @@
+{
+  "outDir": "docs/index",
+  "generationCommand": "node tools/gen-code-index.mjs",
+  "ignore": {
+    "imageExtensions": [".png", ".ico", ".icns", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"],
+    "skipSuffixes": [".log", ".zip", ".db", ".sqlite", ".sqlite3", ".tsbuildinfo"],
+    "lockfiles": ["Cargo.lock", "package-lock.json"]
+  },
+  "languageByExtension": {
+    ".rs": "Rust",
+    ".ts": "TypeScript",
+    ".tsx": "TypeScript",
+    ".mjs": "JavaScript",
+    ".js": "JavaScript",
+    ".py": "Python",
+    ".yaml": "YAML",
+    ".yml": "YAML",
+    ".json": "JSON",
+    ".jsonl": "JSON Lines",
+    ".md": "Markdown",
+    ".sql": "SQL",
+    ".csv": "CSV",
+    ".toml": "TOML",
+    ".css": "CSS",
+    ".ps1": "PowerShell",
+    ".sh": "Shell",
+    ".xml": "XML"
+  },
+  "subsystems": [
+    { "prefix": "assemble/app/src-tauri", "name": "app (tauri)" },
+    { "prefix": "assemble/app", "name": "app" },
+    { "prefix": "assemble/crates/assemble-core", "name": "assemble-core" },
+    { "prefix": "assemble/packages/core-ui", "name": "core-ui" },
+    { "prefix": "assemble/packages/runners", "name": "runners" },
+    { "prefix": "assemble/packages/schemas", "name": "schemas" },
+    { "prefix": "assemble/tools/pack-cli", "name": "pack-cli" },
+    { "prefix": "assemble/tools", "name": "tools" },
+    { "prefix": "assemble/scripts", "name": "scripts" },
+    { "prefix": "assemble/starter-pack", "name": "starter-pack" },
+    { "prefix": "assemble/tests", "name": "e2e" },
+    { "prefix": "assemble/docs", "name": "docs (app)" },
+    { "prefix": "assemble-packs", "name": "content packs" },
+    { "prefix": ".github", "name": "ci" },
+    { "prefix": "docs", "name": "docs (workspace)" }
+  ],
+  "rust": {
+    "cratePrefix": "assemble_core",
+    "srcDir": "assemble/crates/assemble-core/src",
+    "testsDir": "assemble/crates/assemble-core/tests"
+  },
+  "tauriCommandsFile": "assemble/app/src-tauri/src/commands.rs",
+  "missionLayout": { "solutionDir": "solution", "nestedPrefix": "src" },
+  "routerFiles": ["AGENTS.md", "assemble/AGENTS.md", "assemble-packs/AGENTS.md", "docs/STATUS.md"],
+  "missionScopes": ["assemble-packs", "assemble/starter-pack"]
+}

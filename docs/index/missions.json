@@ -1,6 +1,6 @@
 {
   "_header": {
-    "commit": "e0a962f105d030763e428c03124c375aafc5fb9a",
+    "commit": "d64d3222c64a668b764d4875427e362420c56d8f",
     "generator": "gen-code-index.mjs",
     "version": "1",
     "command": "node tools/gen-code-index.mjs"
@@ -266,22 +266,6 @@
       "status": "VERIFIED"
     },
     {
-      "id": "analytics.data-analyst.campaign-proof",
-      "pack": "analytics.data-analyst",
-      "pack_type": "specialization",
-      "kind": "standard",
-      "simulation_type": "respond",
-      "role": "analytics.data-analyst",
-      "experience_band": "entry",
-      "sequence": 5,
-      "solution_layout": "flat",
-      "test_files": [
-        "tests/test_campaign.py"
-      ],
-      "path": "assemble-packs/specializations/data-analyst/missions/campaign-proof/mission.yaml",
-      "status": "VERIFIED"
-    },
-    {
       "id": "analytics.data-analyst.CHANGE-ME",
       "pack": null,
       "pack_type": null,
@@ -295,6 +279,22 @@
         "tests/test_mission.py"
       ],
       "path": "assemble/tools/mission-template/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.campaign-proof",
+      "pack": "analytics.data-analyst",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "respond",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 5,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_campaign.py"
+      ],
+      "path": "assemble-packs/specializations/data-analyst/missions/campaign-proof/mission.yaml",
       "status": "VERIFIED"
     },
     {

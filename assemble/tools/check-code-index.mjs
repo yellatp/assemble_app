@@ -15,10 +15,11 @@ import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
 import { parse as parseYaml } from "yaml";
-import { generateIndex } from "./gen-code-index.mjs";
+import { generateIndex, loadConfig } from "./gen-code-index.mjs";
 
 const REPO_ROOT = resolve(import.meta.dirname, "../..");
-const INDEX_DIR = join(REPO_ROOT, "docs", "index");
+const CONFIG = loadConfig();
+const INDEX_DIR = join(REPO_ROOT, CONFIG.outDir);
 const problems = [];
 
 function git(args) {
@@ -81,14 +82,9 @@ function checkStaleness() {
 // 2. Cited paths
 // ---------------------------------------------------------------------------
 
-const ROUTER_FILES = [
-  "AGENTS.md",
-  "assemble/AGENTS.md",
-  "assemble-packs/AGENTS.md",
-  "docs/STATUS.md",
-];
+const ROUTER_FILES = CONFIG.routerFiles;
 
-const EXT = /\.(md|yaml|yml|rs|ts|tsx|mjs|js|json|toml|sql|csv|py|css|sh|ps1|txt)$/;
+const EXT = /\.(md|yaml|yml|rs|ts|tsx|mjs|js|json|jsonl|toml|sql|csv|py|css|sh|ps1|txt)$/;
 
 function citedPathTokens(content) {
   const tokens = [];
@@ -161,7 +157,7 @@ function checkMissionFiles() {
   const missions = trackedFiles().filter(
     (f) =>
       f.endsWith("/mission.yaml") &&
-      (f.startsWith("assemble-packs/") || f.startsWith("assemble/starter-pack/")),
+      CONFIG.missionScopes.some((s) => f.startsWith(s + "/") || f === s),
   );
   for (const rel of missions) {
     const abs = join(REPO_ROOT, rel);
@@ -191,11 +187,48 @@ function checkMissionFiles() {
 }
 
 // ---------------------------------------------------------------------------
+// 5. Skill: cited paths resolve + index queries return results
+// ---------------------------------------------------------------------------
+
+const SKILLS_DIR = join(REPO_ROOT, ".agents", "skills");
+
+function checkSkills() {
+  if (!existsSync(SKILLS_DIR)) return;
+  for (const dir of readdirSync(SKILLS_DIR)) {
+    const skill = join(SKILLS_DIR, dir, "SKILL.md");
+    if (!existsSync(skill)) continue;
+    const rel = relative(REPO_ROOT, skill).split(sep).join("/");
+    const content = readFileSync(skill, "utf8");
+    const base = dirname(skill);
+
+    const seen = new Set();
+    for (const tok of citedPathTokens(content)) {
+      if (seen.has(tok)) continue;
+      seen.add(tok);
+      const candidates = [relative(REPO_ROOT, resolve(base, tok)), tok];
+      if (!candidates.some((c) => !c.startsWith("..") && isTracked(c))) {
+        problems.push(`skill: ${rel} cites untracked/missing file \`${tok}\``);
+      }
+    }
+
+    for (const m of content.matchAll(/rg\s+'([^']+)'\s+(docs\/index\/[A-Za-z0-9_.-]+)/g)) {
+      const pattern = m[1];
+      const file = m[2];
+      const target = join(REPO_ROOT, file);
+      if (!existsSync(target) || !readFileSync(target, "utf8").includes(pattern)) {
+        problems.push(`skill: ${rel} query \`rg '${pattern}' ${file}\` returns no results`);
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 
 checkStaleness();
 checkCitedPaths();
 checkCoverage();
 checkMissionFiles();
+checkSkills();
 
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
@@ -203,5 +236,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  "check-code-index: index fresh, cited paths resolve, coverage complete, mission files present",
+  "check-code-index: index fresh, cited paths resolve, coverage complete, mission files present, skill valid",
 );

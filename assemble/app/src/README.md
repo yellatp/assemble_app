@@ -1,11 +1,28 @@
 # app/src
 
-Frontend entry points, learner routes, styles, native command wrappers and mission/profile implementations.
+Frontend shell (React 19 + TypeScript + Vite). The full file/export list is in
+`docs/index/symbols.jsonl` — query it, don't hand-list.
 
-- `main.tsx`, `App.tsx`, `routes.tsx` and `styles.css` mount the learner shell: Dashboard, Tasks, Progress, Passport, Profile, Settings and Docs, plus onboarding and target management.
-- `screens/LearnerSetupScreens.tsx` implements onboarding, profile fields and target management; `screens/LearnerScreens.tsx` supplies Home and shared exports; `screens/DiagnosticsChecks.tsx` gates technical checks behind Settings > Diagnostics.
-- `config.ts` loads config through the Rust `get_app_config` command.
-- `mission-api.ts` wraps mission listing/opening, developer-local loading, starter proof, attempts, submissions, evidence, hints, drafts and profile/target commands.
-- `StarterWorkspace.tsx` exports `MissionWorkspace` and retains the three-pane seven-step flow for a selected mission version; `StarterProof.tsx` runs the offline proof. These are not automatically reachable from every learner-shell route.
-- `logging.ts` forwards local console output to the Tauri log plugin.
-- `RunnerSpike.tsx` runs sandbox self-tests and reports status through the native window title and local log for diagnostics.
+## Root-level files
+
+- `main.tsx` — mount point.
+- `App.tsx` — learner shell (route state lives here; there is no URL router).
+- `routes.tsx` — route table (`activeRouteId`).
+- `config.ts` — wraps the Rust `get_app_config` command.
+- `mission-api.ts` — Tauri wrappers for missions, attempts, submissions, hints, evidence, profile/targets.
+- `ai-api.ts` — Tauri wrappers for AI config, hints, rubric (`assess_text`).
+- `document-api.ts` — Tauri wrappers for the document index.
+- `update-api.ts` — `checkForAppUpdate()` (About → Check for updates).
+- `python-files.ts` — Pyodide runner file helpers.
+- `readiness.ts` — skill readiness computation for the Progress screen.
+- `logging.ts` — forwards console output to the Tauri log plugin.
+- `theme.ts`, `tokens.css`, `styles.css` — design tokens and sheet layout.
+- `StarterWorkspace.tsx` — `MissionWorkspace` (three-pane seven-step flow).
+- `StarterProof.tsx`, `RunnerSpike.tsx` — offline proof + sandbox self-tests (diagnostics only).
+
+## Subdirectories
+
+- `screens/` — the active learner screens (Learner, Missions, Progress, Passport, AiSettings, Diagnostics, Docs).
+- `components/` — shared UI (logo, mascot, captions, footer).
+
+Business rules stay in Rust (`crates/assemble-core`); these files only display and collect input.

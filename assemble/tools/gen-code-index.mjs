@@ -4,7 +4,7 @@
 // used by check-tracked.mjs / check-availability.mjs.
 //
 // Output files (each begins with a `_header` record):
-//   files.jsonl     path, language, size, owning subsystem
+//   files.jsonl     path, language, owning subsystem
 //   symbols.jsonl   Rust `pub` items and TS exports with file:line
 //   missions.json   pack.yaml + mission.yaml: id, pack, type, role, solution layout, tests
 //   tests-map.json  source module -> covering test(s), only where derivable (marked INFERRED)
@@ -13,17 +13,22 @@
 //
 // Every entry carries `status` = VERIFIED (traced to a file) or INFERRED (heuristic).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 
 export const VERSION = "1";
 const REPO_ROOT = resolve(import.meta.dirname, "../..");
+
+export function loadConfig() {
+  return JSON.parse(readFileSync(join(import.meta.dirname, "code-index.config.json"), "utf8"));
+}
+
+const CONFIG = loadConfig();
 // Forward slash on purpose: `git ls-files` returns forward-slash paths, so this must match them
 // exactly for `isNoise` to exclude the output directory on Windows.
-const OUT_SUBDIR = "docs/index";
-
-const GENERATION_COMMAND = "node tools/gen-code-index.mjs";
+const OUT_SUBDIR = CONFIG.outDir;
+const GENERATION_COMMAND = CONFIG.generationCommand;
 
 // ---------------------------------------------------------------------------
 // Determinism helpers
@@ -40,6 +45,11 @@ function git(args) {
 function commitHash() {
   return git(["rev-parse", "HEAD"]).trim();
 }
+
+// Locale-independent string compare (UTF-16 code units). `localeCompare` and
+// `localeCompare(b)` can reorder on a non-default locale, breaking byte-for-byte
+// determinism across machines — never use them here.
+const cmpStrings = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 function header() {
   return {
@@ -64,29 +74,10 @@ function writeJson(outDir, name, obj) {
 // File classification
 // ---------------------------------------------------------------------------
 
-const IMAGE_EXT = new Set([".png", ".ico", ".icns", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"]);
-const SKIP_SUFFIX = new Set([".log", ".zip", ".db", ".sqlite", ".sqlite3", ".tsbuildinfo"]);
-
-const LANGUAGE_BY_EXT = {
-  ".rs": "Rust",
-  ".ts": "TypeScript",
-  ".tsx": "TypeScript",
-  ".mjs": "JavaScript",
-  ".js": "JavaScript",
-  ".py": "Python",
-  ".yaml": "YAML",
-  ".yml": "YAML",
-  ".json": "JSON",
-  ".jsonl": "JSON Lines",
-  ".md": "Markdown",
-  ".sql": "SQL",
-  ".csv": "CSV",
-  ".toml": "TOML",
-  ".css": "CSS",
-  ".ps1": "PowerShell",
-  ".sh": "Shell",
-  ".xml": "XML",
-};
+const IMAGE_EXT = new Set(CONFIG.ignore.imageExtensions);
+const SKIP_SUFFIX = new Set(CONFIG.ignore.skipSuffixes);
+const LOCKFILES = CONFIG.ignore.lockfiles;
+const LANGUAGE_BY_EXT = CONFIG.languageByExtension;
 
 function languageOf(path) {
   const ext = path.slice(path.lastIndexOf("."));
@@ -94,23 +85,7 @@ function languageOf(path) {
 }
 
 function subsystemOf(path) {
-  const prefixes = [
-    ["assemble/app/src-tauri", "app (tauri)"],
-    ["assemble/app", "app"],
-    ["assemble/crates/assemble-core", "assemble-core"],
-    ["assemble/packages/core-ui", "core-ui"],
-    ["assemble/packages/runners", "runners"],
-    ["assemble/packages/schemas", "schemas"],
-    ["assemble/tools/pack-cli", "pack-cli"],
-    ["assemble/tools", "tools"],
-    ["assemble/starter-pack", "starter-pack"],
-    ["assemble/tests", "e2e"],
-    ["assemble/docs", "docs (app)"],
-    ["assemble-packs", "content packs"],
-    [".github", "ci"],
-    ["docs", "docs (workspace)"],
-  ];
-  for (const [prefix, name] of prefixes) {
+  for (const { prefix, name } of CONFIG.subsystems) {
     if (path === prefix || path.startsWith(prefix + "/")) return name;
   }
   return "root";
@@ -121,7 +96,7 @@ function isNoise(path) {
   const ext = path.slice(path.lastIndexOf("."));
   if (IMAGE_EXT.has(ext)) return true;
   if (SKIP_SUFFIX.has(ext)) return true;
-  if (path.endsWith("Cargo.lock") || path.endsWith("package-lock.json")) return true;
+  for (const lock of LOCKFILES) if (path.endsWith(lock)) return true;
   return false;
 }
 
@@ -188,7 +163,7 @@ function tauriCommands(content) {
       if (m) {
         commands.push({
           name: m[1],
-          file: "assemble/app/src-tauri/src/commands.rs",
+          file: CONFIG.tauriCommandsFile,
           line: j + 1,
           status: "VERIFIED",
         });
@@ -196,7 +171,7 @@ function tauriCommands(content) {
       }
     }
   }
-  return commands.sort((a, b) => a.name.localeCompare(b.name));
+  return commands.sort((a, b) => cmpStrings(a.name, b.name));
 }
 
 // ---------------------------------------------------------------------------
@@ -223,17 +198,23 @@ function readYaml(path) {
 }
 
 function solutionLayout(missionDir, filesSet) {
-  const solutionPrefix = (relative(REPO_ROOT, missionDir) + "/solution/").replaceAll("\\", "/");
-  let hasSrc = false;
+  const solutionPrefix = (
+    relative(REPO_ROOT, missionDir) +
+    "/" +
+    CONFIG.missionLayout.solutionDir +
+    "/"
+  ).replaceAll("\\", "/");
+  let hasNested = false;
   let hasPy = false;
   for (const file of filesSet) {
     if (!file.startsWith(solutionPrefix)) continue;
     if (!file.endsWith(".py")) continue;
     hasPy = true;
-    if (file.slice(solutionPrefix.length).startsWith("src/")) hasSrc = true;
+    if (file.slice(solutionPrefix.length).startsWith(CONFIG.missionLayout.nestedPrefix + "/"))
+      hasNested = true;
   }
   if (!hasPy) return "none";
-  return hasSrc ? "nested" : "flat";
+  return hasNested ? "nested" : "flat";
 }
 
 function collectMissions(files) {
@@ -286,8 +267,8 @@ function collectMissions(files) {
     });
   }
 
-  packs.sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  missions.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  packs.sort((a, b) => cmpStrings(String(a.id), String(b.id)));
+  missions.sort((a, b) => cmpStrings(String(a.id), String(b.id)));
   return { packs, missions };
 }
 
@@ -296,43 +277,106 @@ function collectMissions(files) {
 // ---------------------------------------------------------------------------
 
 function collectTestsMap(files) {
-  const edges = new Map(); // source -> Set(test)
+  const edges = new Map(); // source -> Map(test -> basis)
+  const add = (source, test, basis) => {
+    if (!edges.has(source)) edges.set(source, new Map());
+    const m = edges.get(source);
+    if (!m.has(test)) m.set(test, basis);
+  };
 
-  // Rust: scan assemble-core tests for `assemble_core::module` references.
+  // Resolve `assemble_core::<path>` to the longest existing source file (single-file module or
+  // directory module), so `packs::install::install_bundled_packs` maps to `packs/install.rs`.
+  const resolveRust = (modPath) => {
+    const segs = modPath.split("::");
+    for (let i = segs.length; i >= 1; i--) {
+      const p = segs.slice(0, i).join("/");
+      const asFile = `${CONFIG.rust.srcDir}/${p}.rs`;
+      const asDir = `${CONFIG.rust.srcDir}/${p}/mod.rs`;
+      if (files.includes(asFile)) return asFile;
+      if (files.includes(asDir)) return asDir;
+    }
+    return null;
+  };
+
+  // Rust integration tests: naming + import.
   for (const file of files) {
-    if (!file.startsWith("assemble/crates/assemble-core/tests/") || !file.endsWith(".rs")) continue;
+    if (!file.startsWith(CONFIG.rust.testsDir + "/") || !file.endsWith(".rs")) continue;
+    const name = file.split("/").pop().replace(/\.rs$/, "");
+    const named = resolveRust(name);
+    if (named) add(named, file, "naming");
     const content = readFileSync(join(REPO_ROOT, file), "utf8");
-    for (const m of content.matchAll(/assemble_core::([a-z_][a-z0-9_]*)(::[a-z_][a-z0-9_]*)*/g)) {
-      const modulePath = m[1] + (m[2] ?? "");
-      const source = `assemble/crates/assemble-core/src/${modulePath.split("::").join("/")}.rs`;
-      if (!files.includes(source) && !files.includes(source.replace(/\.rs$/, "/mod.rs"))) continue;
-      const real = files.includes(source) ? source : source.replace(/\.rs$/, "/mod.rs");
-      if (!edges.has(real)) edges.set(real, new Set());
-      edges.get(real).add(file);
+    const importRe = new RegExp(
+      CONFIG.rust.cratePrefix + "::([a-z_][a-z0-9_]*(?:::[a-z_][a-z0-9_]*)*)",
+      "g",
+    );
+    for (const m of content.matchAll(importRe)) {
+      const src = resolveRust(m[1]);
+      if (src) add(src, file, "import");
     }
   }
 
-  // TypeScript: naming convention <src>/x.ts(x) -> <tests>/x.test.ts(x).
+  // TypeScript tests: relative import + naming.
   for (const file of files) {
     if (!/\.test\.(ts|tsx)$/.test(file)) continue;
-    const base = file.replace(/\.test\.(ts|tsx)$/, "");
-    const srcCandidates = [".ts", ".tsx"].map((e) => base + e);
-    for (const src of srcCandidates) {
-      if (files.includes(src)) {
-        if (!edges.has(src)) edges.set(src, new Set());
-        edges.get(src).add(file);
+    const dir = dirname(file);
+    const content = readFileSync(join(REPO_ROOT, file), "utf8");
+    for (const m of content.matchAll(/from\s+["'](\.[^"']*)["']/g)) {
+      const abs = join(dir, m[1]);
+      for (const ext of ["", ".ts", ".tsx", "/index.ts", "/index.tsx"]) {
+        const cand = (abs + ext).replaceAll("\\", "/");
+        if (files.includes(cand)) {
+          add(cand, file, "import");
+          break;
+        }
       }
+    }
+    const base = file.replace(/\.test\.(ts|tsx)$/, "").replace(/\/tests\//, "/src/");
+    for (const ext of [".ts", ".tsx"]) {
+      if (files.includes(base + ext)) add(base + ext, file, "naming");
     }
   }
 
-  return [...edges.entries()]
-    .map(([source, tests]) => ({
-      source,
-      tests: [...tests].sort(),
-      basis: "import-or-naming",
-      status: "INFERRED",
-    }))
-    .sort((a, b) => a.source.localeCompare(b.source));
+  // Explicit: the e2e smoke suite spawns pack-cli (no source import to follow).
+  if (files.includes("assemble/tests/e2e/smoke.test.ts")) {
+    add(
+      "assemble/tools/pack-cli/src/main.ts",
+      "assemble/tests/e2e/smoke.test.ts",
+      "spawns-pack-cli",
+    );
+  }
+
+  // Source modules with inline `#[test]` unit tests (not integration tests).
+  const inlineTests = files
+    .filter((f) => f.startsWith(CONFIG.rust.srcDir + "/") && f.endsWith(".rs"))
+    .filter((f) => readFileSync(join(REPO_ROOT, f), "utf8").includes("#[test]"))
+    .sort();
+
+  // Source modules with no derivable test (top-level assemble-core modules only; lib.rs,
+  // directory re-export mod.rs files, and inline-tested modules are not "untested").
+  const src = CONFIG.rust.srcDir;
+  const coreModules = files.filter((f) => {
+    const rel = f.startsWith(src + "/") ? f.slice(src.length + 1) : null;
+    if (!rel) return false;
+    const parts = rel.split("/");
+    if (parts.length === 2 && parts[1] === "mod.rs") return parts[0] !== "packs";
+    if (parts.length === 1 && rel.endsWith(".rs")) return rel !== "lib.rs";
+    return false;
+  });
+  const noDerivable = coreModules.filter((m) => !edges.has(m) && !inlineTests.includes(m)).sort();
+
+  return {
+    edges: [...edges.entries()]
+      .map(([source, tests]) => ({
+        source,
+        tests: [...tests.entries()]
+          .map(([test, basis]) => ({ test, basis }))
+          .sort((a, b) => cmpStrings(a.test, b.test)),
+        status: "INFERRED",
+      }))
+      .sort((a, b) => cmpStrings(a.source, b.source)),
+    inline_tests: inlineTests,
+    no_derivable_test: noDerivable,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -398,8 +442,8 @@ function collectDeps(files) {
       });
     }
   }
-  rust.sort((a, b) => a.crate.localeCompare(b.crate));
-  ts.sort((a, b) => a.package.localeCompare(b.package));
+  rust.sort((a, b) => cmpStrings(a.crate, b.crate));
+  ts.sort((a, b) => cmpStrings(a.package, b.package));
   return { rust, ts };
 }
 
@@ -411,16 +455,12 @@ export function generateIndex(outDir = join(REPO_ROOT, OUT_SUBDIR)) {
   const files = trackedFiles().filter((f) => !isNoise(f));
 
   // files.jsonl
-  const fileRows = files.map((path) => {
-    const abs = join(REPO_ROOT, path);
-    return {
-      path,
-      language: languageOf(path),
-      size: statSync(abs).size,
-      subsystem: subsystemOf(path),
-      status: "VERIFIED",
-    };
-  });
+  const fileRows = files.map((path) => ({
+    path,
+    language: languageOf(path),
+    subsystem: subsystemOf(path),
+    status: "VERIFIED",
+  }));
 
   // symbols.jsonl
   const symbolRows = [];
@@ -431,7 +471,7 @@ export function generateIndex(outDir = join(REPO_ROOT, OUT_SUBDIR)) {
       symbolRows.push(...tsSymbols(path, readFileSync(join(REPO_ROOT, path), "utf8")));
     }
   }
-  symbolRows.sort((a, b) => a.path.localeCompare(b.path) || a.line - b.line);
+  symbolRows.sort((a, b) => cmpStrings(a.path, b.path) || a.line - b.line);
 
   // missions.json
   const { packs, missions } = collectMissions(files);
@@ -440,7 +480,7 @@ export function generateIndex(outDir = join(REPO_ROOT, OUT_SUBDIR)) {
   const testsMap = collectTestsMap(files);
 
   // commands.json
-  const commandsPath = "assemble/app/src-tauri/src/commands.rs";
+  const commandsPath = CONFIG.tauriCommandsFile;
   const commands = files.includes(commandsPath)
     ? tauriCommands(readFileSync(join(REPO_ROOT, commandsPath), "utf8"))
     : [];
@@ -452,7 +492,7 @@ export function generateIndex(outDir = join(REPO_ROOT, OUT_SUBDIR)) {
   writeJsonl(outDir, "files.jsonl", fileRows);
   writeJsonl(outDir, "symbols.jsonl", symbolRows);
   writeJson(outDir, "missions.json", { packs, missions });
-  writeJson(outDir, "tests-map.json", { edges: testsMap });
+  writeJson(outDir, "tests-map.json", testsMap);
   writeJson(outDir, "commands.json", { commands });
   writeJson(outDir, "deps.json", { rust: deps.rust, ts: deps.ts });
 
@@ -463,7 +503,7 @@ export function generateIndex(outDir = join(REPO_ROOT, OUT_SUBDIR)) {
     symbols: symbolRows.length,
     packs: packs.length,
     missions: missions.length,
-    testsMap: testsMap.length,
+    testsMap: testsMap.edges.length,
     commands: commands.length,
     rustDeps: deps.rust.length,
     tsDeps: deps.ts.length,

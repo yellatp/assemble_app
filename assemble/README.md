@@ -4,16 +4,16 @@ Assemble is one privacy-conscious desktop app that runs a learner's chosen caree
 coding-puzzle app, a quiz bank, or a course platform.
 
 This repository holds the Tauri 2 application, its pack loader, learners' local data stores, the
-build records and the documentation. Content packs live in the sibling `assemble-packs/`
-repository. See the repository root `README.md` for the product overview and feature status.
+build records and the documentation. Content packs live in `assemble-packs/`, a subdirectory of
+this same repository (there is no second repo). See the repository root `README.md` for the product
+overview and feature status, and `docs/STATUS.md` for the current state.
 
 ## Layout
 
 - `app/` — the Tauri 2 + React 19 + TypeScript + Vite desktop app.
 - `crates/assemble-core/` — the Rust core: packs, scoring, storage, skills, docs, roles, queue,
   passport, AI, diagnostics.
-- `packages/` — shared npm workspaces: `core-ui`, `runners` (Pyodide/SQLite WASM), `schemas`,
-  `mentor`.
+- `packages/` — shared npm workspaces: `core-ui`, `runners` (Pyodide/SQLite WASM), `schemas`.
 - `tools/pack-cli/` — validate, verify, publish and sign content packs.
 - `starter-pack/` — bundled starter mission and the role/skill catalog.
 - `docs/` — the source of truth: SPEC, architecture, security, testing, authoring and ADRs.

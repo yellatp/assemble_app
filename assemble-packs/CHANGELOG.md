@@ -16,7 +16,8 @@ All notable changes to this repository are documented here. Format: [Keep a Chan
 - Phase 7: `paths.yaml` with ten generic path families, `sde` as the only available family, specialization/domain/sector capability metadata and the five-question Entry diagnostic.
 - Phase 7: pack display names, neutral sector marking and provided capability lists for signed catalog delivery.
 
-### Not built yet
+### Later additions (post-Phase 7)
 
+- Phase 9: `close-unauthorized-access`, `fix-slow-search`, and the `patient-payment-plan` bridge — all authored and verified.
+- Role packs: `data-analyst` (5 missions), `data-scientist` (5 missions), `ml-engineer` (7 missions), plus the `insurance` sector.
 - Remote pack releases, production-key delivery and remote CI proof remain owner-provided.
-- The Banking plus Healthcare bridge and the remaining two SDE Backend missions are Phase 9.

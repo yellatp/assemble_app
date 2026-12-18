@@ -1,10 +1,11 @@
 # Assemble — Role × Sector cardinality
 
-> **Model superseded by `assemble/docs/CURRICULUM.md`.** This file remains the full
-> cardinality reference. The active curriculum is now **15 active roles** (plus one
-> unconfirmed 16th), **six domain groups**, and **five simulation types**. See
-> `assemble/starter-pack/roles/domain-groups.yaml` for the sector → domain mapping and
-> `catalog.yaml` for the active/inactive split.
+> **Model superseded by `assemble/docs/CURRICULUM.md`; `catalog.yaml` is authoritative.** This file remains the
+> full cardinality reference. The catalog has **16 families / 32 roles**, of which **3 are available**
+> (`ai.ml-engineer`, `analytics.data-analyst`, `data-science.data-scientist`); the rest are **planned**
+> (`available: false`). There are **six domain groups** and **five simulation types**. See
+> `assemble/starter-pack/roles/domain-groups.yaml` for the sector → domain mapping and `catalog.yaml` for the
+> available/planned split.
 
 The single source of truth for every possible learner path. Author content against this
 file, never against a mental model. One file, one matrix, one rule.
@@ -30,10 +31,10 @@ shared, the sector lean is distinct.
 | Dimension | Count |
 | --- | --- |
 | Path families | 16 |
-| Roles | 31 |
+| Roles | 32 |
 | Levels | 3 (Entry, Mid, Senior) |
 | Sectors | 33 |
-| Total combinations (role × level × sector) | 31 × 3 × 33 = **3,069** |
+| Total combinations (role × level × sector) | 32 × 3 × 33 = **3,168** |
 
 Content is authored per **role** (core) and per **role × sector** (lean), not per
 combination of all three — level scales difficulty, it does not fork the problem.

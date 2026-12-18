@@ -50,7 +50,7 @@ Missions live under `assemble-packs/specializations/<pack>/missions/<mission>/`:
   hints.md          # progressive hints
   reference.md      # withheld reference answer
   src/service.py    # starter stub (raises NotImplementedError)
-  solution/service.py  # withheld reference solution
+  solution/service.py  # withheld reference solution (solution/src/service.py is also accepted)
   tests/test_*.py   # each defines run() with assertions
 ```
 

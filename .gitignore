@@ -5,6 +5,9 @@ assets/
 # Agent/session state
 .pi/
 
+# Generated directory trees (scratch output; rg honors .gitignore so this keeps them out of agent search)
+structure*.txt
+
 # Dependencies and build output
 node_modules/
 target/
@@ -52,11 +55,6 @@ ISSUES.md
 AUDIT.md
 Summon.md
 transfer.md
-CLAUDE.md
-AGENTS.md
-assemble/AGENTS.md
-assemble/CLAUDE.md
-assemble-packs/AGENTS.md
 assemble/docs/fixes/
 assemble/docs/BUILD_LOG.md
 assemble/docs/ACCEPTANCE.md
@@ -66,3 +64,6 @@ assemble/docs/DEVELOPMENT.md
 assemble/docs/MONITORING.md
 assemble/docs/RELEASE.md
 assemble/docs/TROUBLESHOOTING.md
+
+# The agent router (AGENTS.md / CLAUDE.md, root + assemble/ + assemble-packs/) is TRACKED so a
+# fresh clone and CI see it. Keep it free of private paths, secrets, and personal notes.

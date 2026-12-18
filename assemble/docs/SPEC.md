@@ -106,7 +106,7 @@ Selection rules:
 
 ## Career path catalog
 
-The catalog has eight planned career domains with 50 specializations, plus two proposed extensions. It is a map of the product line, not a commitment to build everything at once.
+**Superseded by `assemble/starter-pack/roles/catalog.yaml`.** The table below is an aspirational product-line map (originally "eight planned career domains with 50 specializations") that predates the current catalog. The authoritative catalog is `starter-pack/roles/catalog.yaml`: **16 families, 32 roles, 3 available** (`ai.ml-engineer`, `analytics.data-analyst`, `data-science.data-scientist`); the rest are planned (`available: false`). Family ids such as `fde`, `netsre`, `devops` below are planned names, not current families.
 
 | Path family | Domain ID | Specializations | Wave |
 | --- | --- | --- | --- |
@@ -375,6 +375,8 @@ The app is a thin, generic engine; paths, sectors and missions are versioned pac
 
 ### Repository layout
 
+> **Note (single repository):** the tree below is the historical two-repository sketch. Today the workspace is one Git repository — `assemble/` and `assemble-packs/` are subdirectories of the same repo (remote `github.com/yellatp/assemble_app`, branch `main`). Current state is in `docs/STATUS.md`.
+
 ```text
 Assemble-App/                        workspace; open this in the IDE (not a git repo)
   AGENTS.md                (P0)      pointer to assemble/AGENTS.md
@@ -612,11 +614,11 @@ reflect:
     - States the fix and one remaining risk
 scoring:
   thinking: {citations: 50, root_cause: 50}
-  judgment: {decision: 70, defense_checklist: 15, report_checklist: 15}
+  judgment: {decision: 100}
   practical: {tests: 100}
 ```
 
-Scoring math: each dimension is the sum of weight × fraction earned. Citations earn matched ÷ required, capped at 1. Decision earns option points ÷ 100. Tests and checklists earn the share passed or ticked. Template substitutions must not add or remove lines, so citations stay valid. A `document` runtime has no automated tests; its practical score comes from a checklist labeled self-reviewed.
+Scoring math: each dimension is the sum of weight × fraction earned. Citations earn matched ÷ required, capped at 1. Decision earns option points ÷ 100. Tests earn the share passed. Judgment is decision-only (the `defend`/`reflect` checklists are self-review, not score). Template substitutions must not add or remove lines, so citations stay valid. A `document` runtime has no automated tests; its practical score comes from a checklist labeled self-reviewed.
 
 ### SQLite tables
 
@@ -631,6 +633,8 @@ Scoring math: each dimension is the sum of weight × fraction earned. Citations 
 | check\_result | attempt\_id, test\_id, passed, output, created\_at |
 | score | attempt\_id, dimension, value, self\_reviewed |
 | competency\_state | profile\_id, competency\_id, level, updated\_at |
+
+> **Superseded by the migrations** in `crates/assemble-core/migrations/` (0001–0006): `selection` was replaced by `target`/`app_setting` (`0003_path_selection.sql`, `0004_profile_targets.sql`) and the document index added (`0006_documents.sql`). This table is the Phase-4 sketch; the migrations are authoritative.
 
 The database and packs live in the operating system's app data folder. Schema changes use versioned migrations.
 
@@ -648,7 +652,9 @@ The database and packs live in the operating system's app data folder. Schema ch
 
 ## MVP, roadmap and acceptance
 
-The MVP is Assemble with one downloadable path, SDE Backend at the Entry band, and two sectors, Banking and Healthcare.
+The current MVP is Assemble with three entry-band roles — Data Analyst, Data Scientist, and ML Engineer — plus the `general` sector (17 missions, bundled offline on first run). The original SDE Backend + Banking/Healthcare plan is superseded.
+
+> The mission table below is the original SDE-backend MVP content (authored, but not the offered set); the offered set is in `assemble-packs/specializations/{data-analyst,data-scientist,ml-engineer}/README.md`.
 
 | Mission | Skill tested | Versions |
 | --- | --- | --- |

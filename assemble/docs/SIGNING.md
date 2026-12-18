@@ -80,5 +80,4 @@ Do not commit the private key or the `tauri.signing.local.json` file (both are g
 - Catalog signing uses a separate Ed25519 key (`ASSEMBLE_TEST_PRIVATE_KEY_PEM` for dev); see
   `docs/VERSIONING.md`.
 
-See also `docs/VERSIONING.md` (versioning + update/rollback) and the local runbook `docs/RELEASE.md`
-for Windows/macOS code-signing and notarization credentials.
+See also `docs/VERSIONING.md` (versioning + update/rollback). Windows/macOS code-signing and notarization credentials are named in `.github/workflows/release.yml` (owner-supplied secrets).

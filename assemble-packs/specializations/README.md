@@ -1,3 +1,3 @@
 # specializations
 
-Holds specialization packs. Phase 5 added `sde.backend`; other specializations are later phases.
+Holds specialization packs: `sde-backend`, `data-analyst`, `data-scientist`, `ml-engineer`. See each role's `README.md` for its mission list.

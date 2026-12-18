@@ -9,7 +9,7 @@ Every pack has a `pack.yaml` with `id`, `type`, `version`, `min_app_version` and
 is never reused for different bytes. The catalog delivery counter lives in `assemble-packs/paths.yaml`
 (`catalog_version`). Full rules: `docs/VERSIONING.md`.
 
-MVP types and IDs:
+Historical MVP pack IDs (Phase 5; now superseded — the offered packs are `ai.ml-engineer`, `analytics.data-analyst`, and `data-science.data-scientist`, plus the `general` sector):
 
 | Type | MVP pack ID |
 | --- | --- |
@@ -37,7 +37,7 @@ MVP types and IDs:
 - Line endings are LF.
 - Never commit a private key or secret.
 
-Validation and verification arrive with `pack-cli` in Phase 5. Nothing is verified yet.
+Validation and verification run via `pack-cli validate` / `pack-cli verify` (enforced in CI).
 
 Every mission must also satisfy the quality standard in `docs/MISSION_QUALITY.md` — evidence
 that leads to the root cause, plausible wrong answers with `why_wrong`, behavioural tests with
@@ -69,6 +69,12 @@ build:
 - `runtime: sql` missions run through Python's `sqlite3` (no separate SQL engine yet).
 - `tests[].name` is the human-readable label shown to the learner; `id` stays the stable key.
 - Data must be synthetic and deterministic — no real customer, patient, or claim information.
+
+## Solution layout
+
+Both `solution/service.py` (flat) and `solution/src/service.py` (nested, mirroring `src/`) are
+accepted. `pack-cli verify` walks the directory recursively, and `pack-cli publish` strips the
+whole `solution/` tree either way, so the layout is an authoring choice, not a correctness concern.
 
 ## Role availability
 

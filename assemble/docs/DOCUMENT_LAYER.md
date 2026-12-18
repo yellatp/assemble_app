@@ -7,7 +7,7 @@ deferred). D2 ships five Tauri commands, a `document-api.ts` wrapper and a Docum
 D3 ships `render_ascii_diagram` (top-down tree and left-to-right process layouts),
 `diagram_from_sections` and the `get_document_diagram` Tauri command. D4 ships `assemble-core::ai`
 (remote, hints-only, OpenAI-compatible), `keyring`-backed keychain keys and the `ask_ai_hint`
-command. Full narrative: `docs/DEVELOPMENT.md`. The live remote call still needs one real-key
+command. Full narrative: this document (implementation in `crates/assemble-core/src/docs.rs`). The live remote call still needs one real-key
 proof on the owner's machine, and Anthropic/Gemini wire formats remain follow-ups.
 
 Goal: give an AI a **document map**, not a filesystem dump. Markdown stays the source of
@@ -22,7 +22,7 @@ LLM APIs and receives only the map plus the few sections relevant to a request.
 | Location | Where is the original? path, format, identity | `documents` |
 | Context | What is it about? how does it relate? which parts are relevant? | `tags`/`doc_tags`, `references`, FTS + ranking |
 
-## 2. Data model (migration `0005_documents.sql`)
+## 2. Data model (migration `0006_documents.sql`)
 
 New tables (all additive; existing migrations untouched):
 

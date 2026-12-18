@@ -44,9 +44,13 @@ broken generator.
 
 ## Phase 2 — Simplification
 
-### 2.1 Sixteen active roles (applied)
+### 2.1 Sixteen-role scope (PLANNED — only 3 are available)
 
-Active now (15 listed by owner + `gtm.gtm-engineer`):
+> `catalog.yaml` is authoritative: only 3 roles are `available: true` (`ai.ml-engineer`,
+> `analytics.data-analyst`, `data-science.data-scientist`); the rest remain planned
+> (`available: false`).
+
+Planned scope at the time of this design (15 listed by the owner + `gtm.gtm-engineer`):
 
 - **SDE/SWE**: Frontend, Backend, Full Stack, Software Engineer
 - **AI**: AI Engineer, Machine Learning Engineer
@@ -57,7 +61,7 @@ Active now (15 listed by owner + `gtm.gtm-engineer`):
 - **QA**: QA Engineer
 - **GTM**: GTM Engineer
 
-> Owner note: the brief says "16 active roles" but lists 15. The 16th is **unconfirmed** —
+> Owner note: the brief says "16 roles" but lists 15. The 16th is **unconfirmed** —
 > likely candidate: `cloud-devops.sre` (Site Reliability Engineer). All other roles remain
 > `available: false` (inactive extensions) in `catalog.yaml`.
 
@@ -203,7 +207,7 @@ Existing missions migrate cleanly:
 
 ## Phase 6 — Report summary
 
-- **Changed**: role catalog reduced to 15 active roles (+1 unconfirmed); 33 sectors
+- **Changed**: role catalog scope is 16 families / 32 roles, of which 3 are available (`ai.ml-engineer`, `analytics.data-analyst`, `data-science.data-scientist`); 33 sectors
   consolidated into 6 domain groups via `domain-groups.yaml`; curriculum model documented
   (core + domain application); five simulation types + blueprint contract specified.
 - **Preserved**: all 31 role definitions (16 inactive kept), all 33 sector ids, all authored

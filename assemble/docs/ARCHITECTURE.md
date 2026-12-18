@@ -2,7 +2,7 @@
 
 ## Built in Phase 0
 
-- One workspace containing two independent Git repositories: `assemble/` for the app and `assemble-packs/` for content.
+- One workspace containing a single Git repository: `assemble/` holds the app and `assemble-packs/` holds the content, both under the same repo and remote (`origin → github.com/yellatp/assemble_app`, `main`).
 - `assemble/docs/SPEC.md` is the source of truth; `assemble/AGENTS.md` holds the project rules.
 - Build records, fix records, policies, issue templates and prerequisite checks.
 
@@ -92,7 +92,7 @@
 - `assemble-packs/specializations/sde-backend/missions/close-unauthorized-access` and `fix-slow-search` use the canonical mission template with sector-provided vocabulary and constraints; app code still names no mission or sector.
 - `assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan` is a bridge pack with `requires_sectors`; `assemble-core::packs::load` keeps bridge eligibility in pack metadata and `view` omits optional solution files unless the authoring verifier requests them.
 - `pack-cli publish` omits `solution/` files and `build.solution` from catalog ZIPs, while `pack-cli verify` still checks starter failures and solution passes from authoring packs.
-- `tauri-plugin-updater` is pinned and registered in the app; `tauri.conf.json` commits the development public key, declares the placeholder endpoint and enables updater artifacts.
+- `tauri-plugin-updater` is pinned and registered in the app. The base `tauri.conf.json` commits the public key and sets `bundle.createUpdaterArtifacts: false` (community builds need no key); `tauri.release.conf.json` flips that flag and the release build (`tauri:build:release`) produces the signed `.sig` artifacts. See `docs/SIGNING.md`.
 - `.github/workflows/release.yml` builds three targets on manual dispatch under a release-approval environment, creates a draft release and uploads `latest.json` plus `.sig` signatures. Production keys and endpoint remain owner-provided.
 - Windows code-signing and macOS notarization credential names are documented in `docs/RELEASE.md`; neither method is wired without owner-selected secrets.
 - Phase 9 validation includes Rust formatting, all workspace checks/tests, pack validate/verify, a signed local build and diff checks; remote CI and release runs remain not verified.
@@ -121,10 +121,10 @@
 
 ## Module boundaries
 
-| Module | Owns | Current state (through N3) |
+| Module | Owns | Current state |
 | --- | --- | --- |
 | app | Tauri shell, config command, updater plugin, routes and generic pack/core wiring | Implemented |
-| core-ui | Screens and interaction | Setup, Downloads, Diagnostic, Mission Board, Workspace and Passport implemented |
+| core-ui | Screens and interaction (generic boards; the active learner shell lives in `app/src/screens/`) | Setup, Downloads, Diagnostic, Mission Board, Workspace and Passport implemented |
 | runners | Sandboxed execution | Pyodide, SQLite WASM and Python project harness implemented |
 | schemas | Shared pack, mission, diagnostic, app-config, path-family, catalog and passport contracts | Implemented |
 | core: packs | Pack parsing, registry, bridge loading, optional solutions, path metadata, signed delivery and sanitized views | Bundled/local loading, authored bridge, published solution omission and signed install/update/remove/import implemented |

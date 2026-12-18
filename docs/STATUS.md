@@ -1,6 +1,6 @@
 # STATUS — Assemble current state (canonical)
 
-Last verified: 2026-12-17 · commit d9a5bbb.
+Last verified: 2026-12-17 · commit 0748119.
 
 This is the single, tracked, current-state doc. It replaces the former local handover files
 (`HANDOVER.md`, `PROGRESS.md`, `NEXT_STEPS.md`, `transfer.md`, `ISSUES.md`), which are now 3-line

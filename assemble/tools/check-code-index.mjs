@@ -48,7 +48,9 @@ function isTracked(relPath) {
 // ---------------------------------------------------------------------------
 
 function normalizeCommit(text) {
-  return text.replace(/"commit"\s*:\s*"[0-9a-f]{40}"/g, '"commit": "<base>"');
+  return text
+    .replace(/\r\n/g, "\n") // line-ending-insensitive: autocrlf can CRLF-ify the committed index on checkout
+    .replace(/"commit"\s*:\s*"[0-9a-f]{40}"/g, '"commit": "<base>"');
 }
 
 function checkStaleness() {

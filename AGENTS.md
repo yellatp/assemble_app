@@ -21,7 +21,7 @@ verify, write `UNCONFIRMED` — never guess a path.
   `tools/pack-cli/`, `starter-pack/`, `tests/e2e/`, `docs/`.
 - `assemble-packs/` — versioned content packs (paths, specializations, sectors, bridges, missions).
   Lives in this same repo — there is no second repository.
-- `docs/` — workspace docs (`STATUS.md`, `agent-memory/BLUEPRINT.md`).
+- `docs/` — workspace docs: `docs/STATUS.md` (current state) and `docs/agent-memory/BLUEPRINT.md` (audit).
 
 ## Task → read first → verify with
 

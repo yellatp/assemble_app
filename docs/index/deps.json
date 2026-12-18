@@ -1,0 +1,141 @@
+{
+  "_header": {
+    "commit": "e0a962f105d030763e428c03124c375aafc5fb9a",
+    "generator": "gen-code-index.mjs",
+    "version": "1",
+    "command": "node tools/gen-code-index.mjs"
+  },
+  "rust": [
+    {
+      "crate": "assemble",
+      "manifest": "assemble/app/src-tauri/Cargo.toml",
+      "depends_on": [
+        "assemble-core",
+        "keyring",
+        "log",
+        "serde",
+        "serde_json",
+        "tauri",
+        "tauri-build",
+        "tauri-plugin-log"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "crate": "assemble-core",
+      "manifest": "assemble/crates/assemble-core/Cargo.toml",
+      "depends_on": [
+        "ed25519-dalek",
+        "fs2",
+        "noyalib",
+        "rusqlite",
+        "serde",
+        "serde_json",
+        "sha2",
+        "thiserror",
+        "ureq",
+        "zip"
+      ],
+      "status": "VERIFIED"
+    }
+  ],
+  "ts": [
+    {
+      "package": "@assemble/app",
+      "manifest": "assemble/app/package.json",
+      "dependencies": [
+        "@assemble/core-ui",
+        "@assemble/runners",
+        "@assemble/schemas",
+        "@fontsource/bricolage-grotesque",
+        "@fontsource/ibm-plex-mono",
+        "@fontsource/ibm-plex-sans",
+        "@tauri-apps/api",
+        "@tauri-apps/plugin-log",
+        "@tauri-apps/plugin-updater",
+        "lucide-react",
+        "react",
+        "react-dom"
+      ],
+      "devDependencies": [
+        "@tauri-apps/cli",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "typescript",
+        "vite",
+        "vite-plugin-static-copy",
+        "vitest"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "package": "@assemble/core-ui",
+      "manifest": "assemble/packages/core-ui/package.json",
+      "dependencies": [
+        "monaco-editor",
+        "react"
+      ],
+      "devDependencies": [
+        "@types/react",
+        "@types/react-dom",
+        "react-dom",
+        "typescript",
+        "vitest"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "package": "@assemble/e2e",
+      "manifest": "assemble/tests/e2e/package.json",
+      "dependencies": [],
+      "devDependencies": [
+        "@types/node",
+        "typescript",
+        "vitest"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "package": "@assemble/runners",
+      "manifest": "assemble/packages/runners/package.json",
+      "dependencies": [
+        "@sqlite.org/sqlite-wasm",
+        "pyodide"
+      ],
+      "devDependencies": [
+        "@types/node",
+        "typescript",
+        "vitest"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "package": "@assemble/schemas",
+      "manifest": "assemble/packages/schemas/package.json",
+      "dependencies": [],
+      "devDependencies": [
+        "@types/node",
+        "typescript",
+        "vitest"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "package": "assemble-workspace",
+      "manifest": "assemble/package.json",
+      "dependencies": [],
+      "devDependencies": [
+        "@eslint/js",
+        "eslint",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-react-refresh",
+        "globals",
+        "prettier",
+        "typescript-eslint"
+      ],
+      "status": "VERIFIED"
+    }
+  ]
+}

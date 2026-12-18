@@ -1,0 +1,176 @@
+{
+  "_header": {
+    "commit": "e0a962f105d030763e428c03124c375aafc5fb9a",
+    "generator": "gen-code-index.mjs",
+    "version": "1",
+    "command": "node tools/gen-code-index.mjs"
+  },
+  "edges": [
+    {
+      "source": "assemble/crates/assemble-core/src/ai.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/ai.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/config.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/config.rs",
+        "assemble/crates/assemble-core/tests/phase8.rs",
+        "assemble/crates/assemble-core/tests/security_boundaries.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/diagnostics.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/phase8.rs",
+        "assemble/crates/assemble-core/tests/security_boundaries.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/docs.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/docs.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/error.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/delivery_http.rs",
+        "assemble/crates/assemble-core/tests/pack_delivery.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/packs/catalog.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/delivery_http.rs",
+        "assemble/crates/assemble-core/tests/pack_delivery.rs",
+        "assemble/crates/assemble-core/tests/queue.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/packs/install.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/delivery_http.rs",
+        "assemble/crates/assemble-core/tests/pack_delivery.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/packs/load.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/content_packs.rs",
+        "assemble/crates/assemble-core/tests/pack_delivery.rs",
+        "assemble/crates/assemble-core/tests/phase_n4.rs",
+        "assemble/crates/assemble-core/tests/queue.rs",
+        "assemble/crates/assemble-core/tests/recovery.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/packs/registry.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/content_packs.rs",
+        "assemble/crates/assemble-core/tests/queue.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/packs/verify.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/pack_delivery.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/packs/view.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/phase_n4.rs",
+        "assemble/crates/assemble-core/tests/queue.rs",
+        "assemble/crates/assemble-core/tests/starter_pack.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/passport.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/phase8.rs",
+        "assemble/crates/assemble-core/tests/security_boundaries.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/profile_targets.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/phase_n4.rs",
+        "assemble/crates/assemble-core/tests/profile_targets.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/queue.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/queue.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/roles.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/profile_targets.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/scoring.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/phase8.rs",
+        "assemble/crates/assemble-core/tests/phase_n4.rs",
+        "assemble/crates/assemble-core/tests/recovery.rs",
+        "assemble/crates/assemble-core/tests/security_boundaries.rs",
+        "assemble/crates/assemble-core/tests/starter_pack.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    },
+    {
+      "source": "assemble/crates/assemble-core/src/storage/mod.rs",
+      "tests": [
+        "assemble/crates/assemble-core/tests/content_packs.rs",
+        "assemble/crates/assemble-core/tests/delivery_http.rs",
+        "assemble/crates/assemble-core/tests/docs.rs",
+        "assemble/crates/assemble-core/tests/pack_delivery.rs",
+        "assemble/crates/assemble-core/tests/phase8.rs",
+        "assemble/crates/assemble-core/tests/phase_n4.rs",
+        "assemble/crates/assemble-core/tests/profile_targets.rs",
+        "assemble/crates/assemble-core/tests/queue.rs",
+        "assemble/crates/assemble-core/tests/recovery.rs",
+        "assemble/crates/assemble-core/tests/security_boundaries.rs",
+        "assemble/crates/assemble-core/tests/starter_pack.rs"
+      ],
+      "basis": "import-or-naming",
+      "status": "INFERRED"
+    }
+  ]
+}

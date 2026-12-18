@@ -36,3 +36,5 @@ jobs:
         run: node assemble/tools/check-contrast.mjs
       - name: Check app version agreement
         run: node assemble/tools/check-app-version.mjs
+      - name: Check code index is fresh and complete
+        run: node assemble/tools/check-code-index.mjs

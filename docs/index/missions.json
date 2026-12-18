@@ -1,0 +1,615 @@
+{
+  "_header": {
+    "commit": "e0a962f105d030763e428c03124c375aafc5fb9a",
+    "generator": "gen-code-index.mjs",
+    "version": "1",
+    "command": "node tools/gen-code-index.mjs"
+  },
+  "packs": [
+    {
+      "id": "ai.ml-engineer",
+      "type": "specialization",
+      "version": "1.0.0",
+      "path": "assemble-packs/specializations/ml-engineer/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst",
+      "type": "specialization",
+      "version": "1.0.0",
+      "path": "assemble-packs/specializations/data-analyst/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "banking",
+      "type": "sector",
+      "version": "1.0.0",
+      "path": "assemble-packs/sectors/banking/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "bridge.banking-healthcare",
+      "type": "bridge",
+      "version": "1.0.0",
+      "path": "assemble-packs/bridges/banking-healthcare/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "data-science.data-scientist",
+      "type": "specialization",
+      "version": "1.0.0",
+      "path": "assemble-packs/specializations/data-scientist/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "domain.sde",
+      "type": "domain",
+      "version": "1.0.0",
+      "path": "assemble-packs/domains/sde/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture-alpha",
+      "type": "sector",
+      "version": "2.0.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/sector-alpha/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture-alpha",
+      "type": "sector",
+      "version": "1.0.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/unresolved/sector-alpha/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture-alpha",
+      "type": "sector",
+      "version": "1.0.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/unsafe/sector-alpha/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture-beta",
+      "type": "sector",
+      "version": "3.1.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/sector-beta/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.bridge",
+      "type": "bridge",
+      "version": "1.0.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/bridge/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.spec",
+      "type": "specialization",
+      "version": "1.2.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/specialization/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.spec",
+      "type": "specialization",
+      "version": "1.0.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.spec",
+      "type": "specialization",
+      "version": "1.0.0",
+      "path": "assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "foundation.software",
+      "type": "foundation",
+      "version": "1.0.0",
+      "path": "assemble-packs/foundations/software/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "general",
+      "type": "sector",
+      "version": "1.0.0",
+      "path": "assemble-packs/sectors/general/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "healthcare",
+      "type": "sector",
+      "version": "1.0.0",
+      "path": "assemble-packs/sectors/healthcare/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "insurance",
+      "type": "sector",
+      "version": "1.0.0",
+      "path": "assemble-packs/sectors/insurance/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "sde.backend",
+      "type": "specialization",
+      "version": "1.0.0",
+      "path": "assemble-packs/specializations/sde-backend/pack.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "starter",
+      "type": "starter",
+      "version": "1.0.0",
+      "path": "assemble/starter-pack/pack.yaml",
+      "status": "VERIFIED"
+    }
+  ],
+  "missions": [
+    {
+      "id": "ai.ml-engineer.drift-rollback",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "respond",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 7,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_drift.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/drift-rollback/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ai.ml-engineer.fitting-a-constant",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "build",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_squared.py",
+        "tests/test_absolute.py",
+        "tests/test_gradient.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/fitting-a-constant/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ai.ml-engineer.fitting-a-line",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "build",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 2,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_line.py",
+        "tests/test_predict.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/fitting-a-line/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ai.ml-engineer.gradient-descent",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "build",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 3,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_gradient.py",
+        "tests/test_fit.py",
+        "tests/test_predict.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/gradient-descent/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ai.ml-engineer.preprocessing-skew",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "debug",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 4,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_predict.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/preprocessing-skew/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ai.ml-engineer.rare-class-recall",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "analyze",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 5,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_evaluate.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/rare-class-recall/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ai.ml-engineer.validate-input",
+      "pack": "ai.ml-engineer",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "build",
+      "role": "ai.ml-engineer",
+      "experience_band": "entry",
+      "sequence": 6,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_validate.py"
+      ],
+      "path": "assemble-packs/specializations/ml-engineer/missions/validate-input/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.campaign-proof",
+      "pack": "analytics.data-analyst",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "respond",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 5,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_campaign.py"
+      ],
+      "path": "assemble-packs/specializations/data-analyst/missions/campaign-proof/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.CHANGE-ME",
+      "pack": null,
+      "pack_type": null,
+      "kind": "standard",
+      "simulation_type": "analyze",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_mission.py"
+      ],
+      "path": "assemble/tools/mission-template/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.churn-metric",
+      "pack": "analytics.data-analyst",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "design",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 4,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_churn.py"
+      ],
+      "path": "assemble-packs/specializations/data-analyst/missions/churn-metric/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.conversion-denominator",
+      "pack": "analytics.data-analyst",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "analyze",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 2,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_conversion.py"
+      ],
+      "path": "assemble-packs/specializations/data-analyst/missions/conversion-denominator/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.debug-duplicate-join",
+      "pack": "analytics.data-analyst",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "debug",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_revenue.py"
+      ],
+      "path": "assemble-packs/specializations/data-analyst/missions/debug-duplicate-join/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "analytics.data-analyst.outliers-mix",
+      "pack": "analytics.data-analyst",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "analyze",
+      "role": "analytics.data-analyst",
+      "experience_band": "entry",
+      "sequence": 3,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_months.py"
+      ],
+      "path": "assemble-packs/specializations/data-analyst/missions/outliers-mix/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "bridge.banking-healthcare.patient-payment-plan",
+      "pack": "bridge.banking-healthcare",
+      "pack_type": "bridge",
+      "kind": "bridge",
+      "simulation_type": "debug",
+      "role": "sde.backend",
+      "experience_band": "entry",
+      "sequence": 4,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_retry_single_plan.py",
+        "tests/test_recorded_consent_required.py",
+        "tests/test_valid_plan.py"
+      ],
+      "path": "assemble-packs/bridges/banking-healthcare/missions/patient-payment-plan/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "data-science.data-scientist.ab-peeking",
+      "pack": "data-science.data-scientist",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "analyze",
+      "role": "data-science.data-scientist",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_experiment.py"
+      ],
+      "path": "assemble-packs/specializations/data-scientist/missions/ab-peeking/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "data-science.data-scientist.baseline-classifier",
+      "pack": "data-science.data-scientist",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "build",
+      "role": "data-science.data-scientist",
+      "experience_band": "entry",
+      "sequence": 5,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_baseline.py"
+      ],
+      "path": "assemble-packs/specializations/data-scientist/missions/baseline-classifier/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "data-science.data-scientist.experiment-design",
+      "pack": "data-science.data-scientist",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "design",
+      "role": "data-science.data-scientist",
+      "experience_band": "entry",
+      "sequence": 4,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_design.py"
+      ],
+      "path": "assemble-packs/specializations/data-scientist/missions/experiment-design/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "data-science.data-scientist.simpsons-paradox",
+      "pack": "data-science.data-scientist",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "analyze",
+      "role": "data-science.data-scientist",
+      "experience_band": "entry",
+      "sequence": 3,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_admissions.py"
+      ],
+      "path": "assemble-packs/specializations/data-scientist/missions/simpsons-paradox/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "data-science.data-scientist.target-leakage",
+      "pack": "data-science.data-scientist",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "debug",
+      "role": "data-science.data-scientist",
+      "experience_band": "entry",
+      "sequence": 2,
+      "solution_layout": "flat",
+      "test_files": [
+        "tests/test_leakage.py"
+      ],
+      "path": "assemble-packs/specializations/data-scientist/missions/target-leakage/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.bridge",
+      "pack": "fixture.bridge",
+      "pack_type": "bridge",
+      "kind": "bridge",
+      "simulation_type": null,
+      "role": "fixture.spec",
+      "experience_band": "entry",
+      "sequence": 4,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_bridge.py"
+      ],
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/bridge/missions/third/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.extra",
+      "pack": "fixture.spec",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": null,
+      "role": "fixture.spec",
+      "experience_band": "entry",
+      "sequence": 2,
+      "solution_layout": "none",
+      "test_files": [
+        "tests/test_access.py"
+      ],
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/second/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.shared",
+      "pack": "fixture.spec",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": null,
+      "role": "fixture.spec",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_retry.py"
+      ],
+      "path": "assemble/crates/assemble-core/tests/fixtures/content/specialization/missions/first/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.unresolved",
+      "pack": "fixture.spec",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": null,
+      "role": "fixture.spec",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "none",
+      "test_files": [
+        "tests/test_retry.py"
+      ],
+      "path": "assemble/crates/assemble-core/tests/fixtures/unresolved/specialization/missions/first/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fixture.unsafe",
+      "pack": "fixture.spec",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": null,
+      "role": "fixture.spec",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "none",
+      "test_files": [
+        "tests/test_retry.py"
+      ],
+      "path": "assemble/crates/assemble-core/tests/fixtures/unsafe/specialization/missions/first/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "sde.backend.close-unauthorized-access",
+      "pack": "sde.backend",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "debug",
+      "role": "sde.backend",
+      "experience_band": "entry",
+      "sequence": 2,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_foreign_record_denied.py",
+        "tests/test_owner_record_allowed.py",
+        "tests/test_caller_role_ignored.py"
+      ],
+      "path": "assemble-packs/specializations/sde-backend/missions/close-unauthorized-access/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "sde.backend.fix-slow-search",
+      "pack": "sde.backend",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "debug",
+      "role": "sde.backend",
+      "experience_band": "entry",
+      "sequence": 3,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_indexed_lookup.py",
+        "tests/test_updated_index.py",
+        "tests/test_missing_key.py"
+      ],
+      "path": "assemble-packs/specializations/sde-backend/missions/fix-slow-search/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "sde.backend.stop-duplicate-writes",
+      "pack": "sde.backend",
+      "pack_type": "specialization",
+      "kind": "standard",
+      "simulation_type": "debug",
+      "role": "sde.backend",
+      "experience_band": "entry",
+      "sequence": 1,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_retry.py",
+        "tests/test_interleaved.py",
+        "tests/test_key_reuse.py"
+      ],
+      "path": "assemble-packs/specializations/sde-backend/missions/stop-duplicate-writes/mission.yaml",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "starter.tutorial",
+      "pack": "starter",
+      "pack_type": "starter",
+      "kind": "starter",
+      "simulation_type": "debug",
+      "role": "sde.backend",
+      "experience_band": "entry",
+      "sequence": 0,
+      "solution_layout": "nested",
+      "test_files": [
+        "tests/test_retry.py",
+        "tests/test_interleaved.py",
+        "tests/test_key_reuse.py"
+      ],
+      "path": "assemble/starter-pack/missions/tutorial/mission.yaml",
+      "status": "VERIFIED"
+    }
+  ]
+}

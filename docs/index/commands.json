@@ -1,0 +1,358 @@
+{
+  "_header": {
+    "commit": "e0a962f105d030763e428c03124c375aafc5fb9a",
+    "generator": "gen-code-index.mjs",
+    "version": "1",
+    "command": "node tools/gen-code-index.mjs"
+  },
+  "commands": [
+    {
+      "name": "add_target",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 270,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "answer_diagnostic",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1004,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "archive_target",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 291,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "ask_ai_hint",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 459,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "assess_text",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 546,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "document_index_status",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 335,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "export_backup",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 146,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "export_diagnostics",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 318,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "export_passport_html",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 138,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "fetch_catalog",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 759,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_ai_config",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 627,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_app_config",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 123,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_attempt_progress",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1304,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_diagnostic",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 983,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_document_diagram",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 384,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_document_map",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 362,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_document_section",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 372,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_mission",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1206,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_mission_queue",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1038,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_passport",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 130,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_profile",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 162,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_role_catalog",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 180,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_setup_options",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 773,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_skill_progress",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 187,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_starter_mission",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1237,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "get_startup_recovery",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 754,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "import_bundle",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1151,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "install_bundled",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 947,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "install_path",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1076,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "install_selected_path",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 846,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "install_target",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 903,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "list_missions",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1198,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "list_packs",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1174,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "list_targets",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 246,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "load_local_packs",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1219,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "preview_ai_hint",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 482,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "record_check_results",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1365,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "reindex_documents",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 343,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "reindex_installed_documents",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 353,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "remove_pack",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1136,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "reorder_targets",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 300,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "request_evidence",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1316,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "request_hint",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1332,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "reset_profile",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 254,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "restore_backup",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 153,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "resume_attempt",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1278,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "run_delivery_proof",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1183,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "run_starter_proof",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1248,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "save_ai_config",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 593,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "save_draft",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1349,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "save_profile",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 170,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "set_active_target",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 309,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "set_ai_api_key",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 652,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "set_path_selection",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 799,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "start_attempt",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1259,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "submit_step",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1391,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "update_pack",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 1084,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "update_target",
+      "file": "assemble/app/src-tauri/src/commands.rs",
+      "line": 280,
+      "status": "VERIFIED"
+    }
+  ]
+}

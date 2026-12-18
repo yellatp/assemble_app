@@ -2,9 +2,9 @@
 
 This is the single, tracked, current-state doc. It replaces the former local handover files
 (`HANDOVER.md`, `PROGRESS.md`, `NEXT_STEPS.md`, `transfer.md`, `ISSUES.md`), which are now 3-line
-pointers back here. History stays in git, `assemble/docs/BUILD_LOG.md`, `assemble/docs/fixes/FIXLOG.md`,
-and the ADRs. `assemble/docs/SPEC.md` remains the product source of truth; this file only records
-*where the work currently is*.
+pointers back here. History stays in git and the ADRs (`assemble/docs/adr/`); local build/fix
+records remain in gitignored working files. `assemble/docs/SPEC.md` remains the product source of
+truth; this file only records *where the work currently is*.
 
 ## Repo facts (verified 2026-12-17)
 

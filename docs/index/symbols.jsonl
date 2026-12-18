@@ -1,4 +1,4 @@
-{"_header":{"commit":"d64d3222c64a668b764d4875427e362420c56d8f","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
+{"_header":{"commit":"d14e3987fcabaae915c43da1b67cd97a6cf440dc","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":64,"language":"Rust","kind":"struct","name":"CatalogView","status":"VERIFIED"}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":71,"language":"Rust","kind":"struct","name":"CatalogPackView","status":"VERIFIED"}
 {"path":"assemble/app/src-tauri/src/commands.rs","line":84,"language":"Rust","kind":"struct","name":"InstalledPackView","status":"VERIFIED"}

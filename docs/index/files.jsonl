@@ -1,5 +1,6 @@
-{"_header":{"commit":"d64d3222c64a668b764d4875427e362420c56d8f","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
+{"_header":{"commit":"d14e3987fcabaae915c43da1b67cd97a6cf440dc","generator":"gen-code-index.mjs","version":"1","command":"node tools/gen-code-index.mjs"}}
 {"path":".agents/skills/assemble-repo/SKILL.md","language":"Markdown","subsystem":"root","status":"VERIFIED"}
+{"path":".gitattributes","language":"other","subsystem":"root","status":"VERIFIED"}
 {"path":".github/CODEOWNERS","language":"other","subsystem":"ci","status":"VERIFIED"}
 {"path":".github/ISSUE_TEMPLATE/bug_report.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}
 {"path":".github/ISSUE_TEMPLATE/build_failure.yml","language":"YAML","subsystem":"ci","status":"VERIFIED"}

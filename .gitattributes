@@ -1,0 +1,22 @@
+# Line endings fixed to LF so checksums, diffs, prettier and the generated index are
+# platform-independent (matches assemble/.gitattributes and assemble-packs/.gitattributes).
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.sh text eol=lf
+
+# Binary assets are never line-ending normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.wasm binary
